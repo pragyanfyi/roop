@@ -26,7 +26,11 @@ Requires Node 24 (see `.nvmrc`) and pnpm 10 (via `corepack enable`).
 pnpm install
 pnpm build
 pnpm typecheck
+pnpm lint        # Biome check
+pnpm lint:fix    # apply safe fixes and format
 ```
+
+A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome on staged files. It installs on `pnpm install`.
 
 Layout:
 
