@@ -20,7 +20,19 @@ Each component PR contains everything for that component:
 
 ## Development
 
-Setup instructions arrive with the monorepo scaffold. Until then this repo has no code to run.
+Requires Node 24 (see `.nvmrc`) and pnpm 10 (via `corepack enable`).
+
+```bash
+pnpm install
+pnpm build
+pnpm typecheck
+```
+
+Layout:
+
+- `packages/tokens`: `@roop/tokens`, design tokens
+- `packages/ui`: `@roop/ui`, components
+- `apps/`: playground and docs, added in later PRs
 
 ## License
 
