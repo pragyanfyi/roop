@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/wordmark-white.svg">
+    <img src="brand/wordmark-black.svg" alt="roop" height="64">
+  </picture>
+</p>
+
 # roop
 
 A liquid-glass React UI library, distributed as a [shadcn](https://ui.shadcn.com) registry.
