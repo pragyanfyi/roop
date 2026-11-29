@@ -27,4 +27,4 @@ The URL is a placeholder and will change once the registry is live.
 
 ## License
 
-MIT, to be added in an upcoming PR.
+[MIT](./LICENSE)
