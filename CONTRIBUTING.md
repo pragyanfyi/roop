@@ -30,6 +30,8 @@ pnpm lint        # Biome check
 pnpm lint:fix    # apply safe fixes and format
 ```
 
+CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR and checks the PR title format. Run the same three commands locally before pushing.
+
 A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome on staged files. It installs on `pnpm install`.
 
 Layout:
