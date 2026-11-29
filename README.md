@@ -29,7 +29,7 @@ The URL is a placeholder and will change once the registry is live.
 ## Roadmap
 
 1. **Foundation**: repo, tooling, CI, brand
-2. **Library**: tokens, components, registry, skill
+2. **Library**: styles, components, registry, skill
 3. **Docs**: a documentation site built entirely with roop
 
 ## License

@@ -36,8 +36,7 @@ A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome on staged file
 
 Layout:
 
-- `packages/tokens`: `@roop/tokens`, design tokens
-- `packages/ui`: `@roop/ui`, components
+- `packages/ui`: `@roop/ui`, components and `src/styles.css` (colors, radii, glass, motion)
 - `apps/`: playground and docs, added in later PRs
 
 ## License
