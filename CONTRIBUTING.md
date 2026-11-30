@@ -28,13 +28,17 @@ pnpm dev         # playground at http://localhost:5173
 pnpm build
 pnpm typecheck
 pnpm test        # Vitest
-pnpm lint        # Biome check
-pnpm lint:fix    # apply safe fixes and format
+pnpm lint        # Biome check + design-system rules (Oxlint with @shadcn/lint)
+pnpm lint:fix    # apply Biome fixes and format, then run the design-system rules
 ```
 
 CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR and checks the PR title format. Run the same three commands locally before pushing.
 
-A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome on staged files. It installs on `pnpm install`.
+### Design-system rules
+
+`.oxlintrc.json` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) through Oxlint. Biome still handles formatting and general linting. The rules keep components on roop's tokens: no raw palette colors, no arbitrary values, no inline styles, no classes Tailwind can't generate, and no dynamically built class names. Apps may only add layout classes to roop components. `no-restyle` is off inside `packages/ui`, because that's where styling lives. If a rule blocks you, add a token or a variant instead of an exception.
+
+A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome and the design-system rules on staged files. It installs on `pnpm install`.
 
 Layout:
 
