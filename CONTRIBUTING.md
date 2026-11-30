@@ -16,7 +16,7 @@ Each component PR contains everything for that component:
 1. The component in `packages/ui`
 2. A Vitest test
 3. Its registry item
-4. A playground route showing variants and states
+4. A section on the playground page showing variants and states
 
 ## Development
 
