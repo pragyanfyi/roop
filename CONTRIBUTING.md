@@ -26,6 +26,7 @@ Requires Node 24 (see `.nvmrc`) and pnpm 10 (via `corepack enable`).
 pnpm install
 pnpm build
 pnpm typecheck
+pnpm test        # Vitest
 pnpm lint        # Biome check
 pnpm lint:fix    # apply safe fixes and format
 ```
