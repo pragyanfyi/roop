@@ -16,7 +16,7 @@ Each component PR contains everything for that component:
 1. The component in `packages/ui`
 2. A Vitest test
 3. Its registry item
-4. A playground route showing variants and states
+4. A section on the playground page showing variants and states
 
 ## Development
 
@@ -24,6 +24,7 @@ Requires Node 24 (see `.nvmrc`) and pnpm 10 (via `corepack enable`).
 
 ```bash
 pnpm install
+pnpm dev         # playground at http://localhost:5173
 pnpm build
 pnpm typecheck
 pnpm test        # Vitest
@@ -38,7 +39,8 @@ A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome on staged file
 Layout:
 
 - `packages/ui`: `@roop/ui`, components and `src/styles.css` (colors, radii, motion)
-- `apps/`: playground and docs, added in later PRs
+- `apps/playground`: one page that imports `@roop/ui` and shows each component
+- `apps/docs`: documentation site, added later
 
 ## License
 
