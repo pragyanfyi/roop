@@ -22,7 +22,6 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/90",
         secondary: "bg-muted text-foreground hover:bg-accent",
-        glass: "glass text-foreground hover:bg-glass/80",
         outline: "border border-input bg-transparent text-foreground hover:bg-accent",
         ghost: "bg-transparent text-foreground hover:bg-accent",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",

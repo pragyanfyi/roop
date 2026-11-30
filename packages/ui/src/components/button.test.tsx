@@ -31,12 +31,12 @@ describe("Button", () => {
 
   it("applies variant and size classes and merges className", () => {
     render(
-      <Button variant="glass" size="lg" className="w-full">
+      <Button variant="secondary" size="lg" className="w-full">
         Save
       </Button>,
     );
     const button = screen.getByRole("button", { name: "Save" });
-    expect(button).toHaveClass("glass", "h-12", "w-full");
+    expect(button).toHaveClass("bg-muted", "h-12", "w-full");
   });
 
   it("stays pending while an async onClick runs and ignores presses", async () => {
