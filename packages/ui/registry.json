@@ -1,0 +1,90 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "roop",
+  "homepage": "https://roop.dev",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "roop's colors, radius and motion tokens for light and dark.",
+      "cssVars": {
+        "theme": {
+          "radius-sm": "calc(var(--radius) - 4px)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)",
+          "radius-2xl": "calc(var(--radius) + 8px)",
+          "ease-out": "var(--motion-ease-out)",
+          "ease-in-out": "var(--motion-ease-in-out)"
+        },
+        "light": {
+          "background": "oklch(0.985 0 0)",
+          "foreground": "oklch(0.145 0 0)",
+          "muted": "oklch(0.955 0 0)",
+          "muted-foreground": "oklch(0.47 0 0)",
+          "primary": "oklch(0.145 0 0)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "accent": "oklch(0.94 0 0)",
+          "accent-foreground": "oklch(0.145 0 0)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "destructive-foreground": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 0.1)",
+          "input": "oklch(0 0 0 / 0.12)",
+          "ring": "oklch(0.145 0 0 / 0.35)",
+          "radius": "0.75rem",
+          "motion-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "motion-ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+          "duration-fast": "120ms",
+          "duration-normal": "200ms",
+          "duration-slow": "360ms"
+        },
+        "dark": {
+          "background": "oklch(0.145 0 0)",
+          "foreground": "oklch(0.94 0 0)",
+          "muted": "oklch(0.2 0 0)",
+          "muted-foreground": "oklch(0.7 0 0)",
+          "primary": "oklch(0.94 0 0)",
+          "primary-foreground": "oklch(0.145 0 0)",
+          "accent": "oklch(0.24 0 0)",
+          "accent-foreground": "oklch(0.94 0 0)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "destructive-foreground": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 0.1)",
+          "input": "oklch(1 0 0 / 0.14)",
+          "ring": "oklch(0.94 0 0 / 0.4)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          "*": { "border-color": "var(--border)" },
+          "body": { "background-color": "var(--background)", "color": "var(--foreground)" }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ":root": {
+            "--duration-fast": "0ms",
+            "--duration-normal": "0ms",
+            "--duration-slow": "0ms"
+          }
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "The cn class-name helper used by every roop component.",
+      "dependencies": ["cn@0.5.2"],
+      "files": [{ "path": "src/lib/utils.ts", "type": "registry:lib", "target": "@lib/utils.ts" }]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A button with variants, sizes and a pending state for async actions.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [{ "path": "src/components/button.tsx", "type": "registry:ui" }]
+    }
+  ]
+}
