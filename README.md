@@ -21,8 +21,14 @@ A React UI library, distributed as a [shadcn](https://ui.shadcn.com) registry.
 ## Planned usage
 
 ```bash
+# once per project: roop's colors, radius and motion tokens
+npx shadcn add https://roop.dev/r/theme.json
+
+# then any component
 npx shadcn add https://roop.dev/r/button.json
 ```
+
+Components only add theme tokens your project is missing. Add `theme` itself to switch your project to roop's look.
 
 The URL is a placeholder and will change once the registry is live.
 

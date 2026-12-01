@@ -15,7 +15,7 @@ Each component PR contains everything for that component:
 
 1. The component in `packages/ui`
 2. A Vitest test
-3. Its registry item
+3. Its registry item in `packages/ui/registry.json`
 4. A section on the playground page showing variants and states
 
 ## Development
@@ -39,6 +39,14 @@ CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR an
 `.oxlintrc.json` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) through Oxlint. Biome still handles formatting and general linting. The rules keep components on roop's tokens: no raw palette colors, no arbitrary values, no inline styles, no classes Tailwind can't generate, and no dynamically built class names. Apps may only add layout classes to roop components. `no-restyle` is off inside `packages/ui`, because that's where styling lives. If a rule blocks you, add a token or a variant instead of an exception.
 
 A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome and the design-system rules on staged files. It installs on `pnpm install`.
+
+### Registry
+
+`packages/ui/registry.json` lists every item roop ships. `pnpm build` writes the installable JSON to `packages/ui/dist/r`.
+
+- Components import other roop files through `#/` (for example `#/lib/utils`), never with relative paths. Inside the repo `#/` maps to `src`. On install, shadcn rewrites it to the user's own aliases. Relative imports would be copied as-is and break.
+- Point `registryDependencies` at full URLs (`https://roop.dev/r/<name>.json`). Bare names resolve to shadcn's own registry.
+- The `theme` item mirrors `src/styles.css`. Change both together. `src/registry.test.ts` fails when they drift, when a file imports a package its item doesn't list, or when a file uses a relative import.
 
 Layout:
 
