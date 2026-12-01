@@ -9,8 +9,8 @@
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean && rm -rf node_modules",
-    "lint": "biome check .",
-    "lint:fix": "biome check --write .",
+    "lint": "biome check . && oxlint --deny-warnings",
+    "lint:fix": "biome check --write . && oxlint --deny-warnings",
     "format": "biome format --write .",
     "prepare": "simple-git-hooks",
     "test": "turbo run test",
@@ -18,7 +18,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
+    "@shadcn/lint": "^0.2.5",
     "lint-staged": "^17.6.3",
+    "oxlint": "^1.96.0",
     "simple-git-hooks": "^2.14.0",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2"
@@ -27,6 +29,7 @@
     "pre-commit": "pnpm exec lint-staged"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,jsonc,css}": "biome check --write --no-errors-on-unmatched"
+    "*.{js,jsx,ts,tsx,json,jsonc,css}": "biome check --write --no-errors-on-unmatched",
+    "*.{js,jsx,ts,tsx}": "oxlint --deny-warnings"
   }
 }

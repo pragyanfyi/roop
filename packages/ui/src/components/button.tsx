@@ -9,9 +9,9 @@ const buttonVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap font-medium",
     "rounded-lg outline-none select-none",
-    "transition-[background-color,box-shadow,transform,opacity] duration-(--duration-normal) ease-out",
+    "transition duration-(--duration-normal) ease-out",
     "focus-visible:ring-3 focus-visible:ring-ring",
-    "active:scale-[0.98]",
+    "active:scale-98",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:active:scale-100",
     "data-pending:cursor-progress",
     "disabled:cursor-not-allowed disabled:opacity-50",
