@@ -14,6 +14,9 @@ importers:
       '@shadcn/lint':
         specifier: ^0.2.5
         version: 0.2.5
+      cn:
+        specifier: 0.5.2
+        version: 0.5.2
       lint-staged:
         specifier: ^17.6.3
         version: 17.6.3

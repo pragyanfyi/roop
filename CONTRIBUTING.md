@@ -40,6 +40,15 @@ CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR an
 
 A pre-commit hook (`simple-git-hooks` + `lint-staged`) runs Biome and the design-system rules on staged files. It installs on `pnpm install`.
 
+### Testing
+
+Component tests use Testing Library with helpers from [`@ui-sdk/core/testing`](https://ui-sdk.dev/docs/core/testing):
+
+- For a widget with an ARIA pattern (menu, tabs, dialog, switch, checkbox…), assert it with `checkPattern(element, "<pattern>")`.
+- When a popup or animation lands a moment after an event, wait with `await act(settle)` before asserting.
+
+`src/test/setup.ts` fixes the platform to `other`, so shortcut labels read `Ctrl`. It also stubs the popover and animation APIs that jsdom lacks. The stubs let popups mount but don't run native popup or animation behavior, so check those in a browser.
+
 ### Registry
 
 `packages/ui/registry.json` lists every item roop ships. `pnpm build` writes the installable JSON to `packages/ui/dist/r`.

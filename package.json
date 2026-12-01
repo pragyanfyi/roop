@@ -19,6 +19,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@shadcn/lint": "^0.2.5",
+    "cn": "0.5.2",
     "lint-staged": "^17.6.3",
     "oxlint": "^1.96.0",
     "simple-git-hooks": "^2.14.0",
