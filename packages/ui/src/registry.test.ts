@@ -6,6 +6,52 @@ import registry from "../registry.json";
 const REGISTRY_URL = "https://roop.dev/r/";
 const root = (path: string) => join(import.meta.dirname, "..", path);
 
+// The tokens shadcn themes and presets set. roop must define all of them so a preset re-skins it.
+const SHADCN_COLORS = [
+  "background",
+  "foreground",
+  "card",
+  "card-foreground",
+  "popover",
+  "popover-foreground",
+  "primary",
+  "primary-foreground",
+  "secondary",
+  "secondary-foreground",
+  "muted",
+  "muted-foreground",
+  "accent",
+  "accent-foreground",
+  "destructive",
+  "border",
+  "input",
+  "ring",
+  "chart-1",
+  "chart-2",
+  "chart-3",
+  "chart-4",
+  "chart-5",
+  "sidebar",
+  "sidebar-foreground",
+  "sidebar-primary",
+  "sidebar-primary-foreground",
+  "sidebar-accent",
+  "sidebar-accent-foreground",
+  "sidebar-border",
+  "sidebar-ring",
+] as const;
+
+// shadcn writes this scale into every project it initializes; roop's must match it exactly.
+const SHADCN_RADII = {
+  "radius-sm": "calc(var(--radius) * 0.6)",
+  "radius-md": "calc(var(--radius) * 0.8)",
+  "radius-lg": "var(--radius)",
+  "radius-xl": "calc(var(--radius) * 1.4)",
+  "radius-2xl": "calc(var(--radius) * 1.8)",
+  "radius-3xl": "calc(var(--radius) * 2.2)",
+  "radius-4xl": "calc(var(--radius) * 2.6)",
+};
+
 type Item = (typeof registry.items)[number] & {
   dependencies?: string[];
   registryDependencies?: string[];
@@ -60,6 +106,22 @@ describe("registry", () => {
         }
       }
     }
+  });
+
+  it("defines every shadcn theme token, in light and dark", () => {
+    const theme = items.find((item) => item.name === "theme");
+    if (!theme?.cssVars) throw new Error("theme item is missing cssVars");
+
+    for (const mode of ["light", "dark"] as const) {
+      const defined = Object.keys(theme.cssVars[mode]);
+      expect(defined, mode).toEqual(expect.arrayContaining([...SHADCN_COLORS]));
+    }
+    expect(Object.keys(theme.cssVars.light)).toContain("radius");
+    expect(Object.keys(theme.cssVars.theme)).toEqual(
+      expect.arrayContaining(Object.keys(SHADCN_RADII)),
+    );
+    for (const [name, value] of Object.entries(SHADCN_RADII))
+      expect(theme.cssVars.theme[name as keyof typeof theme.cssVars.theme], name).toBe(value);
   });
 
   it("keeps the theme item in sync with styles.css", () => {

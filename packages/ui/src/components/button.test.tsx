@@ -36,7 +36,7 @@ describe("Button", () => {
       </Button>,
     );
     const button = screen.getByRole("button", { name: "Save" });
-    expect(button).toHaveClass("bg-muted", "h-12", "w-full");
+    expect(button).toHaveClass("bg-secondary", "h-12", "w-full");
   });
 
   it("stays pending while an async onClick runs and ignores presses", async () => {
