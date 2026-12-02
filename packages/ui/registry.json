@@ -201,6 +201,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Ties a form control to its label, description and error, and groups fields in a field set.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/label.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

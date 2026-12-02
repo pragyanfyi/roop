@@ -1,6 +1,22 @@
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
 export { ButtonGroup, type ButtonGroupProps, buttonGroupVariants } from "./components/button-group";
 export {
+  Field,
+  FieldDescription,
+  type FieldDescriptionProps,
+  FieldError,
+  type FieldErrorProps,
+  FieldGroup,
+  type FieldGroupProps,
+  FieldLabel,
+  type FieldLabelProps,
+  FieldLegend,
+  type FieldLegendProps,
+  type FieldProps,
+  FieldSet,
+  type FieldSetProps,
+} from "./components/field";
+export {
   Input,
   InputClear,
   type InputClearProps,
