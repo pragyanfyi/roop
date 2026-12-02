@@ -34,6 +34,14 @@ pnpm lint:fix    # apply Biome fixes and format, then run the design-system rule
 
 CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR and checks the PR title format. Run the same three commands locally before pushing.
 
+### Theme tokens
+
+roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`), so any shadcn theme or preset re-skins roop components. roop's look comes from the values in `theme` and from how components are built, not from its own token names.
+
+- Use a shadcn token whenever one fits. A Card uses `bg-card`, a Popover uses `bg-popover`.
+- Add a roop token only for something shadcn has no token for (today that's motion: `--duration-*` and `--motion-ease-*`). Give it a value in `styles.css`, and the registry test will check that `theme` stays in sync.
+- Use the radius scale (`rounded-sm` to `rounded-4xl`). It's shadcn's scale, calculated from `--radius`, so changing one value reshapes every component.
+
 ### Design-system rules
 
 `.oxlintrc.json` runs [`@shadcn/lint`](https://github.com/shadcn-ui/lint) through Oxlint. Biome still handles formatting and general linting. The rules keep components on roop's tokens: no raw palette colors, no arbitrary values, no inline styles, no classes Tailwind can't generate, and no dynamically built class names. Apps may only add layout classes to roop components. `no-restyle` is off inside `packages/ui`, because that's where styling lives. If a rule blocks you, add a token or a variant instead of an exception.

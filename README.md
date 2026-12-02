@@ -28,7 +28,7 @@ npx shadcn add https://roop.dev/r/theme.json
 npx shadcn add https://roop.dev/r/button.json
 ```
 
-Components only add theme tokens your project is missing. Add `theme` itself to switch your project to roop's look.
+roop uses shadcn's theme tokens, so your existing shadcn theme or preset (colors, radius) styles roop components too. Components only add theme tokens your project is missing. Add `theme` itself to switch your project to roop's look.
 
 The URL is a placeholder and will change once the registry is live.
 
