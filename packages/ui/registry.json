@@ -233,6 +233,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "A checkbox that can be checked, unchecked or indeterminate, and a group that checks values under one name.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

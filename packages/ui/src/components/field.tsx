@@ -15,14 +15,29 @@ import { cn } from "#/lib/utils";
 
 type FieldProps = Omit<React.ComponentProps<typeof FieldPrimitive>, "className"> & {
   className?: string;
+  /**
+   * `vertical` stacks the label above the control. `horizontal` puts a small control like a
+   * Checkbox first with its label beside it, and moves the description and error to lines below,
+   * indented to line up with the label beside a `size-4` control.
+   */
+  orientation?: "vertical" | "horizontal";
 };
 
 // Ties a control to its label, description and error. roop controls like Input join the field on
 // their own: they take its id, name and disabled state, and get `aria-labelledby`,
 // `aria-describedby` and `aria-invalid`. The root is the `group` Label dims from when disabled.
-function Field({ className, ...props }: FieldProps) {
+function Field({ className, orientation = "vertical", ...props }: FieldProps) {
   return (
-    <FieldPrimitive className={cn("group flex w-full flex-col gap-2", className)} {...props} />
+    <FieldPrimitive
+      data-orientation={orientation}
+      className={cn(
+        "group flex w-full flex-col gap-2",
+        "data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap",
+        "data-[orientation=horizontal]:items-center data-[orientation=horizontal]:gap-x-2",
+        className,
+      )}
+      {...props}
+    />
   );
 }
 
@@ -54,6 +69,7 @@ function FieldDescription({ className, ...props }: FieldDescriptionProps) {
     <FieldDescriptionPrimitive
       className={cn(
         "text-sm leading-normal font-normal text-muted-foreground",
+        "group-data-[orientation=horizontal]:basis-full group-data-[orientation=horizontal]:pl-6",
         "data-disabled:opacity-50",
         "[&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground",
         className,
@@ -71,7 +87,11 @@ type FieldErrorProps = Omit<React.ComponentProps<typeof FieldErrorPrimitive>, "c
 function FieldError({ className, ...props }: FieldErrorProps) {
   return (
     <FieldErrorPrimitive
-      className={cn("text-sm font-normal text-destructive", className)}
+      className={cn(
+        "text-sm font-normal text-destructive",
+        "group-data-[orientation=horizontal]:basis-full group-data-[orientation=horizontal]:pl-6",
+        className,
+      )}
       {...props}
     />
   );

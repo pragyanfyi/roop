@@ -96,6 +96,42 @@ describe("Field", () => {
     expect(screen.getByText("Name")).toHaveClass("w-fit", "mb-1");
     expect(screen.getByText("Name").parentElement).toHaveClass("flex-col", "max-w-sm");
   });
+
+  it("stacks vertically by default", () => {
+    render(
+      <Field>
+        <FieldLabel>Name</FieldLabel>
+        <Input />
+      </Field>,
+    );
+    expect(screen.getByText("Name").parentElement).toHaveAttribute("data-orientation", "vertical");
+  });
+
+  it("puts its label beside the control and its description below when horizontal", () => {
+    render(
+      <Field orientation="horizontal" invalid>
+        <Input />
+        <FieldLabel>Name</FieldLabel>
+        <FieldDescription>Your full name.</FieldDescription>
+        <FieldError>Enter a name.</FieldError>
+      </Field>,
+    );
+    const field = screen.getByText("Name").parentElement;
+    expect(field).toHaveAttribute("data-orientation", "horizontal");
+    expect(field).toHaveClass(
+      "data-[orientation=horizontal]:flex-row",
+      "data-[orientation=horizontal]:items-center",
+    );
+    expect(screen.getByText("Your full name.")).toHaveClass(
+      "group-data-[orientation=horizontal]:basis-full",
+    );
+    expect(screen.getByText("Enter a name.")).toHaveClass(
+      "group-data-[orientation=horizontal]:basis-full",
+    );
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveAccessibleDescription(
+      "Your full name. Enter a name.",
+    );
+  });
 });
 
 describe("FieldSet", () => {

@@ -1,6 +1,12 @@
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
 export { ButtonGroup, type ButtonGroupProps, buttonGroupVariants } from "./components/button-group";
 export {
+  Checkbox,
+  CheckboxGroup,
+  type CheckboxGroupProps,
+  type CheckboxProps,
+} from "./components/checkbox";
+export {
   Field,
   FieldDescription,
   type FieldDescriptionProps,
