@@ -17,8 +17,9 @@ type FieldProps = Omit<React.ComponentProps<typeof FieldPrimitive>, "className">
   className?: string;
   /**
    * `vertical` stacks the label above the control. `horizontal` puts a small control like a
-   * Checkbox first with its label beside it, and moves the description and error to lines below,
-   * indented to line up with the label beside a `size-4` control.
+   * Checkbox or Switch beside its label, with the description and error on lines below, lined up
+   * with the label. Put the control first to lead with it, or the label first to end the row with
+   * the control, like a settings row.
    */
   orientation?: "vertical" | "horizontal";
 };
@@ -26,14 +27,24 @@ type FieldProps = Omit<React.ComponentProps<typeof FieldPrimitive>, "className">
 // Ties a control to its label, description and error. roop controls like Input join the field on
 // their own: they take its id, name and disabled state, and get `aria-labelledby`,
 // `aria-describedby` and `aria-invalid`. The root is the `group` Label dims from when disabled.
+//
+// Horizontal is a two-column grid whose columns size to their content, so the text lines up
+// beside a control of any width. Control first: the control takes the first column and the label,
+// description and error stack in the second. Label first: they stack in the first column, and the
+// control takes the second, on the label's row, pushed to the end.
 function Field({ className, orientation = "vertical", ...props }: FieldProps) {
   return (
     <FieldPrimitive
       data-orientation={orientation}
       className={cn(
         "group flex w-full flex-col gap-2",
-        "data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap",
-        "data-[orientation=horizontal]:items-center data-[orientation=horizontal]:gap-x-2",
+        "data-[orientation=horizontal]:grid data-[orientation=horizontal]:items-center",
+        "data-[orientation=horizontal]:justify-start data-[orientation=horizontal]:gap-x-2",
+        "data-[orientation=horizontal]:*:col-start-2 data-[orientation=horizontal]:*:first:col-start-1",
+        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:justify-between",
+        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:*:col-start-1",
+        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:[&>:not([data-slot=label],[data-slot^=field-])]:col-start-2",
+        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:[&>:not([data-slot=label],[data-slot^=field-])]:row-start-1",
         className,
       )}
       {...props}
@@ -69,7 +80,6 @@ function FieldDescription({ className, ...props }: FieldDescriptionProps) {
     <FieldDescriptionPrimitive
       className={cn(
         "text-sm leading-normal font-normal text-muted-foreground",
-        "group-data-[orientation=horizontal]:basis-full group-data-[orientation=horizontal]:pl-6",
         "data-disabled:opacity-50",
         "[&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:text-foreground",
         className,
@@ -87,11 +97,7 @@ type FieldErrorProps = Omit<React.ComponentProps<typeof FieldErrorPrimitive>, "c
 function FieldError({ className, ...props }: FieldErrorProps) {
   return (
     <FieldErrorPrimitive
-      className={cn(
-        "text-sm font-normal text-destructive",
-        "group-data-[orientation=horizontal]:basis-full group-data-[orientation=horizontal]:pl-6",
-        className,
-      )}
+      className={cn("text-sm font-normal text-destructive", className)}
       {...props}
     />
   );
