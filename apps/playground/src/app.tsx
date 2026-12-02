@@ -1,4 +1,4 @@
-import { Button, ButtonGroup, Input, InputClear, InputGroup, Separator } from "@roop/ui";
+import { Button, ButtonGroup, Input, InputClear, InputGroup, Label, Separator } from "@roop/ui";
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
 const sizes = ["sm", "md", "lg"] as const;
@@ -158,6 +158,40 @@ export function App() {
             </InputGroup>
             <Button variant="outline">Go</Button>
           </ButtonGroup>
+        </div>
+      </section>
+
+      <h1 className="text-3xl font-semibold tracking-tight">Label</h1>
+
+      <section className="flex max-w-sm flex-col gap-6">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">with an input</h2>
+          <Label htmlFor="label-email">Email</Label>
+          <Input id="label-email" type="email" placeholder="you@example.com" />
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">wrapping a checkbox</h2>
+          <Label>
+            <input type="checkbox" defaultChecked />
+            Send me product updates
+          </Label>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">disabled</h2>
+          <Label>
+            <input type="checkbox" disabled />
+            Remember me (wrapped)
+          </Label>
+          <div className="flex items-center gap-2">
+            <input id="label-peer" type="checkbox" className="peer" disabled />
+            <Label htmlFor="label-peer">Remember me (peer)</Label>
+          </div>
+          <div className="group flex flex-col gap-3" data-disabled="">
+            <Label htmlFor="label-group">Username (group)</Label>
+            <Input id="label-group" placeholder="Disabled" disabled />
+          </div>
         </div>
       </section>
     </main>

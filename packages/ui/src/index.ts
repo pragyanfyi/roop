@@ -8,5 +8,6 @@ export {
   type InputGroupProps,
   type InputProps,
 } from "./components/input";
+export { Label, type LabelProps } from "./components/label";
 export { Separator, type SeparatorProps } from "./components/separator";
 export { cn } from "./lib/utils";
