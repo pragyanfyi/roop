@@ -219,6 +219,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "A multi-line text field that can grow with its text and submit on a shortcut.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

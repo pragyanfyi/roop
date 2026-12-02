@@ -26,4 +26,5 @@ export {
 } from "./components/input";
 export { Label, type LabelProps } from "./components/label";
 export { Separator, type SeparatorProps } from "./components/separator";
+export { Textarea, type TextareaProps } from "./components/textarea";
 export { cn } from "./lib/utils";
