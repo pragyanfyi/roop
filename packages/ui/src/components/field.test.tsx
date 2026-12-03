@@ -118,18 +118,35 @@ describe("Field", () => {
     );
     const field = screen.getByText("Name").parentElement;
     expect(field).toHaveAttribute("data-orientation", "horizontal");
+    // A grid whose first column fits the control, so the text lines up beside any control width.
     expect(field).toHaveClass(
-      "data-[orientation=horizontal]:flex-row",
+      "data-[orientation=horizontal]:grid",
       "data-[orientation=horizontal]:items-center",
+      "data-[orientation=horizontal]:justify-start",
+      "data-[orientation=horizontal]:*:col-start-2",
+      "data-[orientation=horizontal]:*:first:col-start-1",
     );
-    expect(screen.getByText("Your full name.")).toHaveClass(
-      "group-data-[orientation=horizontal]:basis-full",
-    );
-    expect(screen.getByText("Enter a name.")).toHaveClass(
-      "group-data-[orientation=horizontal]:basis-full",
-    );
+    expect(screen.getByText("Your full name.")).not.toHaveClass("pl-6");
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveAccessibleDescription(
       "Your full name. Enter a name.",
+    );
+  });
+
+  it("ends the row with the control when the label comes first", () => {
+    render(
+      <Field orientation="horizontal">
+        <FieldLabel>Name</FieldLabel>
+        <Input />
+        <FieldDescription>Your full name.</FieldDescription>
+      </Field>,
+    );
+    const field = screen.getByText("Name").parentElement;
+    expect(field).toHaveClass(
+      "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:justify-between",
+      "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:*:col-start-1",
+    );
+    expect(screen.getByRole("textbox", { name: "Name" })).toHaveAccessibleDescription(
+      "Your full name.",
     );
   });
 });
