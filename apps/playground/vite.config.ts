@@ -10,6 +10,9 @@ export default defineConfig({
     alias: [
       { find: "@roop/ui/styles.css", replacement: ui("styles.css") },
       { find: "@roop/ui", replacement: ui("index.ts") },
+      // @roop/ui's own `#/` imports resolve to dist through its package.json `imports`. Map them to
+      // src so the playground runs on source and never needs a fresh build of @roop/ui.
+      { find: /^#\/(.*)$/, replacement: ui("$1") },
     ],
   },
 });
