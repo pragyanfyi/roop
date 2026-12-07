@@ -10,6 +10,7 @@
       "description": "roop's colors, radius and motion tokens for light and dark, using shadcn's token names.",
       "cssVars": {
         "theme": {
+          "radius-xs": "calc(var(--radius) * 0.25)",
           "radius-sm": "calc(var(--radius) * 0.6)",
           "radius-md": "calc(var(--radius) * 0.8)",
           "radius-lg": "var(--radius)",
