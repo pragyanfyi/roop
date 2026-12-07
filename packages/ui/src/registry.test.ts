@@ -52,10 +52,12 @@ const SHADCN_RADII = {
   "radius-4xl": "calc(var(--radius) * 2.6)",
 };
 
+type CssRule = { [key: string]: string | CssRule };
 type Item = (typeof registry.items)[number] & {
   dependencies?: string[];
   registryDependencies?: string[];
   files?: { path: string }[];
+  css?: Record<string, unknown>;
 };
 const items: Item[] = registry.items;
 const names = new Set(items.map((item) => item.name));
@@ -68,6 +70,36 @@ function readVars(css: string, selector: string): Record<string, string> {
   return Object.fromEntries(
     [...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]),
   );
+}
+
+// Parse the body of the CSS block opened by `selector {` into the nested object shape an item's
+// `css` uses: declarations become `property: value`, nested rules become objects.
+function readBlock(css: string, selector: string): CssRule {
+  const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
+  const start = source.indexOf(`${selector} {`);
+  if (start === -1) throw new Error(`${selector} not found in styles.css`);
+  let i = start + selector.length + 2;
+  const parse = (): CssRule => {
+    const rule: CssRule = {};
+    let text = "";
+    while (i < source.length) {
+      const char = source[i++];
+      if (char === "{") {
+        rule[text.trim()] = parse();
+        text = "";
+      } else if (char === "}") {
+        return rule;
+      } else if (char === ";") {
+        const colon = text.indexOf(":");
+        rule[text.slice(0, colon).trim()] = text.slice(colon + 1).trim();
+        text = "";
+      } else {
+        text += char;
+      }
+    }
+    throw new Error(`${selector} is not closed in styles.css`);
+  };
+  return parse();
 }
 
 describe("registry", () => {
@@ -163,5 +195,13 @@ describe("registry", () => {
         Object.entries(themeInline).filter(([name]) => !name.startsWith("color-")),
       ),
     );
+  });
+
+  it("keeps each item's css in sync with styles.css", () => {
+    const css = readFileSync(root("src/styles.css"), "utf8");
+    for (const item of items) {
+      for (const [selector, rule] of Object.entries(item.css ?? {}))
+        expect(readBlock(css, selector), `${item.name}: ${selector}`).toEqual(rule);
+    }
   });
 });

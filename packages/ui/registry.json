@@ -219,7 +219,30 @@
           "path": "src/components/field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@utility field-horizontal": {
+          "display": "grid",
+          "align-items": "center",
+          "justify-content": "start",
+          "grid-auto-flow": "row dense",
+          "& > *": {
+            "grid-column-start": "2"
+          },
+          "& > :first-child": {
+            "grid-column-start": "1"
+          },
+          "&:has(> [data-slot=\"label\"]:first-child)": {
+            "justify-content": "space-between"
+          },
+          "&:has(> [data-slot=\"label\"]:first-child) > *": {
+            "grid-column-start": "1"
+          },
+          "&:has(> [data-slot=\"label\"]:first-child) > :not([data-slot=\"label\"], [data-slot^=\"field-\"])": {
+            "grid-column-start": "2"
+          }
+        }
+      }
     },
     {
       "name": "textarea",
