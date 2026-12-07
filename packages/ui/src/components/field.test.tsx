@@ -118,14 +118,8 @@ describe("Field", () => {
     );
     const field = screen.getByText("Name").parentElement;
     expect(field).toHaveAttribute("data-orientation", "horizontal");
-    // A grid whose first column fits the control, so the text lines up beside any control width.
-    expect(field).toHaveClass(
-      "data-[orientation=horizontal]:grid",
-      "data-[orientation=horizontal]:items-center",
-      "data-[orientation=horizontal]:justify-start",
-      "data-[orientation=horizontal]:*:col-start-2",
-      "data-[orientation=horizontal]:*:first:col-start-1",
-    );
+    // The `field-horizontal` utility in styles.css lays it out; jsdom can't, so check it in a browser.
+    expect(field).toHaveClass("data-[orientation=horizontal]:field-horizontal");
     expect(screen.getByText("Your full name.")).not.toHaveClass("pl-6");
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveAccessibleDescription(
       "Your full name. Enter a name.",
@@ -141,10 +135,8 @@ describe("Field", () => {
       </Field>,
     );
     const field = screen.getByText("Name").parentElement;
-    expect(field).toHaveClass(
-      "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:justify-between",
-      "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:*:col-start-1",
-    );
+    expect(field).toHaveAttribute("data-orientation", "horizontal");
+    expect(field).toHaveClass("data-[orientation=horizontal]:field-horizontal");
     expect(screen.getByRole("textbox", { name: "Name" })).toHaveAccessibleDescription(
       "Your full name.",
     );

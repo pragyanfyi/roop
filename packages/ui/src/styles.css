@@ -173,6 +173,45 @@
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+
+/* Horizontal Field: a grid whose columns size to their content, so the text lines up beside a
+   control of any width. Control first: the control takes the first column and the label,
+   description and error stack in the second. Label first: the text stacks in the first column and
+   the control takes the second, pushed to the end of the row; `dense` keeps it on the label's row
+   wherever it sits in the markup, and stacks any extra controls below it. Children are told apart
+   by `data-slot`: label, `field-*` parts, and anything else is a control. The field item in
+   registry.json carries a copy of this block; registry.test.ts keeps them in sync. */
+@utility field-horizontal {
+  display: grid;
+  align-items: center;
+  justify-content: start;
+  grid-auto-flow: row dense;
+
+  & > * {
+    grid-column-start: 2;
+  }
+
+  & > :first-child {
+    grid-column-start: 1;
+  }
+
+  /* One level of nesting only: shadcn's installer flattens deeper nesting wrongly. */
+  &:has(> [data-slot="label"]:first-child) {
+    justify-content: space-between;
+  }
+
+  &:has(> [data-slot="label"]:first-child) > * {
+    grid-column-start: 1;
+  }
+
+  &:has(> [data-slot="label"]:first-child) > :not([data-slot="label"], [data-slot^="field-"]) {
+    grid-column-start: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;

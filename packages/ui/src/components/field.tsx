@@ -28,23 +28,15 @@ type FieldProps = Omit<React.ComponentProps<typeof FieldPrimitive>, "className">
 // their own: they take its id, name and disabled state, and get `aria-labelledby`,
 // `aria-describedby` and `aria-invalid`. The root is the `group` Label dims from when disabled.
 //
-// Horizontal is a two-column grid whose columns size to their content, so the text lines up
-// beside a control of any width. Control first: the control takes the first column and the label,
-// description and error stack in the second. Label first: they stack in the first column, and the
-// control takes the second, on the label's row, pushed to the end.
+// Horizontal layout lives in the `field-horizontal` utility in styles.css. It finds the label,
+// description and error by their `data-slot`, and treats every other child as the control.
 function Field({ className, orientation = "vertical", ...props }: FieldProps) {
   return (
     <FieldPrimitive
       data-orientation={orientation}
       className={cn(
         "group flex w-full flex-col gap-2",
-        "data-[orientation=horizontal]:grid data-[orientation=horizontal]:items-center",
-        "data-[orientation=horizontal]:justify-start data-[orientation=horizontal]:gap-x-2",
-        "data-[orientation=horizontal]:*:col-start-2 data-[orientation=horizontal]:*:first:col-start-1",
-        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:justify-between",
-        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:*:col-start-1",
-        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:[&>:not([data-slot=label],[data-slot^=field-])]:col-start-2",
-        "data-[orientation=horizontal]:has-[>[data-slot=label]:first-child]:[&>:not([data-slot=label],[data-slot^=field-])]:row-start-1",
+        "data-[orientation=horizontal]:field-horizontal",
         className,
       )}
       {...props}
