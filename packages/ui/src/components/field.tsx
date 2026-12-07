@@ -9,9 +9,25 @@ import {
   Field as FieldPrimitive,
   FieldSet as FieldSetPrimitive,
 } from "@ui-sdk/react/field";
-import type * as React from "react";
+import * as React from "react";
 import { Label } from "#/components/label";
 import { cn } from "#/lib/utils";
+
+// What a FieldSet tells the groups inside it: the ids of its legend and of the descriptions placed
+// directly in it. Right in the set, the legend and descriptions register here. A Field passes the
+// ids on only until a FieldLabel registers with it, so a labelled field's group takes the field's
+// label and description instead, and a field used only for its invalid state keeps the set's.
+type FieldSetContextValue = {
+  legendId: string | undefined;
+  descriptionIds: string[];
+  setLegendId?: (id: string | undefined) => void;
+  addDescriptionId?: (id: string) => () => void;
+  addLabel?: () => () => void;
+};
+
+const noDescriptions: string[] = [];
+
+const FieldSetContext = React.createContext<FieldSetContextValue | null>(null);
 
 type FieldProps = Omit<React.ComponentProps<typeof FieldPrimitive>, "className"> & {
   className?: string;
@@ -30,7 +46,22 @@ type FieldProps = Omit<React.ComponentProps<typeof FieldPrimitive>, "className">
 //
 // Horizontal layout lives in the `field-horizontal` utility in styles.css. It finds the label,
 // description and error by their `data-slot`, and treats every other child as the control.
-function Field({ className, orientation = "vertical", ...props }: FieldProps) {
+function Field({ className, orientation = "vertical", children, ...props }: FieldProps) {
+  const set = React.useContext(FieldSetContext);
+  const [labels, setLabels] = React.useState(0);
+  const addLabel = React.useCallback(() => {
+    setLabels((count) => count + 1);
+    return () => setLabels((count) => count - 1);
+  }, []);
+  const inherited = set && labels === 0 ? set : undefined;
+  const context = React.useMemo(
+    () => ({
+      legendId: inherited?.legendId,
+      descriptionIds: inherited?.descriptionIds ?? noDescriptions,
+      addLabel,
+    }),
+    [inherited?.legendId, inherited?.descriptionIds, addLabel],
+  );
   return (
     <FieldPrimitive
       data-orientation={orientation}
@@ -40,7 +71,13 @@ function Field({ className, orientation = "vertical", ...props }: FieldProps) {
         className,
       )}
       {...props}
-    />
+    >
+      {(state) => (
+        <FieldSetContext.Provider value={context}>
+          {typeof children === "function" ? children(state) : children}
+        </FieldSetContext.Provider>
+      )}
+    </FieldPrimitive>
   );
 }
 
@@ -50,6 +87,8 @@ type FieldLabelProps = Omit<React.ComponentProps<typeof FieldLabelPrimitive>, "c
 
 // Renders roop's Label, so it looks and dims like one, and turns destructive with its field.
 function FieldLabel({ className, ...props }: FieldLabelProps) {
+  const addLabel = React.useContext(FieldSetContext)?.addLabel;
+  React.useLayoutEffect(() => addLabel?.(), [addLabel]);
   return (
     <FieldLabelPrimitive
       render={<Label />}
@@ -66,10 +105,20 @@ type FieldDescriptionProps = Omit<
   className?: string;
 };
 
-// Describes its Field, or, right inside a FieldSet, the whole set.
-function FieldDescription({ className, ...props }: FieldDescriptionProps) {
+// Describes its Field, or, right inside a FieldSet, the whole set: a RadioGroup or CheckboxGroup
+// in the set is described by it.
+function FieldDescription({ className, id, ...props }: FieldDescriptionProps) {
+  const addDescriptionId = React.useContext(FieldSetContext)?.addDescriptionId;
+  const made = React.useId();
+  const descriptionId = addDescriptionId ? (id ?? made) : id;
+  React.useLayoutEffect(() => {
+    if (addDescriptionId && descriptionId) {
+      return addDescriptionId(descriptionId);
+    }
+  }, [addDescriptionId, descriptionId]);
   return (
     <FieldDescriptionPrimitive
+      id={descriptionId}
       className={cn(
         "text-sm leading-normal font-normal text-muted-foreground",
         "data-disabled:opacity-50",
@@ -99,9 +148,25 @@ type FieldSetProps = Omit<React.ComponentProps<typeof FieldSetPrimitive>, "class
   className?: string;
 };
 
-// A native <fieldset>: `disabled` disables every control inside and dims every field.
+// A native <fieldset>: `disabled` disables every control inside and dims every field. Its legend
+// names, and its descriptions describe, a RadioGroup or CheckboxGroup right inside it, which a
+// <legend> alone doesn't reach.
 function FieldSet({ className, ...props }: FieldSetProps) {
-  return <FieldSetPrimitive className={cn("flex min-w-0 flex-col gap-6", className)} {...props} />;
+  const [legendId, setLegendId] = React.useState<string | undefined>();
+  const [descriptionIds, setDescriptionIds] = React.useState<string[]>([]);
+  const addDescriptionId = React.useCallback((id: string) => {
+    setDescriptionIds((ids) => [...ids, id]);
+    return () => setDescriptionIds((ids) => ids.filter((other) => other !== id));
+  }, []);
+  const context = React.useMemo(
+    () => ({ legendId, descriptionIds, setLegendId, addDescriptionId }),
+    [legendId, descriptionIds, addDescriptionId],
+  );
+  return (
+    <FieldSetContext.Provider value={context}>
+      <FieldSetPrimitive className={cn("flex min-w-0 flex-col gap-6", className)} {...props} />
+    </FieldSetContext.Provider>
+  );
 }
 
 type FieldLegendProps = Omit<React.ComponentProps<typeof FieldLegendPrimitive>, "className"> & {
@@ -110,10 +175,21 @@ type FieldLegendProps = Omit<React.ComponentProps<typeof FieldLegendPrimitive>, 
   variant?: "legend" | "label";
 };
 
-// Names its FieldSet. Keep it the set's first child.
-function FieldLegend({ className, variant = "legend", ...props }: FieldLegendProps) {
+// Names its FieldSet, and a RadioGroup or CheckboxGroup right inside it. Keep it the set's first
+// child.
+function FieldLegend({ className, id, variant = "legend", ...props }: FieldLegendProps) {
+  const setLegendId = React.useContext(FieldSetContext)?.setLegendId;
+  const made = React.useId();
+  const legendId = setLegendId ? (id ?? made) : id;
+  React.useLayoutEffect(() => {
+    if (setLegendId) {
+      setLegendId(legendId);
+      return () => setLegendId(undefined);
+    }
+  }, [setLegendId, legendId]);
   return (
     <FieldLegendPrimitive
+      id={legendId}
       data-variant={variant}
       className={cn(
         "mb-3 font-medium text-foreground",
@@ -135,6 +211,32 @@ function FieldGroup({ className, ...props }: FieldGroupProps) {
   return <FieldGroupPrimitive className={cn("flex w-full flex-col gap-6", className)} {...props} />;
 }
 
+type GroupLabelling = {
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  "aria-describedby"?: string;
+};
+
+/**
+ * For a group control like RadioGroup or CheckboxGroup: inside a FieldSet, and not in a Field with
+ * its own FieldLabel, names it by the set's legend and describes it by the set's descriptions. Its own
+ * `aria-label` or `aria-labelledby` wins over the legend, and its own `aria-describedby` comes
+ * ahead of the set's descriptions. Outside a FieldSet it returns the props unchanged.
+ */
+function useFieldSetGroup(props: GroupLabelling): GroupLabelling {
+  const set = React.useContext(FieldSetContext);
+  if (!set) {
+    return props;
+  }
+  const named = props["aria-label"] !== undefined || props["aria-labelledby"] !== undefined;
+  const describedBy = [props["aria-describedby"], ...set.descriptionIds].filter(Boolean).join(" ");
+  return {
+    "aria-label": props["aria-label"],
+    "aria-labelledby": named ? props["aria-labelledby"] : set.legendId,
+    "aria-describedby": describedBy || undefined,
+  };
+}
+
 export type {
   FieldDescriptionProps,
   FieldErrorProps,
@@ -144,4 +246,13 @@ export type {
   FieldProps,
   FieldSetProps,
 };
-export { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet };
+export {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+  useFieldSetGroup,
+};

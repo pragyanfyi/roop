@@ -6,6 +6,7 @@ import {
   Radio as RadioPrimitive,
 } from "@ui-sdk/react/radio";
 import type * as React from "react";
+import { useFieldSetGroup } from "#/components/field";
 import { cn } from "#/lib/utils";
 
 type RadioGroupProps<T extends string = string> = Omit<
@@ -17,10 +18,18 @@ type RadioGroupProps<T extends string = string> = Omit<
 
 // Radios that share one value and submit it under one `name`. The group is one tab stop, and arrow
 // keys move focus and check as they go, wrapping at the ends unless `loop` is false. In a Field or
-// a FieldSet the group, not each radio, takes the field's name, label and state. Stacks its radios;
-// pass a className like `flex-row` to lay them out in a row.
+// a FieldSet the group, not each radio, takes the field's name, label and state; in a FieldSet the
+// legend names it and the set's description describes it. Stacks its radios; pass a className like
+// `flex-row` to lay them out in a row.
 function RadioGroup<T extends string = string>({ className, ...props }: RadioGroupProps<T>) {
-  return <RadioGroupPrimitive className={cn("flex flex-col gap-3", className)} {...props} />;
+  const labelling = useFieldSetGroup(props);
+  return (
+    <RadioGroupPrimitive
+      className={cn("flex flex-col gap-3", className)}
+      {...props}
+      {...labelling}
+    />
+  );
 }
 
 type RadioGroupItemProps = Omit<React.ComponentProps<typeof RadioPrimitive>, "className"> & {

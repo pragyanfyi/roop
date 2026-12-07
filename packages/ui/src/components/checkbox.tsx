@@ -6,6 +6,7 @@ import {
   Checkbox as CheckboxPrimitive,
 } from "@ui-sdk/react/checkbox";
 import type * as React from "react";
+import { useFieldSetGroup } from "#/components/field";
 import { cn } from "#/lib/utils";
 
 type CheckboxProps = Omit<React.ComponentProps<typeof CheckboxPrimitive>, "className"> & {
@@ -78,9 +79,16 @@ type CheckboxGroupProps<T extends string = string> = Omit<
 
 // Checkboxes that submit under one `name` and share a list of checked `value`s. Give each
 // Checkbox a `value`. In a Field or a FieldSet the group, not each checkbox, takes the field's
-// name, label and state.
+// name, label and state; in a FieldSet the legend names it and the set's description describes it.
 function CheckboxGroup<T extends string = string>({ className, ...props }: CheckboxGroupProps<T>) {
-  return <CheckboxGroupPrimitive className={cn("flex flex-col gap-3", className)} {...props} />;
+  const labelling = useFieldSetGroup(props);
+  return (
+    <CheckboxGroupPrimitive
+      className={cn("flex flex-col gap-3", className)}
+      {...props}
+      {...labelling}
+    />
+  );
 }
 
 export type { CheckboxGroupProps, CheckboxProps };
