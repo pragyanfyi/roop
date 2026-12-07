@@ -30,6 +30,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export function App() {
   const [toppings, setToppings] = useState<string>();
   const [wifi, setWifi] = useState(true);
+  const [syncLocked, setSyncLocked] = useState(true);
   const [settings, setSettings] = useState<string>();
   const [plan, setPlan] = useState<string | null>("pro");
   const [shipping, setShipping] = useState<string>();
@@ -219,6 +220,18 @@ export function App() {
           <div className="group flex flex-col gap-3" data-disabled="">
             <Label htmlFor="label-group">Username (group)</Label>
             <Input id="label-group" placeholder="Disabled" disabled />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="label-before-switch" disabled>
+              Location access (label first)
+            </Label>
+            <Switch id="label-before-switch" disabled />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="label-before-checkbox" disabled>
+              Show previews (label first)
+            </Label>
+            <Checkbox id="label-before-checkbox" disabled defaultChecked />
           </div>
         </div>
       </section>
@@ -530,6 +543,30 @@ export function App() {
             Airplane mode (label first)
             <Switch />
           </Label>
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">settings rows, label first</h2>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="switch-lock-sync">Lock sync settings</Label>
+            <Switch id="switch-lock-sync" checked={syncLocked} onCheckedChange={setSyncLocked} />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="switch-sync" disabled={syncLocked}>
+              Sync over cellular
+            </Label>
+            <Switch id="switch-sync" disabled={syncLocked} />
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <Label htmlFor="switch-sync-photos" disabled={syncLocked}>
+              Include photos
+            </Label>
+            <Checkbox id="switch-sync-photos" disabled={syncLocked} defaultChecked />
+          </div>
+          <Field orientation="horizontal" disabled={syncLocked}>
+            <FieldLabel>Back up over cellular (field)</FieldLabel>
+            <Switch />
+          </Field>
         </div>
 
         <div className="flex flex-col gap-3">
