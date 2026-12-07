@@ -8,6 +8,8 @@ export {
 } from "./components/checkbox";
 export {
   Field,
+  FieldContent,
+  type FieldContentProps,
   FieldDescription,
   type FieldDescriptionProps,
   FieldError,
@@ -21,6 +23,8 @@ export {
   type FieldProps,
   FieldSet,
   type FieldSetProps,
+  FieldTitle,
+  type FieldTitleProps,
 } from "./components/field";
 export {
   Input,

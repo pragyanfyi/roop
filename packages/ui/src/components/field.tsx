@@ -10,7 +10,7 @@ import {
   FieldSet as FieldSetPrimitive,
 } from "@ui-sdk/react/field";
 import * as React from "react";
-import { Label } from "#/components/label";
+import { Label, type LabelProps } from "#/components/label";
 import { cn } from "#/lib/utils";
 
 // What a FieldSet tells the groups inside it: the ids of its legend and of the descriptions placed
@@ -86,13 +86,67 @@ type FieldLabelProps = Omit<React.ComponentProps<typeof FieldLabelPrimitive>, "c
 };
 
 // Renders roop's Label, so it looks and dims like one, and turns destructive with its field.
-function FieldLabel({ className, ...props }: FieldLabelProps) {
+//
+// Wrapped around a whole Field it becomes a choice card: a bordered box where a click anywhere
+// checks the Checkbox or RadioGroupItem inside. The card highlights while its control is checked,
+// rings while the control has keyboard focus, and turns destructive while it's invalid; those
+// styles live in the `field-card` utility in styles.css. Name the control with a FieldTitle inside
+// the field; a FieldDescription there describes it. A card labels nothing itself, so it renders a
+// plain Label that stays out of any Field around it, like one holding a whole RadioGroup of cards.
+function FieldLabel({ className, children, ...props }: FieldLabelProps) {
+  const card = React.isValidElement(children) && children.type === Field;
   const addLabel = React.useContext(FieldSetContext)?.addLabel;
-  React.useLayoutEffect(() => addLabel?.(), [addLabel]);
+  React.useLayoutEffect(() => (card ? undefined : addLabel?.()), [card, addLabel]);
+  const classes = cn(
+    "w-fit group-data-invalid:text-destructive",
+    "has-[>[data-slot=field]]:field-card",
+    className,
+  );
+  if (card) {
+    // Label takes the same props, but a `style` function gets its state rather than a field's.
+    const { render: _render, ...rest } = props as LabelProps;
+    return (
+      <Label className={classes} {...rest}>
+        {children}
+      </Label>
+    );
+  }
+  return (
+    <FieldLabelPrimitive render={<Label />} className={classes} {...props}>
+      {children}
+    </FieldLabelPrimitive>
+  );
+}
+
+type FieldContentProps = React.ComponentProps<"div">;
+
+// Stacks a FieldTitle over its FieldDescription beside a horizontal field's control, so the
+// control lines up with the title.
+function FieldContent({ className, ...props }: FieldContentProps) {
+  return (
+    <div
+      data-slot="field-content"
+      className={cn("flex flex-1 flex-col gap-1.5 leading-snug", className)}
+      {...props}
+    />
+  );
+}
+
+type FieldTitleProps = Omit<React.ComponentProps<typeof FieldLabelPrimitive>, "className"> & {
+  className?: string;
+};
+
+// Names its field's control like a FieldLabel, but as a plain block of text, for a field already
+// inside a label, like a choice card. Dims and turns destructive with its field.
+function FieldTitle({ className, ...props }: FieldTitleProps) {
   return (
     <FieldLabelPrimitive
-      render={<Label />}
-      className={cn("w-fit group-data-invalid:text-destructive", className)}
+      render={<div />}
+      className={cn(
+        "flex w-fit items-center gap-2 text-sm leading-snug font-medium text-foreground",
+        "group-data-disabled:opacity-50 group-data-invalid:text-destructive",
+        className,
+      )}
       {...props}
     />
   );
@@ -238,6 +292,7 @@ function useFieldSetGroup(props: GroupLabelling): GroupLabelling {
 }
 
 export type {
+  FieldContentProps,
   FieldDescriptionProps,
   FieldErrorProps,
   FieldGroupProps,
@@ -245,14 +300,17 @@ export type {
   FieldLegendProps,
   FieldProps,
   FieldSetProps,
+  FieldTitleProps,
 };
 export {
   Field,
+  FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
   FieldLegend,
   FieldSet,
+  FieldTitle,
   useFieldSetGroup,
 };
