@@ -40,7 +40,7 @@ roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`backgrou
 
 - Use a shadcn token whenever one fits. A Card uses `bg-card`, a Popover uses `bg-popover`.
 - Add a roop token only for something shadcn has no token for (today that's motion: `--duration-*` and `--motion-ease-*`). Give it a value in `styles.css`, and the registry test will check that `theme` stays in sync.
-- Use the radius scale (`rounded-sm` to `rounded-4xl`). It's shadcn's scale, calculated from `--radius`, so changing one value reshapes every component.
+- Use the radius scale (`rounded-xs` to `rounded-4xl`). It's calculated from `--radius`, so changing one value reshapes every component. `rounded-sm` to `rounded-4xl` are shadcn's scale. roop adds `radius-xs` (`--radius * 0.25`, 3px by default) for small controls like Checkbox, where `rounded-sm` would look round. A component that uses it gets the token on install, through its `theme` dependency, if the project doesn't define it yet.
 
 ### Design-system rules
 

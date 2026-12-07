@@ -124,6 +124,28 @@ describe("registry", () => {
       expect(theme.cssVars.theme[name as keyof typeof theme.cssVars.theme], name).toBe(value);
   });
 
+  it("only uses radii from the theme, so every component follows --radius", () => {
+    const theme = items.find((item) => item.name === "theme");
+    if (!theme?.cssVars) throw new Error("theme item is missing cssVars");
+    const radii = new Set(
+      Object.entries(theme.cssVars.theme)
+        .filter(([name, value]) => name.startsWith("radius-") && value.includes("var(--radius)"))
+        .map(([name]) => name.slice("radius-".length)),
+    );
+    expect(radii).toContain("xs");
+
+    for (const item of items) {
+      for (const file of item.files ?? []) {
+        const source = readFileSync(root(file.path), "utf8");
+        // `rounded-none` and `rounded-full` are shapes, not sizes, so they don't need a token.
+        for (const [, size = ""] of source.matchAll(
+          /\brounded(?:-[trblse]{1,2})?-(xs|sm|md|lg|\d?xl)\b/g,
+        ))
+          expect(radii.has(size), `${file.path}: rounded-${size}`).toBe(true);
+      }
+    }
+  });
+
   it("keeps the theme item in sync with styles.css", () => {
     const css = readFileSync(root("src/styles.css"), "utf8");
     const theme = items.find((item) => item.name === "theme");
