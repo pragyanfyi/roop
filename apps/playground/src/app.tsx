@@ -449,6 +449,30 @@ export function App() {
         </div>
 
         <div className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">invalid field set</h2>
+          <FieldSet>
+            <FieldLegend variant="label">Interests</FieldLegend>
+            <Field invalid>
+              <CheckboxGroup defaultValue={["design"]}>
+                <Label>
+                  <Checkbox value="design" />
+                  Design
+                </Label>
+                <Label>
+                  <Checkbox value="engineering" />
+                  Engineering
+                </Label>
+                <Label>
+                  <Checkbox value="writing" />
+                  Writing
+                </Label>
+              </CheckboxGroup>
+              <FieldError>Pick at least two interests.</FieldError>
+            </Field>
+          </FieldSet>
+        </div>
+
+        <div className="flex flex-col gap-3">
           <h2 className="text-sm font-medium text-muted-foreground">disabled field set</h2>
           <FieldSet disabled>
             <FieldLegend variant="label">Notifications</FieldLegend>

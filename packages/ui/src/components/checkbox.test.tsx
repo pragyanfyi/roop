@@ -306,6 +306,31 @@ describe("CheckboxGroup", () => {
     }
   });
 
+  it("is marked invalid by a field around the group, and its checkboxes turn destructive", () => {
+    render(
+      <FieldSet>
+        <FieldLegend variant="label">Toppings</FieldLegend>
+        <Field invalid>
+          <Toppings aria-label={undefined} defaultValue={["cheese"]} />
+          <FieldError>Pick at least two toppings.</FieldError>
+        </Field>
+      </FieldSet>,
+    );
+    const [fieldSet, group] = screen.getAllByRole("group");
+    expect(fieldSet).toHaveAccessibleName("Toppings");
+    expect(group).toHaveAttribute("aria-invalid", "true");
+    expect(group).toHaveAttribute("data-invalid");
+    expect(group).toHaveAccessibleDescription("Pick at least two toppings.");
+    for (const checkbox of screen.getAllByRole("checkbox")) {
+      expect(checkbox).not.toHaveAttribute("aria-invalid");
+      expect(checkbox).toHaveClass(
+        "in-aria-invalid:border-destructive",
+        "in-aria-invalid:data-checked:border-destructive",
+        "in-aria-invalid:data-indeterminate:border-destructive",
+      );
+    }
+  });
+
   it("stacks its checkboxes and merges className", () => {
     render(<Toppings className="gap-2" />);
     expect(screen.getByRole("group", { name: "Toppings" })).toHaveClass("flex-col", "gap-2");
