@@ -183,8 +183,10 @@
    description and error stack in the second. Label first: the text stacks in the first column and
    the control takes the second, pushed to the end of the row; `dense` keeps it on the label's row
    wherever it sits in the markup, and stacks any extra controls below it. Children are told apart
-   by `data-slot`: label, `field-*` parts, and anything else is a control. The field item in
-   registry.json carries a copy of this block; registry.test.ts keeps them in sync. */
+   by `data-slot`: label, `field-*` parts, and anything else is a control. A FieldContent, which
+   stacks a title over its description, aligns the row to its top, and when it comes first it
+   pushes the control to the end of the row like a label does. The field item in registry.json
+   carries a copy of this block; registry.test.ts keeps them in sync. */
 @utility field-horizontal {
   display: grid;
   align-items: center;
@@ -210,6 +212,59 @@
 
   &:has(> [data-slot="label"]:first-child) > :not([data-slot="label"], [data-slot^="field-"]) {
     grid-column-start: 2;
+  }
+
+  &:has(> [data-slot="field-content"]) {
+    align-items: start;
+  }
+
+  &:has(> [data-slot="field-content"]:first-child) {
+    justify-content: space-between;
+  }
+}
+
+/* Choice card: a FieldLabel wrapped around a whole Field. A bordered box that highlights while its
+   control is checked, rings while the control has keyboard focus, and turns destructive while the
+   control or a group around the card is invalid. The invalid rules come last and are at least as
+   specific as the checked and focus rules they override, so invalid always wins. The field item in
+   registry.json carries a copy of this block; registry.test.ts keeps them in sync. */
+@utility field-card {
+  width: 100%;
+  border-width: 1px;
+  border-radius: var(--radius-lg);
+  padding: --spacing(4);
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+
+  &:hover:not(:has(:disabled, [data-checked])) {
+    background-color: --alpha(var(--color-muted) / 50%);
+  }
+
+  &:has([data-checked]) {
+    border-color: var(--color-primary);
+    background-color: --alpha(var(--color-primary) / 5%);
+  }
+
+  &:where(.dark, .dark *):has([data-checked]) {
+    background-color: --alpha(var(--color-primary) / 10%);
+  }
+
+  &:has(:focus-visible) {
+    border-color: var(--color-ring);
+    box-shadow: 0 0 0 3px --alpha(var(--color-ring) / 50%);
+  }
+
+  &:is(:has([aria-invalid="true"]), [aria-invalid="true"] *) {
+    border-color: var(--color-destructive);
+  }
+
+  &:is(:has([aria-invalid="true"]), [aria-invalid="true"] *):has([data-checked]) {
+    background-color: --alpha(var(--color-destructive) / 5%);
+  }
+
+  &:is(:has([aria-invalid="true"]), [aria-invalid="true"] *):has(:focus-visible) {
+    box-shadow: 0 0 0 3px --alpha(var(--color-destructive) / 30%);
   }
 }
 

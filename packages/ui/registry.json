@@ -240,6 +240,44 @@
           },
           "&:has(> [data-slot=\"label\"]:first-child) > :not([data-slot=\"label\"], [data-slot^=\"field-\"])": {
             "grid-column-start": "2"
+          },
+          "&:has(> [data-slot=\"field-content\"])": {
+            "align-items": "start"
+          },
+          "&:has(> [data-slot=\"field-content\"]:first-child)": {
+            "justify-content": "space-between"
+          }
+        },
+        "@utility field-card": {
+          "width": "100%",
+          "border-width": "1px",
+          "border-radius": "var(--radius-lg)",
+          "padding": "--spacing(4)",
+          "transition-property": "color, background-color, border-color, box-shadow, opacity",
+          "transition-duration": "var(--duration-fast)",
+          "transition-timing-function": "var(--ease-out)",
+          "&:hover:not(:has(:disabled, [data-checked]))": {
+            "background-color": "--alpha(var(--color-muted) / 50%)"
+          },
+          "&:has([data-checked])": {
+            "border-color": "var(--color-primary)",
+            "background-color": "--alpha(var(--color-primary) / 5%)"
+          },
+          "&:where(.dark, .dark *):has([data-checked])": {
+            "background-color": "--alpha(var(--color-primary) / 10%)"
+          },
+          "&:has(:focus-visible)": {
+            "border-color": "var(--color-ring)",
+            "box-shadow": "0 0 0 3px --alpha(var(--color-ring) / 50%)"
+          },
+          "&:is(:has([aria-invalid=\"true\"]), [aria-invalid=\"true\"] *)": {
+            "border-color": "var(--color-destructive)"
+          },
+          "&:is(:has([aria-invalid=\"true\"]), [aria-invalid=\"true\"] *):has([data-checked])": {
+            "background-color": "--alpha(var(--color-destructive) / 5%)"
+          },
+          "&:is(:has([aria-invalid=\"true\"]), [aria-invalid=\"true\"] *):has(:focus-visible)": {
+            "box-shadow": "0 0 0 3px --alpha(var(--color-destructive) / 30%)"
           }
         }
       }
