@@ -293,14 +293,13 @@ describe("CheckboxGroup", () => {
     }
   });
 
-  it("is named by a FieldSet's legend and disabled with it", () => {
+  it("is disabled with a FieldSet", () => {
     render(
       <FieldSet disabled>
         <FieldLegend variant="label">Toppings</FieldLegend>
         <Toppings aria-label={undefined} />
       </FieldSet>,
     );
-    expect(screen.getByRole("group", { name: "Toppings" })).toBeInTheDocument();
     for (const checkbox of screen.getAllByRole("checkbox")) {
       expect(checkbox).toHaveAttribute("data-disabled");
     }
@@ -316,8 +315,9 @@ describe("CheckboxGroup", () => {
         </Field>
       </FieldSet>,
     );
-    const [fieldSet, group] = screen.getAllByRole("group");
-    expect(fieldSet).toHaveAccessibleName("Toppings");
+    const [fieldSet, group] = screen.getAllByRole("group", { name: "Toppings" });
+    expect(fieldSet).toHaveAttribute("data-slot", "field-set");
+    expect(group).toHaveAttribute("data-slot", "checkbox-group");
     expect(group).toHaveAttribute("aria-invalid", "true");
     expect(group).toHaveAttribute("data-invalid");
     expect(group).toHaveAccessibleDescription("Pick at least two toppings.");
@@ -329,6 +329,41 @@ describe("CheckboxGroup", () => {
         "in-aria-invalid:data-indeterminate:border-destructive",
       );
     }
+  });
+
+  it("is named by a FieldSet's legend and described by its description", async () => {
+    render(
+      <FieldSet>
+        <FieldLegend variant="label">Toppings</FieldLegend>
+        <FieldDescription>Pick as many as you like.</FieldDescription>
+        <Toppings aria-label={undefined} />
+      </FieldSet>,
+    );
+    const [set, group] = screen.getAllByRole("group", { name: "Toppings" });
+    expect(set).toHaveAttribute("data-slot", "field-set");
+    expect(group).toHaveAttribute("data-slot", "checkbox-group");
+    expect(set).toContainElement(group ?? null);
+    expect(group).toHaveAccessibleDescription("Pick as many as you like.");
+  });
+
+  it("keeps its own aria-label over a FieldSet's legend", () => {
+    render(
+      <FieldSet>
+        <FieldLegend>Pizza</FieldLegend>
+        <FieldDescription>Pick as many as you like.</FieldDescription>
+        <Toppings />
+      </FieldSet>,
+    );
+    const group = screen.getByRole("group", { name: "Toppings" });
+    expect(group).not.toHaveAttribute("aria-labelledby");
+    expect(group).toHaveAccessibleDescription("Pick as many as you like.");
+  });
+
+  it("isn't named or described outside a FieldSet", () => {
+    render(<Toppings />);
+    const group = screen.getByRole("group", { name: "Toppings" });
+    expect(group).not.toHaveAttribute("aria-labelledby");
+    expect(group).not.toHaveAttribute("aria-describedby");
   });
 
   it("stacks its checkboxes and merges className", () => {

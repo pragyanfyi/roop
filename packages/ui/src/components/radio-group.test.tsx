@@ -306,7 +306,7 @@ describe("RadioGroup", () => {
   });
 
   describe("in a FieldSet", () => {
-    it("is named by its legend", () => {
+    it("is named by its legend and described by its description", async () => {
       render(
         <FieldSet>
           <FieldLegend variant="label">Plan</FieldLegend>
@@ -315,7 +315,83 @@ describe("RadioGroup", () => {
         </FieldSet>,
       );
       const set = screen.getByRole("group", { name: "Plan" });
-      expect(set).toContainElement(screen.getByRole("radiogroup"));
+      const group = screen.getByRole("radiogroup", { name: "Plan" });
+      expect(set).toContainElement(group);
+      expect(group).toHaveAccessibleDescription("You can change it later.");
+      await checkPattern(group, "radio-group");
+    });
+
+    it("keeps the legend's and description's own ids, and its own description first", () => {
+      render(
+        <FieldSet>
+          <FieldLegend id="plan-legend">Plan</FieldLegend>
+          <FieldDescription id="plan-description">You can change it later.</FieldDescription>
+          <p id="plan-hint">Billed monthly.</p>
+          <Plans aria-label={undefined} aria-describedby="plan-hint" />
+        </FieldSet>,
+      );
+      const group = screen.getByRole("radiogroup", { name: "Plan" });
+      expect(group).toHaveAttribute("aria-labelledby", "plan-legend");
+      expect(group).toHaveAttribute("aria-describedby", "plan-hint plan-description");
+    });
+
+    it("keeps its own aria-label or aria-labelledby over the legend", () => {
+      render(
+        <FieldSet>
+          <FieldLegend>Billing</FieldLegend>
+          <Plans aria-label="Plan" />
+          <span id="tier">Tier</span>
+          <Plans aria-label={undefined} aria-labelledby="tier" />
+        </FieldSet>,
+      );
+      expect(screen.getByRole("radiogroup", { name: "Plan" })).not.toHaveAttribute(
+        "aria-labelledby",
+      );
+      expect(screen.getByRole("radiogroup", { name: "Tier" })).toHaveAttribute(
+        "aria-labelledby",
+        "tier",
+      );
+    });
+
+    it("has no name without a legend", () => {
+      render(
+        <FieldSet>
+          <Plans aria-label={undefined} />
+        </FieldSet>,
+      );
+      expect(screen.getByRole("radiogroup")).not.toHaveAttribute("aria-labelledby");
+      expect(screen.getByRole("radiogroup")).not.toHaveAttribute("aria-describedby");
+    });
+
+    it("keeps the set's legend and description in a Field without a label", () => {
+      render(
+        <FieldSet>
+          <FieldLegend>Payment method</FieldLegend>
+          <FieldDescription>Charged today.</FieldDescription>
+          <Field invalid>
+            <Plans aria-label={undefined} />
+            <FieldError>Your card was declined.</FieldError>
+          </Field>
+        </FieldSet>,
+      );
+      const group = screen.getByRole("radiogroup", { name: "Payment method" });
+      expect(group).toHaveAccessibleDescription("Charged today. Your card was declined.");
+      expect(group).toHaveAttribute("aria-invalid", "true");
+    });
+
+    it("takes a Field's label over the set's legend inside that Field", () => {
+      render(
+        <FieldSet>
+          <FieldLegend>Billing</FieldLegend>
+          <FieldDescription>For the whole account.</FieldDescription>
+          <Field>
+            <FieldLabel>Plan</FieldLabel>
+            <Plans aria-label={undefined} />
+          </Field>
+        </FieldSet>,
+      );
+      const group = screen.getByRole("radiogroup", { name: "Plan" });
+      expect(group).not.toHaveAccessibleDescription("For the whole account.");
     });
 
     it("is disabled with it", async () => {

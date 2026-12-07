@@ -264,7 +264,11 @@
       "title": "Checkbox",
       "description": "A checkbox that can be checked, unchecked or indeterminate, and a group that checks values under one name.",
       "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
-      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/field.json"
+      ],
       "files": [
         {
           "path": "src/components/checkbox.tsx",
@@ -292,7 +296,11 @@
       "title": "Radio Group",
       "description": "Radios that share one value, with one tab stop and arrow keys between them.",
       "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
-      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/field.json"
+      ],
       "files": [
         {
           "path": "src/components/radio-group.tsx",
