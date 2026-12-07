@@ -14,8 +14,9 @@ type CheckboxProps = Omit<React.ComponentProps<typeof CheckboxPrimitive>, "class
 
 // A button with role="checkbox" and a hidden native input beside it, so it submits with its form
 // under `name`. A Label names it by `htmlFor` or by wrapping it, and pressing the label toggles it.
-// In a Field it takes the field's label, description, invalid and disabled state. Checked and
-// indeterminate fill it with primary; indeterminate shows a dash, and a press makes it checked.
+// In a Field it takes the field's label, description, invalid and disabled state, and it turns
+// destructive inside an invalid group or field. Checked and indeterminate fill it with primary;
+// indeterminate shows a dash, and a press makes it checked.
 function Checkbox({ className, children, ...props }: CheckboxProps) {
   return (
     <CheckboxPrimitive
@@ -27,6 +28,8 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
         "data-indeterminate:border-primary data-indeterminate:bg-primary",
         "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
         "aria-invalid:data-checked:border-destructive aria-invalid:data-indeterminate:border-destructive",
+        "in-aria-invalid:border-destructive in-aria-invalid:focus-visible:ring-destructive/30",
+        "in-aria-invalid:data-checked:border-destructive in-aria-invalid:data-indeterminate:border-destructive",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
