@@ -373,6 +373,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number Input",
+      "description": "A number field with step buttons, keyboard stepping, bounds and locale formatting.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/number-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
