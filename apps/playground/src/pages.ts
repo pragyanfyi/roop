@@ -5,6 +5,7 @@ import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
+import { ColorPickerDemo } from "./demos/color-picker";
 import { DateInputDemo } from "./demos/date-input";
 import { DatePickerDemo } from "./demos/date-picker";
 import { FieldDemo } from "./demos/field";
@@ -81,6 +82,7 @@ const entries: { title: string; pages: Entry[] }[] = [
         description: "Radios or checkboxes laid out as selectable cards, built from Field.",
         Demo: ChoiceCardDemo,
       },
+      { slug: "color-picker", Demo: ColorPickerDemo },
       { slug: "radio-group", Demo: RadioGroupDemo },
       { slug: "rating", Demo: RatingDemo },
       { slug: "slider", Demo: SliderDemo },

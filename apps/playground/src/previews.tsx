@@ -7,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  ColorPicker,
   cn,
   DateInput,
   DatePicker,
@@ -491,6 +492,49 @@ const choiceCard: Preview = {
   },
 };
 
+// Presets as theme tokens, so the sketch follows the theme like every other card.
+const chartSwatches = [
+  "bg-chart-1",
+  "bg-chart-2",
+  "bg-chart-3",
+  "bg-chart-4",
+  "bg-chart-5",
+] as const;
+
+const colorPicker: Preview = {
+  Sketch: () => (
+    <div className="flex w-40 flex-col gap-2">
+      <div className="relative h-20 w-full rounded-md bg-linear-to-br from-background via-primary/60 to-foreground shadow-xs ring-1 ring-foreground/10 ring-inset">
+        <div className="absolute top-1/4 left-2/3 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary shadow-sm" />
+      </div>
+      <div className="flex gap-1">
+        {chartSwatches.map((swatch) => (
+          <div key={swatch} className={cn("h-2 flex-1 rounded-full", swatch)} />
+        ))}
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="size-5 shrink-0 rounded-sm bg-primary" />
+        <Bar className="w-20" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Turns the hue a few degrees a tick, from a blue.
+    const hue = (useTick(active, 60) * 4 + 200) % 360;
+    return (
+      <Inert>
+        <ColorPicker
+          aria-label="Brand color"
+          space="hsl"
+          format="hex"
+          value={`hsl(${hue} 80% 50%)`}
+          className="w-40"
+        />
+      </Inert>
+    );
+  },
+};
+
 const radioGroup: Preview = {
   Sketch: () => (
     <div className="flex flex-col gap-3">
@@ -700,6 +744,7 @@ export const previews = {
   "time-input": timeInput,
   checkbox,
   "choice-card": choiceCard,
+  "color-picker": colorPicker,
   "radio-group": radioGroup,
   rating,
   slider,

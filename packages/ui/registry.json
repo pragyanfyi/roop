@@ -520,6 +520,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color Picker",
+      "description": "A color picker with a saturation area, channel sliders, a swatch, text and channel inputs, an eye dropper and presets, in HSV, HSL, RGB or OKLCH.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/color-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
