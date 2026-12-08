@@ -16,7 +16,7 @@ Each component PR contains everything for that component:
 1. The component in `packages/ui`
 2. A Vitest test
 3. Its registry item in `packages/ui/registry.json`
-4. A playground page showing variants and states: a demo in `apps/playground/src/demos/<name>.tsx`, listed under its group in `apps/playground/src/pages.ts`
+4. A playground page showing variants and states: a demo in `apps/playground/src/demos/<name>.tsx`, listed under its group in `apps/playground/src/pages.ts`, and its home-page card preview (a sketch and a live version) in `apps/playground/src/previews.tsx`
 
 ## Development
 
@@ -70,7 +70,7 @@ Component tests use Testing Library with helpers from [`@ui-sdk/core/testing`](h
 Layout:
 
 - `packages/ui`: `@roop/ui`, components and `src/styles.css` (colors, radii, fonts, shadows, letter-spacing, spacing, motion)
-- `apps/playground`: imports `@roop/ui` and shows each component on its own page (`#/<name>`), listed by group on the home page
+- `apps/playground`: imports `@roop/ui` and shows each component on its own page (`#/<name>`), listed by group as cards on the home page
 - `apps/docs`: documentation site, added later
 
 ## License
