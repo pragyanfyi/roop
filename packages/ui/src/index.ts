@@ -35,6 +35,16 @@ export {
   type InputProps,
 } from "./components/input";
 export { Label, type LabelProps } from "./components/label";
+export {
+  OtpInput,
+  OtpInputGroup,
+  type OtpInputGroupProps,
+  type OtpInputProps,
+  OtpInputSeparator,
+  type OtpInputSeparatorProps,
+  OtpInputSlot,
+  type OtpInputSlotProps,
+} from "./components/otp-input";
 export { PasswordInput, type PasswordInputProps } from "./components/password-input";
 export {
   RadioGroup,
