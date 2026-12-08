@@ -1,5 +1,6 @@
-import { Button, Input, Label, Switch } from "@roop/ui";
+import { Button, Input, Label } from "@roop/ui";
 import { type FormEvent, useEffect, useState } from "react";
+import { type ColorScheme, useColorScheme } from "./color-scheme";
 import saved from "./themes.json";
 
 // A theme as a shadcn project ends up with it: the variables `shadcn apply --preset` or a tweakcn
@@ -84,30 +85,28 @@ function applyTheme(theme: Theme | undefined) {
   if (theme?.font) loadFont(theme.font);
 }
 
-// The choice lives in the URL (`?theme=tweakcn-catppuccin&dark`, or `?url=<name or URL>`), so a
-// link reproduces what you're looking at.
+// The theme lives in the URL (`?theme=tweakcn-catppuccin`, or `?url=<name or URL>`), so a link
+// reproduces it. Light or dark is the viewer's own choice, saved by useColorScheme.
 function readUrl() {
   const params = new URLSearchParams(window.location.search);
   return {
     id: params.get("theme") ?? DEFAULT_ID,
     url: params.get("url") ?? "",
-    dark: params.has("dark"),
   };
 }
 
-function writeUrl(id: string, url: string, dark: boolean) {
+function writeUrl(id: string, url: string) {
   const params = new URLSearchParams();
   if (id === "url") params.set("url", url);
   else if (id !== DEFAULT_ID) params.set("theme", id);
-  if (dark) params.set("dark", "");
-  const search = params.toString().replace(/=(?=&|$)/g, "");
+  const search = params.toString();
   window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
 }
 
 export function ThemeSwitcher() {
   const [initial] = useState(readUrl);
   const [id, setId] = useState(initial.url ? "url" : initial.id);
-  const [dark, setDark] = useState(initial.dark);
+  const [colorScheme, setColorScheme] = useColorScheme();
   const [url, setUrl] = useState(initial.url);
   const [loaded, setLoaded] = useState<Theme>();
   const [error, setError] = useState<string>();
@@ -115,10 +114,7 @@ export function ThemeSwitcher() {
   const theme = id === "url" ? loaded : themes.find((saved) => saved.id === id);
 
   useEffect(() => applyTheme(theme), [theme]);
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-  }, [dark]);
-  useEffect(() => writeUrl(id, url, dark), [id, url, dark]);
+  useEffect(() => writeUrl(id, url), [id, url]);
 
   async function load(source: string) {
     setError(undefined);
@@ -183,9 +179,18 @@ export function ThemeSwitcher() {
         </div>
       </form>
 
-      <div className="flex h-9 items-center gap-2">
-        <Switch id="playground-dark" checked={dark} onCheckedChange={setDark} />
-        <Label htmlFor="playground-dark">Dark</Label>
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="playground-color-scheme">Mode</Label>
+        <select
+          id="playground-color-scheme"
+          value={colorScheme}
+          onChange={(event) => setColorScheme(event.target.value as ColorScheme)}
+          className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+        >
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
       </div>
 
       {error && (
