@@ -597,7 +597,10 @@ type ComboboxSeparatorProps = Omit<
 // A line between items or groups. It hides with the groups around it while filtering.
 function ComboboxSeparator({ className, ...props }: ComboboxSeparatorProps) {
   return (
-    <ComboboxSeparatorPrimitive className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+    <ComboboxSeparatorPrimitive
+      className={cn("-mx-1 my-1 h-px shrink-0 bg-border", className)}
+      {...props}
+    />
   );
 }
 
