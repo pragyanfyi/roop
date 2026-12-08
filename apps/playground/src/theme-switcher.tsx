@@ -70,10 +70,10 @@ function loadFont(font: string) {
 }
 
 function applyTheme(theme: Theme | undefined) {
-  let style = document.getElementById("playground-theme");
+  let style = document.getElementById("playground-theme-style");
   if (!style) {
     style = document.createElement("style");
-    style.id = "playground-theme";
+    style.id = "playground-theme-style";
     document.head.append(style);
   }
   // Doubled selectors outrank roop's own :root and .dark wherever Vite puts its stylesheet.
