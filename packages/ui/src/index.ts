@@ -136,6 +136,30 @@ export {
   type RadioGroupProps,
 } from "./components/radio-group";
 export { Rating, RatingItem, type RatingItemProps, type RatingProps } from "./components/rating";
+export {
+  Select,
+  SelectContent,
+  type SelectContentProps,
+  SelectEmpty,
+  type SelectEmptyProps,
+  SelectGroup,
+  SelectGroupLabel,
+  type SelectGroupLabelProps,
+  type SelectGroupProps,
+  SelectInput,
+  type SelectInputProps,
+  SelectItem,
+  type SelectItemProps,
+  SelectList,
+  type SelectListProps,
+  type SelectProps,
+  SelectSeparator,
+  type SelectSeparatorProps,
+  SelectTrigger,
+  type SelectTriggerProps,
+  SelectValue,
+  type SelectValueProps,
+} from "./components/select";
 export { Separator, type SeparatorProps } from "./components/separator";
 export {
   Slider,

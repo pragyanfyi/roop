@@ -16,6 +16,7 @@ import { OtpInputDemo } from "./demos/otp-input";
 import { PasswordInputDemo } from "./demos/password-input";
 import { RadioGroupDemo } from "./demos/radio-group";
 import { RatingDemo } from "./demos/rating";
+import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
 import { SliderDemo } from "./demos/slider";
 import { SwitchDemo } from "./demos/switch";
@@ -85,6 +86,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "color-picker", Demo: ColorPickerDemo },
       { slug: "radio-group", Demo: RadioGroupDemo },
       { slug: "rating", Demo: RatingDemo },
+      { slug: "select", Demo: SelectDemo },
       { slug: "slider", Demo: SliderDemo },
       { slug: "switch", Demo: SwitchDemo },
     ],
