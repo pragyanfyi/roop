@@ -414,6 +414,20 @@
           "width": "calc(var(--rating-fill, 0) * 100%)"
         }
       }
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "A slider for one value or a range, with drag, track presses, keyboard steps, vertical orientation and Field support.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
