@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.json --noEmit && vite build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "preview": "vite preview",
+    "themes:sync": "node scripts/sync-themes.mjs",
     "clean": "rm -rf dist .turbo"
   },
   "devDependencies": {
