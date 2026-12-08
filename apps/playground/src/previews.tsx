@@ -32,6 +32,7 @@ import {
   Slider,
   Switch,
   Textarea,
+  TimeInput,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
 
@@ -337,6 +338,27 @@ const textarea: Preview = {
   },
 };
 
+// Live: the minutes tick up a few at a time, like a clock running fast.
+const timeInput: Preview = {
+  Sketch: () => (
+    <div className="flex h-9 w-fit items-center gap-1 rounded-md border bg-background px-3 shadow-xs">
+      <div className="h-5 w-6 rounded-sm bg-accent" />
+      <div className="text-sm text-muted-foreground">:</div>
+      <Bar className="w-5" />
+      <Bar className="ml-1 w-5" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    const minutes = 9 * 60 + 41 + useTick(active, 500) * 7;
+    const value = `${String(Math.floor(minutes / 60) % 24).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}`;
+    return (
+      <Inert>
+        <TimeInput aria-label="Start time" locale="en-US" hourCycle={12} value={value} />
+      </Inert>
+    );
+  },
+};
+
 const checkbox: Preview = {
   Sketch: () => (
     <div className="flex flex-col gap-3">
@@ -616,6 +638,7 @@ export const previews = {
   "otp-input": otpInput,
   "password-input": passwordInput,
   textarea,
+  "time-input": timeInput,
   checkbox,
   "choice-card": choiceCard,
   "radio-group": radioGroup,

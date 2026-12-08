@@ -99,4 +99,10 @@ export {
 } from "./components/slider";
 export { Switch, type SwitchProps } from "./components/switch";
 export { Textarea, type TextareaProps } from "./components/textarea";
+export {
+  TimeInput,
+  type TimeInputProps,
+  TimeInputSegment,
+  type TimeInputSegmentProps,
+} from "./components/time-input";
 export { cn } from "./lib/utils";
