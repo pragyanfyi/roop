@@ -7,6 +7,7 @@ import { CardDemo } from "./demos/card";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
 import { ColorPickerDemo } from "./demos/color-picker";
+import { ComboboxDemo } from "./demos/combobox";
 import { DateInputDemo } from "./demos/date-input";
 import { DatePickerDemo } from "./demos/date-picker";
 import { FieldDemo } from "./demos/field";
@@ -86,6 +87,7 @@ const entries: { title: string; pages: Entry[] }[] = [
         Demo: ChoiceCardDemo,
       },
       { slug: "color-picker", Demo: ColorPickerDemo },
+      { slug: "combobox", Demo: ComboboxDemo },
       { slug: "radio-group", Demo: RadioGroupDemo },
       { slug: "rating", Demo: RatingDemo },
       { slug: "select", Demo: SelectDemo },
