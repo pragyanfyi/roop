@@ -224,6 +224,18 @@ describe("registry", () => {
     }
   });
 
+  // @shadcn/lint blocks palette colors (`bg-zinc-500`) and arbitrary values (`shadow-[…]`), but
+  // not white and black, which ignore the theme just the same.
+  it("uses no white or black, so every color follows the theme", () => {
+    for (const item of items) {
+      for (const file of item.files ?? []) {
+        const source = readFileSync(root(file.path), "utf8");
+        for (const [utility] of source.matchAll(/\b[a-z]+(?:-[a-z]+)*-(?:white|black)\b/g))
+          expect.fail(`${file.path}: ${utility} ignores the theme. Use a color token instead.`);
+      }
+    }
+  });
+
   it("keeps the theme item in sync with styles.css", () => {
     const css = readFileSync(root("src/styles.css"), "utf8");
     const theme = items.find((item) => item.name === "theme");
