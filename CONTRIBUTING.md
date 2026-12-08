@@ -36,10 +36,12 @@ CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR an
 
 ### Theme tokens
 
-roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`), so any shadcn theme or preset re-skins roop components. roop's look comes from the values in `theme` and from how components are built, not from its own token names.
+roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`) and the tokens [tweakcn](https://tweakcn.com) themes add (`font-*`, `shadow-*`, `tracking-*` and `spacing`), so any shadcn preset or tweakcn theme re-skins roop components. roop's default look is shadcn preset `bdvw9IJe`. It lives in the values in `theme`, not in roop's own token names.
 
 - Use a shadcn token whenever one fits. A Card uses `bg-card`, a Popover uses `bg-popover`.
 - Add a roop token only for something shadcn has no token for (today that's motion: `--duration-*` and `--motion-ease-*`). Give it a value in `styles.css`, and the registry test will check that `theme` stays in sync.
+- Style with utilities that read a token, so a theme can change them: `font-sans`, `shadow-xs`, `tracking-tight`, and spacing utilities like `p-4` or `h-9`, which follow `--spacing`. `@shadcn/lint` blocks palette colors and arbitrary values. `registry.test.ts` also blocks `white` and `black`.
+- Check a change against other themes with the playground's theme switcher. It offers roop's default, a few shadcn presets and tweakcn themes, and loads any tweakcn theme by name. `pnpm --filter playground themes:sync` refreshes the saved themes from `apps/playground/scripts/sync-themes.mjs`.
 - Use the radius scale (`rounded-xs` to `rounded-4xl`). It's calculated from `--radius`, so changing one value reshapes every component. `rounded-sm` to `rounded-4xl` are shadcn's scale. roop adds `radius-xs` (`--radius * 0.25`, 3px by default) for small controls like Checkbox, where `rounded-sm` would look round. A component that uses it gets the token on install, through its `theme` dependency, if the project doesn't define it yet.
 
 ### Design-system rules
@@ -67,7 +69,7 @@ Component tests use Testing Library with helpers from [`@ui-sdk/core/testing`](h
 
 Layout:
 
-- `packages/ui`: `@roop/ui`, components and `src/styles.css` (colors, radii, motion)
+- `packages/ui`: `@roop/ui`, components and `src/styles.css` (colors, radii, fonts, shadows, letter-spacing, spacing, motion)
 - `apps/playground`: one page that imports `@roop/ui` and shows each component
 - `apps/docs`: documentation site, added later
 

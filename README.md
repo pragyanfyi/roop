@@ -28,7 +28,22 @@ npx shadcn add https://roop.dev/r/theme.json
 npx shadcn add https://roop.dev/r/button.json
 ```
 
-roop uses shadcn's theme tokens, so your existing shadcn theme or preset (colors, radius) styles roop components too. Components only add theme tokens your project is missing. Add `theme` itself to switch your project to roop's look.
+### Themes
+
+roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweakcn.com) theme styles roop components too, including colors, radius, fonts, shadows, letter-spacing and spacing. Use whichever one you like:
+
+```bash
+# roop's default: shadcn preset bdvw9IJe (zinc, Geist, 0.625rem radius)
+npx shadcn add https://roop.dev/r/theme.json
+
+# any shadcn preset, from ui.shadcn.com/create
+npx shadcn apply --preset <code>
+
+# any tweakcn theme
+npx shadcn add https://tweakcn.com/r/themes/<name>.json
+```
+
+Whichever you apply last wins. Installing a roop component never overwrites your theme. It only adds the tokens your project is missing, such as roop's motion tokens.
 
 The URL is a placeholder and will change once the registry is live.
 
