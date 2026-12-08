@@ -64,6 +64,7 @@ export {
   type RadioGroupItemProps,
   type RadioGroupProps,
 } from "./components/radio-group";
+export { Rating, RatingItem, type RatingItemProps, type RatingProps } from "./components/rating";
 export { Separator, type SeparatorProps } from "./components/separator";
 export { Switch, type SwitchProps } from "./components/switch";
 export { Textarea, type TextareaProps } from "./components/textarea";

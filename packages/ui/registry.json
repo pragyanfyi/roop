@@ -391,6 +391,29 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "rating",
+      "type": "registry:ui",
+      "title": "Rating",
+      "description": "A score picked from a row of stars, whole or half, with a hover preview, a read-only mode for averages and Field support.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/rating.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility rating-fill": {
+          "width": "calc(var(--rating-fill, 0) * 100%)"
+        }
+      }
     }
   ]
 }

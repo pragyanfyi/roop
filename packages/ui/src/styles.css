@@ -268,6 +268,14 @@
   }
 }
 
+/* Rating fill: as wide as the share of a star the rating's score covers, from `--rating-fill`
+   (0 to 1), which each RatingItem sets. A filled copy of the star's icon sits in a box this wide,
+   so a half star paints halfway and an average of 4.2 paints a fifth of the last star. The rating
+   item in registry.json carries a copy of this block; registry.test.ts keeps them in sync. */
+@utility rating-fill {
+  width: calc(var(--rating-fill, 0) * 100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
