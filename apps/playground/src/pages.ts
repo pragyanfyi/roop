@@ -5,6 +5,7 @@ import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
+import { DateInputDemo } from "./demos/date-input";
 import { FieldDemo } from "./demos/field";
 import { InputDemo } from "./demos/input";
 import { LabelDemo } from "./demos/label";
@@ -60,6 +61,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Inputs",
     pages: [
       { slug: "input", Demo: InputDemo },
+      { slug: "date-input", Demo: DateInputDemo },
       { slug: "number-input", Demo: NumberInputDemo },
       { slug: "otp-input", Demo: OtpInputDemo },
       { slug: "password-input", Demo: PasswordInputDemo },

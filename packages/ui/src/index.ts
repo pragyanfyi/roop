@@ -24,6 +24,12 @@ export {
   type CheckboxProps,
 } from "./components/checkbox";
 export {
+  DateInput,
+  type DateInputProps,
+  DateInputSegment,
+  type DateInputSegmentProps,
+} from "./components/date-input";
+export {
   Field,
   FieldContent,
   type FieldContentProps,

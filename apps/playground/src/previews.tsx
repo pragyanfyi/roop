@@ -8,6 +8,7 @@ import {
   CardTitle,
   Checkbox,
   cn,
+  DateInput,
   Field,
   FieldContent,
   FieldDescription,
@@ -201,6 +202,33 @@ const input: Preview = {
           placeholder="you@example.com"
           value={active ? typed("ada@roop.dev", tick) : "ada@roop.dev"}
           readOnly
+        />
+      </Inert>
+    );
+  },
+};
+
+const dateInput: Preview = {
+  Sketch: () => (
+    <SketchInput>
+      <Bar className="w-4" />
+      <div className="h-3 w-px rotate-12 bg-muted-foreground/40" />
+      <Bar className="w-4" />
+      <div className="h-3 w-px rotate-12 bg-muted-foreground/40" />
+      <Bar className="w-8" />
+    </SketchInput>
+  ),
+  Live: ({ active }) => {
+    // Steps the day through the first week of November.
+    const day = (useTick(active, 700) % 7) + 2;
+    return (
+      <Inert>
+        <DateInput
+          aria-label="Date"
+          locale="en-US"
+          value={`2026-11-0${day}`}
+          readOnly
+          className="w-48"
         />
       </Inert>
     );
@@ -634,6 +662,7 @@ export const previews = {
   button,
   "button-group": buttonGroup,
   input,
+  "date-input": dateInput,
   "number-input": numberInput,
   "otp-input": otpInput,
   "password-input": passwordInput,
