@@ -1,4 +1,7 @@
 import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteInput,
   Button,
   ButtonGroup,
   Card,
@@ -138,6 +141,46 @@ function Inert({ children }: { children: React.ReactNode }) {
 }
 
 // Previews, by registry name
+
+const autocomplete: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-1">
+      <SketchInput>
+        <Bar className="w-8" />
+        <div className="h-4 w-px bg-foreground" />
+      </SketchInput>
+      <div className="flex w-48 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-xs">
+        <div className="flex h-6 items-center rounded-sm bg-accent px-2">
+          <Bar className="w-16" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-12" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Types "man" out after the "m", with the suggestions narrowing below. The suggestions are a
+    // real popup in the top layer, so they open only while the card is active, and the input sits
+    // at the top of the preview so they fit inside it.
+    const tick = useTick(active, 400);
+    return (
+      <Inert>
+        <div className="flex h-40 w-56 flex-col">
+          <Autocomplete
+            items={["Mango", "Mandarin", "Melon", "Banana", "Kiwi"]}
+            value={`m${typed("an", tick, 5)}`}
+            open={active}
+            readOnly
+          >
+            <AutocompleteInput aria-label="Fruit" />
+            <AutocompleteContent />
+          </Autocomplete>
+        </div>
+      </Inert>
+    );
+  },
+};
 
 const button: Preview = {
   Sketch: () => (
@@ -763,6 +806,7 @@ const separator: Preview = {
 };
 
 export const previews = {
+  autocomplete,
   button,
   "button-group": buttonGroup,
   "date-picker": datePicker,

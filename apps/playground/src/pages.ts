@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import registry from "../../../packages/ui/registry.json";
+import { AutocompleteDemo } from "./demos/autocomplete";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
@@ -64,6 +65,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Inputs",
     pages: [
       { slug: "input", Demo: InputDemo },
+      { slug: "autocomplete", Demo: AutocompleteDemo },
       { slug: "date-input", Demo: DateInputDemo },
       { slug: "date-picker", Demo: DatePickerDemo },
       { slug: "number-input", Demo: NumberInputDemo },
