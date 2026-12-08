@@ -31,6 +31,7 @@ import {
   RadioGroup,
   RadioGroupItem,
   Rating,
+  Select,
   Separator,
   Slider,
   Switch,
@@ -582,6 +583,36 @@ const rating: Preview = {
   },
 };
 
+const select: Preview = {
+  Sketch: () => (
+    <SketchInput>
+      <Bar className="w-24" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        className="ml-auto size-4 text-muted-foreground/60"
+      >
+        <title>Open</title>
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </SketchInput>
+  ),
+  Live: ({ active }) => {
+    // Steps through the fruits, one a tick, and starts over.
+    const fruits = ["Apple", "Banana", "Blueberry", "Grapes"];
+    const value = fruits[useTick(active, 900) % fruits.length];
+    return (
+      <Inert>
+        <div className="w-48">
+          <Select items={fruits} value={value} />
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const slider: Preview = {
   Sketch: () => (
     <div className="relative flex h-4 w-48 items-center">
@@ -747,6 +778,7 @@ export const previews = {
   "color-picker": colorPicker,
   "radio-group": radioGroup,
   rating,
+  select,
   slider,
   switch: switch_,
   field,
