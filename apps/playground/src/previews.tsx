@@ -11,6 +11,12 @@ import {
   CardTitle,
   Checkbox,
   ColorPicker,
+  Combobox,
+  ComboboxChips,
+  ComboboxInput,
+  ComboboxInputGroup,
+  ComboboxTrigger,
+  ComboboxValueChips,
   cn,
   DateInput,
   DatePicker,
@@ -579,6 +585,63 @@ const colorPicker: Preview = {
   },
 };
 
+const comboboxFrameworks = [
+  { value: "next", label: "Next.js" },
+  { value: "astro", label: "Astro" },
+  { value: "nuxt", label: "Nuxt" },
+  { value: "remix", label: "Remix" },
+];
+
+const combobox: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-1.5">
+      <SketchInput>
+        <div className="h-4 w-12 shrink-0 rounded-sm bg-secondary" />
+        <Bar className="w-10" />
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          className="ml-auto size-4 text-muted-foreground/60"
+        >
+          <title>Show options</title>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </SketchInput>
+      <div className="flex flex-col gap-1 rounded-lg border bg-popover p-1 shadow-sm">
+        <div className="flex h-6 items-center rounded-sm bg-accent px-2">
+          <Bar className="w-16" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-20" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-12" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Adds a framework chip a tick, then starts over with one.
+    const count = 1 + (useTick(active, 900) % comboboxFrameworks.length);
+    const value = comboboxFrameworks.slice(0, count).map((framework) => framework.value);
+    return (
+      <Inert>
+        <Combobox multiple items={comboboxFrameworks} value={value}>
+          <ComboboxInputGroup className="w-56">
+            <ComboboxChips>
+              <ComboboxValueChips />
+              <ComboboxInput aria-label="Frameworks" placeholder="Add…" />
+            </ComboboxChips>
+            <ComboboxTrigger />
+          </ComboboxInputGroup>
+        </Combobox>
+      </Inert>
+    );
+  },
+};
+
 const radioGroup: Preview = {
   Sketch: () => (
     <div className="flex flex-col gap-3">
@@ -820,6 +883,7 @@ export const previews = {
   checkbox,
   "choice-card": choiceCard,
   "color-picker": colorPicker,
+  combobox,
   "radio-group": radioGroup,
   rating,
   select,

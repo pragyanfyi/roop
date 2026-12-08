@@ -540,6 +540,24 @@
       ]
     },
     {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "A text field that filters a list of options as you type, for one value or several shown as chips, with groups, disabled items, select all and creatable options.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color Picker",
