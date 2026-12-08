@@ -48,6 +48,7 @@ import {
   Textarea,
 } from "@roop/ui";
 import { useState } from "react";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
 const sizes = ["sm", "md", "lg"] as const;
@@ -83,6 +84,7 @@ export function App() {
 
   return (
     <main className="mx-auto flex max-w-3xl flex-col gap-10 p-8">
+      <ThemeSwitcher />
       <h1 className="text-3xl font-semibold tracking-tight">Button</h1>
 
       <section className="flex flex-col gap-6">
