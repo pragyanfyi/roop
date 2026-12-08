@@ -30,6 +30,28 @@ export {
   type DateInputSegmentProps,
 } from "./components/date-input";
 export {
+  DatePicker,
+  DatePickerCalendar,
+  type DatePickerCalendarProps,
+  DatePickerClear,
+  type DatePickerClearProps,
+  DatePickerContent,
+  type DatePickerContentProps,
+  DatePickerGroup,
+  type DatePickerGroupProps,
+  DatePickerHint,
+  type DatePickerHintProps,
+  DatePickerInput,
+  type DatePickerInputProps,
+  DatePickerPreset,
+  type DatePickerPresetProps,
+  type DatePickerProps,
+  DatePickerSeparator,
+  type DatePickerSeparatorProps,
+  DatePickerTrigger,
+  type DatePickerTriggerProps,
+} from "./components/date-picker";
+export {
   Field,
   FieldContent,
   type FieldContentProps,
