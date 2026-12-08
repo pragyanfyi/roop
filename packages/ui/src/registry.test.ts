@@ -200,8 +200,15 @@ describe("registry", () => {
   it("keeps each item's css in sync with styles.css", () => {
     const css = readFileSync(root("src/styles.css"), "utf8");
     for (const item of items) {
-      for (const [selector, rule] of Object.entries(item.css ?? {}))
+      for (const [selector, rule] of Object.entries(item.css ?? {})) {
+        // shadcn writes an `@import "x": {}` entry as the statement `@import "x";`.
+        if (selector.startsWith("@import ")) {
+          expect(rule, `${item.name}: ${selector}`).toEqual({});
+          expect(css, `${item.name}: ${selector}`).toContain(`${selector};`);
+          continue;
+        }
         expect(readBlock(css, selector), `${item.name}: ${selector}`).toEqual(rule);
+      }
     }
   });
 });
