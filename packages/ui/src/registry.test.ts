@@ -52,6 +52,35 @@ const SHADCN_RADII = {
   "radius-4xl": "calc(var(--radius) * 2.6)",
 };
 
+// The non-color tokens tweakcn themes set, so roop's theme resets all of them when it's applied
+// after a tweakcn theme. tweakcn also writes the knobs it computed its shadows from (`shadow-color`,
+// `shadow-blur` and so on), but nothing reads those, so roop leaves them out.
+const TWEAKCN_TOKENS = {
+  theme: [
+    "font-sans",
+    "font-serif",
+    "font-mono",
+    "tracking-tighter",
+    "tracking-tight",
+    "tracking-wide",
+    "tracking-wider",
+    "tracking-widest",
+  ],
+  light: [
+    "radius",
+    "tracking-normal",
+    "spacing",
+    "shadow-2xs",
+    "shadow-xs",
+    "shadow-sm",
+    "shadow",
+    "shadow-md",
+    "shadow-lg",
+    "shadow-xl",
+    "shadow-2xl",
+  ],
+};
+
 type CssRule = { [key: string]: string | CssRule };
 type Item = (typeof registry.items)[number] & {
   dependencies?: string[];
@@ -68,7 +97,11 @@ function readVars(css: string, selector: string): Record<string, string> {
   if (start === -1) throw new Error(`${selector} not found in styles.css`);
   const body = css.slice(start, css.indexOf("}", start));
   return Object.fromEntries(
-    [...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value]) => [name, value]),
+    // Formatters wrap long values across lines, so collapse whitespace back to single spaces.
+    [...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, name, value = ""]) => [
+      name,
+      value.replace(/\s+/g, " "),
+    ]),
   );
 }
 
@@ -154,6 +187,19 @@ describe("registry", () => {
     );
     for (const [name, value] of Object.entries(SHADCN_RADII))
       expect(theme.cssVars.theme[name as keyof typeof theme.cssVars.theme], name).toBe(value);
+  });
+
+  it("defines every token tweakcn themes set, so a tweakcn theme re-skins roop and roop's resets it", () => {
+    const theme = items.find((item) => item.name === "theme");
+    if (!theme?.cssVars) throw new Error("theme item is missing cssVars");
+
+    expect(Object.keys(theme.cssVars.theme)).toEqual(expect.arrayContaining(TWEAKCN_TOKENS.theme));
+    expect(Object.keys(theme.cssVars.light)).toEqual(expect.arrayContaining(TWEAKCN_TOKENS.light));
+    // Tailwind reads these through `@theme inline`, so map each one to its CSS variable.
+    for (const name of TWEAKCN_TOKENS.light.filter((name) => name !== "radius"))
+      expect(theme.cssVars.theme[name as keyof typeof theme.cssVars.theme], name).toBe(
+        `var(--${name})`,
+      );
   });
 
   it("only uses radii from the theme, so every component follows --radius", () => {
