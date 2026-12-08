@@ -36,6 +36,18 @@ export {
 } from "./components/input";
 export { Label, type LabelProps } from "./components/label";
 export {
+  NumberInput,
+  NumberInputControl,
+  type NumberInputControlProps,
+  NumberInputDecrement,
+  type NumberInputDecrementProps,
+  NumberInputGroup,
+  type NumberInputGroupProps,
+  NumberInputIncrement,
+  type NumberInputIncrementProps,
+  type NumberInputProps,
+} from "./components/number-input";
+export {
   OtpInput,
   OtpInputGroup,
   type OtpInputGroupProps,
