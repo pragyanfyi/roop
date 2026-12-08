@@ -9,6 +9,7 @@ import {
   Checkbox,
   cn,
   DateInput,
+  DatePicker,
   Field,
   FieldContent,
   FieldDescription,
@@ -180,6 +181,34 @@ const buttonGroup: Preview = {
           ))}
           <Button variant="outline">Next</Button>
         </ButtonGroup>
+      </Inert>
+    );
+  },
+};
+
+const datePicker: Preview = {
+  Sketch: () => (
+    <SketchInput>
+      <Bar className="w-20" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        className="ml-auto size-4 text-muted-foreground/60"
+      >
+        <title>Choose date</title>
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <path d="M3 10h18M8 2v4M16 2v4" />
+      </svg>
+    </SketchInput>
+  ),
+  Live: ({ active }) => {
+    // Steps a day at a time through a week in October, and starts over.
+    const day = 14 + (useTick(active, 700) % 7);
+    return (
+      <Inert>
+        <DatePicker locale="en-US" value={`2026-10-${day}`} className="w-56" />
       </Inert>
     );
   },
@@ -661,6 +690,7 @@ const separator: Preview = {
 export const previews = {
   button,
   "button-group": buttonGroup,
+  "date-picker": datePicker,
   input,
   "date-input": dateInput,
   "number-input": numberInput,
