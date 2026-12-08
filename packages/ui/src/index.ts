@@ -66,6 +66,20 @@ export {
 } from "./components/radio-group";
 export { Rating, RatingItem, type RatingItemProps, type RatingProps } from "./components/rating";
 export { Separator, type SeparatorProps } from "./components/separator";
+export {
+  Slider,
+  SliderControl,
+  type SliderControlProps,
+  SliderIndicator,
+  type SliderIndicatorProps,
+  type SliderProps,
+  SliderThumb,
+  type SliderThumbProps,
+  SliderTrack,
+  type SliderTrackProps,
+  SliderValue,
+  type SliderValueProps,
+} from "./components/slider";
 export { Switch, type SwitchProps } from "./components/switch";
 export { Textarea, type TextareaProps } from "./components/textarea";
 export { cn } from "./lib/utils";
