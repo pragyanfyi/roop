@@ -1,0 +1,629 @@
+import {
+  Button,
+  ButtonGroup,
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Checkbox,
+  cn,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  FieldTitle,
+  Input,
+  Label,
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+  OtpInput,
+  OtpInputGroup,
+  OtpInputSeparator,
+  OtpInputSlot,
+  PasswordInput,
+  RadioGroup,
+  RadioGroupItem,
+  Rating,
+  Separator,
+  Slider,
+  Switch,
+  Textarea,
+} from "@roop/ui";
+import { type ComponentType, useEffect, useState } from "react";
+
+// Each home-page card shows a preview of its component in two states. At rest it's a sketch: plain
+// shapes drawn with theme tokens (`bg-muted-foreground/25`, `border`, the radius scale), so a theme
+// or preset reshapes the whole grid. On hover or focus the sketch fades into the real component,
+// inert, playing a short loop. `active` says whether the card is hovered or focused; a live preview
+// passes it to useTick, which counts only while it's true.
+export type Preview = {
+  Sketch: ComponentType;
+  Live: ComponentType<{ active: boolean }>;
+};
+
+// Counts up every `ms` while `active`, and goes back to 0 when it isn't. With reduced motion it
+// stays at 0, so each live preview's tick-0 state is one worth looking at on its own.
+function useTick(active: boolean, ms: number) {
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    setTick(0);
+    if (!active || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setTick((value) => value + 1), ms);
+    return () => clearInterval(id);
+  }, [active, ms]);
+  return tick;
+}
+
+// Types `text` out a character a tick, holds it for `hold` ticks, then starts over.
+function typed(text: string, tick: number, hold = 8) {
+  return text.slice(0, tick % (text.length + hold));
+}
+
+// Sketch parts
+
+function Bar({ className }: { className: string }) {
+  return <div className={cn("h-2 shrink-0 rounded-full bg-muted-foreground/25", className)} />;
+}
+
+function SketchInput({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-9 w-48 items-center gap-2 rounded-md border bg-background px-3 shadow-xs">
+      {children}
+    </div>
+  );
+}
+
+function Box({ checked }: { checked?: boolean }) {
+  return checked ? (
+    <div className="grid size-4 shrink-0 place-items-center rounded-xs bg-primary text-primary-foreground">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} className="size-3">
+        <title>Checked</title>
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </div>
+  ) : (
+    <div className="size-4 shrink-0 rounded-xs border bg-background shadow-xs" />
+  );
+}
+
+function Dot({ checked }: { checked?: boolean }) {
+  return (
+    <div className="grid size-4 shrink-0 place-items-center rounded-full border bg-background shadow-xs">
+      {checked && <div className="size-2 rounded-full bg-primary" />}
+    </div>
+  );
+}
+
+function Toggle({ on }: { on?: boolean }) {
+  return on ? (
+    <div className="flex h-5 w-9 shrink-0 items-center justify-end rounded-full bg-primary p-0.5">
+      <div className="size-4 rounded-full bg-primary-foreground" />
+    </div>
+  ) : (
+    <div className="flex h-5 w-9 shrink-0 items-center rounded-full bg-input p-0.5">
+      <div className="size-4 rounded-full bg-background" />
+    </div>
+  );
+}
+
+function Star({ filled }: { filled?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={filled ? "size-5 fill-primary" : "size-5 fill-muted-foreground/25"}
+    >
+      <title>Star</title>
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+  );
+}
+
+// Live parts
+
+function Inert({ children }: { children: React.ReactNode }) {
+  return (
+    <div inert aria-hidden className="flex flex-col items-center gap-3">
+      {children}
+    </div>
+  );
+}
+
+// Previews, by registry name
+
+const button: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-2">
+      <div className="flex h-9 w-24 items-center justify-center rounded-md border bg-background shadow-xs">
+        <Bar className="w-10" />
+      </div>
+      <div className="flex h-9 w-28 items-center justify-center rounded-md bg-primary shadow-xs">
+        <div className="h-2 w-12 rounded-full bg-primary-foreground/60" />
+      </div>
+    </div>
+  ),
+  Live: () => (
+    <Inert>
+      <div className="flex items-center gap-2">
+        <Button variant="outline">Cancel</Button>
+        <Button>Continue</Button>
+      </div>
+    </Inert>
+  ),
+};
+
+const buttonGroup: Preview = {
+  Sketch: () => (
+    <div className="flex h-9 divide-x rounded-md border bg-background shadow-xs">
+      {["w-10", "w-4", "w-4", "w-8"].map((width, index) => (
+        <div key={index} className="flex items-center px-3">
+          <Bar className={width} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const page = (useTick(active, 900) % 3) + 1;
+    return (
+      <Inert>
+        <ButtonGroup aria-label="Pages">
+          <Button variant="outline">Previous</Button>
+          {[1, 2, 3].map((value) => (
+            <Button key={value} variant={value === page ? "secondary" : "outline"}>
+              {value}
+            </Button>
+          ))}
+          <Button variant="outline">Next</Button>
+        </ButtonGroup>
+      </Inert>
+    );
+  },
+};
+
+const input: Preview = {
+  Sketch: () => (
+    <SketchInput>
+      <Bar className="w-20" />
+      <div className="h-4 w-px bg-foreground" />
+    </SketchInput>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 110);
+    return (
+      <Inert>
+        <Input
+          aria-label="Email"
+          className="w-56"
+          placeholder="you@example.com"
+          value={active ? typed("ada@roop.dev", tick) : "ada@roop.dev"}
+          readOnly
+        />
+      </Inert>
+    );
+  },
+};
+
+const numberInput: Preview = {
+  Sketch: () => (
+    <div className="flex h-9 w-36 divide-x rounded-md border bg-background shadow-xs">
+      <div className="grid w-9 place-items-center">
+        <div className="h-0.5 w-3 rounded-full bg-muted-foreground/60" />
+      </div>
+      <div className="grid flex-1 place-items-center">
+        <Bar className="w-5" />
+      </div>
+      <div className="relative grid w-9 place-items-center">
+        <div className="h-0.5 w-3 rounded-full bg-muted-foreground/60" />
+        <div className="absolute h-3 w-0.5 rounded-full bg-muted-foreground/60" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const value = (useTick(active, 600) % 6) + 2;
+    return (
+      <Inert>
+        <NumberInput value={value} className="w-36">
+          <NumberInputGroup>
+            <NumberInputDecrement />
+            <NumberInputControl aria-label="Quantity" />
+            <NumberInputIncrement />
+          </NumberInputGroup>
+        </NumberInput>
+      </Inert>
+    );
+  },
+};
+
+const otpInput: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-2">
+      {[0, 1].map((group) => (
+        <div key={group} className="flex items-center gap-2">
+          {group === 1 && <div className="h-0.5 w-2 rounded-full bg-muted-foreground/40" />}
+          <div className="flex divide-x rounded-md border bg-background shadow-xs">
+            {[0, 1, 2].map((slot) => (
+              <div key={slot} className="grid size-9 place-items-center">
+                {group === 0 && slot < 2 && (
+                  <div className="size-2 rounded-full bg-muted-foreground/40" />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 280);
+    return (
+      <Inert>
+        <OtpInput maxLength={6} value={active ? typed("482913", tick, 5) : "48"} readOnly>
+          <OtpInputGroup>
+            <OtpInputSlot index={0} />
+            <OtpInputSlot index={1} />
+            <OtpInputSlot index={2} />
+          </OtpInputGroup>
+          <OtpInputSeparator />
+          <OtpInputGroup>
+            <OtpInputSlot index={3} />
+            <OtpInputSlot index={4} />
+            <OtpInputSlot index={5} />
+          </OtpInputGroup>
+        </OtpInput>
+      </Inert>
+    );
+  },
+};
+
+const passwordInput: Preview = {
+  Sketch: () => (
+    <SketchInput>
+      {[0, 1, 2, 3, 4, 5].map((dot) => (
+        <div key={dot} className="size-1.5 shrink-0 rounded-full bg-muted-foreground/60" />
+      ))}
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        className="ml-auto size-4 text-muted-foreground/60"
+      >
+        <title>Show password</title>
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    </SketchInput>
+  ),
+  Live: ({ active }) => {
+    const visible = useTick(active, 1200) % 2 === 1;
+    return (
+      <Inert>
+        <PasswordInput
+          aria-label="Password"
+          className="w-56"
+          value="hunter2"
+          visible={visible}
+          readOnly
+        />
+      </Inert>
+    );
+  },
+};
+
+const textarea: Preview = {
+  Sketch: () => (
+    <div className="flex h-20 w-56 flex-col gap-2 rounded-md border bg-background p-3 shadow-xs">
+      <Bar className="w-40" />
+      <Bar className="w-32" />
+      <Bar className="w-16" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 60);
+    const text = "Thanks for the review! I've pushed a fix for the focus ring.";
+    return (
+      <Inert>
+        <Textarea
+          aria-label="Comment"
+          className="w-56"
+          value={active ? typed(text, tick, 20) : text}
+          readOnly
+        />
+      </Inert>
+    );
+  },
+};
+
+const checkbox: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-3">
+      {(["w-24", "w-32", "w-20"] as const).map((width, index) => (
+        <div key={width} className="flex items-center gap-2">
+          <Box checked={index !== 1} />
+          <Bar className={width} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 700);
+    const items = ["Email", "Push", "SMS"];
+    return (
+      <Inert>
+        <div className="flex flex-col gap-3">
+          {items.map((item, index) => (
+            <Label key={item}>
+              <Checkbox checked={(tick + index) % 3 !== 1} />
+              {item}
+            </Label>
+          ))}
+        </div>
+      </Inert>
+    );
+  },
+};
+
+const choiceCard: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 flex-col gap-2">
+      {[true, false].map((selected) => (
+        <div
+          key={String(selected)}
+          className={
+            selected
+              ? "flex items-center gap-3 rounded-md border border-primary bg-background p-3 shadow-xs"
+              : "flex items-center gap-3 rounded-md border bg-background p-3 shadow-xs"
+          }
+        >
+          <div className="flex flex-1 flex-col gap-2">
+            <Bar className="w-12" />
+            <Bar className="w-28" />
+          </div>
+          <Dot checked={selected} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const plans = [
+      { value: "hobby", title: "Hobby, free" },
+      { value: "pro", title: "Pro, $20 a month" },
+    ];
+    const value = plans[useTick(active, 1100) % 2]?.value;
+    return (
+      <Inert>
+        <RadioGroup aria-label="Plan" value={value} className="w-56">
+          {plans.map((plan) => (
+            <FieldLabel key={plan.value}>
+              <Field orientation="horizontal">
+                <FieldContent>
+                  <FieldTitle>{plan.title}</FieldTitle>
+                </FieldContent>
+                <RadioGroupItem value={plan.value} />
+              </Field>
+            </FieldLabel>
+          ))}
+        </RadioGroup>
+      </Inert>
+    );
+  },
+};
+
+const radioGroup: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-3">
+      {(["w-20", "w-28", "w-16"] as const).map((width, index) => (
+        <div key={width} className="flex items-center gap-2">
+          <Dot checked={index === 0} />
+          <Bar className={width} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const items = ["Standard", "Express", "Overnight"];
+    const value = items[useTick(active, 800) % 3];
+    return (
+      <Inert>
+        <RadioGroup aria-label="Shipping" value={value}>
+          {items.map((item) => (
+            <Label key={item}>
+              <RadioGroupItem value={item} />
+              {item}
+            </Label>
+          ))}
+        </RadioGroup>
+      </Inert>
+    );
+  },
+};
+
+const rating: Preview = {
+  Sketch: () => (
+    <div className="flex gap-1">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <Star key={star} filled={star <= 3} />
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const value = (useTick(active, 450) + 3) % 6;
+    return (
+      <Inert>
+        <Rating aria-label="Rating" value={value} readOnly />
+      </Inert>
+    );
+  },
+};
+
+const slider: Preview = {
+  Sketch: () => (
+    <div className="relative flex h-4 w-48 items-center">
+      <div className="h-1.5 w-full rounded-full bg-muted-foreground/20" />
+      <div className="absolute h-1.5 w-3/5 rounded-full bg-primary" />
+      <div className="absolute left-3/5 size-4 -translate-x-1/2 rounded-full border bg-background shadow-xs" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    // A triangle wave from 20 to 80 and back, starting at 60.
+    const step = (useTick(active, 40) + 40) % 120;
+    const value = 20 + (step < 60 ? step : 120 - step);
+    return (
+      <Inert>
+        <Slider aria-label="Volume" value={value} className="w-48" />
+      </Inert>
+    );
+  },
+};
+
+const switch_: Preview = {
+  Sketch: () => (
+    <div className="flex w-44 flex-col gap-3">
+      {(["w-24", "w-16"] as const).map((width, index) => (
+        <div key={width} className="flex items-center justify-between gap-4">
+          <Bar className={width} />
+          <Toggle on={index === 0} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 900);
+    return (
+      <Inert>
+        <div className="flex w-44 flex-col gap-3">
+          {["Wi-Fi", "Bluetooth"].map((item, index) => (
+            <Label key={item} className="justify-between">
+              {item}
+              <Switch checked={(tick + index) % 2 === 0} />
+            </Label>
+          ))}
+        </div>
+      </Inert>
+    );
+  },
+};
+
+const field: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-2">
+      <div className="h-2 w-12 rounded-full bg-foreground/50" />
+      <SketchInput>
+        <Bar className="w-24" />
+      </SketchInput>
+      <Bar className="w-32" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 120);
+    return (
+      <Inert>
+        <Field className="w-56">
+          <FieldLabel>Username</FieldLabel>
+          <Input value={active ? typed("ada", tick, 12) : "ada"} readOnly />
+          <FieldDescription>Your public handle.</FieldDescription>
+        </Field>
+      </Inert>
+    );
+  },
+};
+
+const label: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-2">
+      <Box checked />
+      <div className="h-2 w-28 rounded-full bg-foreground/50" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    const checked = useTick(active, 900) % 2 === 0;
+    return (
+      <Inert>
+        <Label>
+          <Checkbox checked={checked} />
+          Accept the terms
+        </Label>
+      </Inert>
+    );
+  },
+};
+
+const card: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-3 rounded-xl border bg-card p-4 shadow-xs">
+      <div className="flex flex-col gap-2">
+        <div className="h-2 w-16 rounded-full bg-foreground/50" />
+        <Bar className="w-32" />
+      </div>
+      <Bar className="w-24" />
+      <div className="h-6 w-14 self-end rounded-md bg-primary" />
+    </div>
+  ),
+  Live: () => (
+    <Inert>
+      <Card size="sm" className="w-56">
+        <CardHeader>
+          <CardTitle>Invite your team</CardTitle>
+          <CardDescription>Work on projects together.</CardDescription>
+        </CardHeader>
+        <CardFooter className="justify-end">
+          <Button size="sm">Invite</Button>
+        </CardFooter>
+      </Card>
+    </Inert>
+  ),
+};
+
+const separator: Preview = {
+  Sketch: () => (
+    <div className="flex w-44 flex-col gap-3">
+      <Bar className="w-24" />
+      <div className="h-px w-full bg-border" />
+      <div className="flex h-4 items-center gap-3">
+        <Bar className="w-8" />
+        <div className="h-full w-px bg-border" />
+        <Bar className="w-10" />
+        <div className="h-full w-px bg-border" />
+        <Bar className="w-6" />
+      </div>
+    </div>
+  ),
+  Live: () => (
+    <Inert>
+      <div className="flex w-44 flex-col gap-3 text-sm">
+        <span className="font-medium">roop</span>
+        <Separator />
+        <div className="flex h-4 items-center gap-3 text-muted-foreground">
+          Docs
+          <Separator orientation="vertical" />
+          Blog
+          <Separator orientation="vertical" />
+          Source
+        </div>
+      </div>
+    </Inert>
+  ),
+};
+
+export const previews = {
+  button,
+  "button-group": buttonGroup,
+  input,
+  "number-input": numberInput,
+  "otp-input": otpInput,
+  "password-input": passwordInput,
+  textarea,
+  checkbox,
+  "choice-card": choiceCard,
+  "radio-group": radioGroup,
+  rating,
+  slider,
+  switch: switch_,
+  field,
+  label,
+  card,
+  separator,
+} satisfies Record<string, Preview>;

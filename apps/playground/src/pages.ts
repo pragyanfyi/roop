@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import registry from "../../../packages/ui/registry.json";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
@@ -16,64 +17,89 @@ import { SeparatorDemo } from "./demos/separator";
 import { SliderDemo } from "./demos/slider";
 import { SwitchDemo } from "./demos/switch";
 import { TextareaDemo } from "./demos/textarea";
+import { type Preview, previews } from "./previews";
 
-// Every playground page, by group. The home page lists the groups in this order, and a page's
+// Every playground page, by group. The home page shows the groups in this order, and a page's
 // previous and next links follow it. A slug is the component's registry item name, and is the
-// page's URL: `#/<slug>`.
+// page's URL: `#/<slug>`. A page's title and description come from its registry item, so the
+// home page's cards say what the registry says. Choice Card is a pattern built from Field and
+// Radio Group, with no item of its own, so it gives its own.
 export type Page = {
-  slug: string;
+  slug: keyof typeof previews;
   title: string;
+  description: string;
   Demo: ComponentType;
+  preview: Preview;
 };
+
+type Entry = Pick<Page, "slug" | "Demo"> & Partial<Pick<Page, "title" | "description">>;
+
+function page({ slug, Demo, ...rest }: Entry): Page {
+  const item = registry.items.find((candidate) => candidate.name === slug);
+  const title = rest.title ?? item?.title;
+  const description = rest.description ?? item?.description;
+  if (!title || !description) throw new Error(`No registry item for playground page ${slug}`);
+  return { slug, title, description, Demo, preview: previews[slug] };
+}
 
 export type Group = {
   title: string;
   pages: Page[];
 };
 
-export const groups: Group[] = [
+const entries: { title: string; pages: Entry[] }[] = [
   {
     title: "Actions",
     pages: [
-      { slug: "button", title: "Button", Demo: ButtonDemo },
-      { slug: "button-group", title: "Button Group", Demo: ButtonGroupDemo },
+      { slug: "button", Demo: ButtonDemo },
+      { slug: "button-group", Demo: ButtonGroupDemo },
     ],
   },
   {
     title: "Inputs",
     pages: [
-      { slug: "input", title: "Input", Demo: InputDemo },
-      { slug: "number-input", title: "Number Input", Demo: NumberInputDemo },
-      { slug: "otp-input", title: "OTP Input", Demo: OtpInputDemo },
-      { slug: "password-input", title: "Password Input", Demo: PasswordInputDemo },
-      { slug: "textarea", title: "Textarea", Demo: TextareaDemo },
+      { slug: "input", Demo: InputDemo },
+      { slug: "number-input", Demo: NumberInputDemo },
+      { slug: "otp-input", Demo: OtpInputDemo },
+      { slug: "password-input", Demo: PasswordInputDemo },
+      { slug: "textarea", Demo: TextareaDemo },
     ],
   },
   {
     title: "Selection",
     pages: [
-      { slug: "checkbox", title: "Checkbox", Demo: CheckboxDemo },
-      { slug: "choice-card", title: "Choice Card", Demo: ChoiceCardDemo },
-      { slug: "radio-group", title: "Radio Group", Demo: RadioGroupDemo },
-      { slug: "rating", title: "Rating", Demo: RatingDemo },
-      { slug: "slider", title: "Slider", Demo: SliderDemo },
-      { slug: "switch", title: "Switch", Demo: SwitchDemo },
+      { slug: "checkbox", Demo: CheckboxDemo },
+      {
+        slug: "choice-card",
+        title: "Choice Card",
+        description: "Radios or checkboxes laid out as selectable cards, built from Field.",
+        Demo: ChoiceCardDemo,
+      },
+      { slug: "radio-group", Demo: RadioGroupDemo },
+      { slug: "rating", Demo: RatingDemo },
+      { slug: "slider", Demo: SliderDemo },
+      { slug: "switch", Demo: SwitchDemo },
     ],
   },
   {
     title: "Forms",
     pages: [
-      { slug: "field", title: "Field", Demo: FieldDemo },
-      { slug: "label", title: "Label", Demo: LabelDemo },
+      { slug: "field", Demo: FieldDemo },
+      { slug: "label", Demo: LabelDemo },
     ],
   },
   {
     title: "Layout",
     pages: [
-      { slug: "card", title: "Card", Demo: CardDemo },
-      { slug: "separator", title: "Separator", Demo: SeparatorDemo },
+      { slug: "card", Demo: CardDemo },
+      { slug: "separator", Demo: SeparatorDemo },
     ],
   },
 ];
+
+export const groups: Group[] = entries.map((group) => ({
+  title: group.title,
+  pages: group.pages.map(page),
+}));
 
 export const pages = groups.flatMap((group) => group.pages);
