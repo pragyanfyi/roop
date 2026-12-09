@@ -947,6 +947,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command",
+      "description": "A search field over a list of commands that filters as you type, with groups, icons, shortcuts, pages, loading and empty states, and a ⌘K palette in a dialog.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/dialog.json",
+        "https://roop.dev/r/kbd.json",
+        "https://roop.dev/r/scroll-area.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/command.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

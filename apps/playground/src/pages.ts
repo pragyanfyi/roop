@@ -11,6 +11,7 @@ import { ChoiceCardDemo } from "./demos/choice-card";
 import { CollapsibleDemo } from "./demos/collapsible";
 import { ColorPickerDemo } from "./demos/color-picker";
 import { ComboboxDemo } from "./demos/combobox";
+import { CommandDemo } from "./demos/command";
 import { DateInputDemo } from "./demos/date-input";
 import { DatePickerDemo } from "./demos/date-picker";
 import { DialogDemo } from "./demos/dialog";
@@ -120,6 +121,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Overlays",
     pages: [
       { slug: "alert-dialog", Demo: AlertDialogDemo },
+      { slug: "command", Demo: CommandDemo },
       { slug: "dialog", Demo: DialogDemo },
       { slug: "drawer", Demo: DrawerDemo },
       { slug: "popover", Demo: PopoverDemo },
