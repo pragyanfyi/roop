@@ -307,14 +307,17 @@
   }
 }
 
-/* Dialog fit: a dialog as tall as its content, but no taller than the box its `inset-4` leaves, so a
-   short dialog sits in the middle and a long one stops at the gutter while DialogBody scrolls.
-   `max-height: fit-content` would say this in one line, but Firefox ignores intrinsic sizes on
-   max-height and stretched the dialog to the full height. The dialog item in registry.json carries
-   a copy of this block; registry.test.ts keeps them in sync. */
-@utility dialog-fit {
-  height: fit-content;
-  max-height: calc(100% - --spacing(8));
+/* Dialog position: centers a dialog in the visible part of the page and stops it a gutter short of
+   its edges, so DialogBody scrolls in a long one. It reads the `--visual-viewport-*` variables
+   ui-sdk sets on the content, so on a phone the dialog stays above the on-screen keyboard instead of
+   behind it. Height comes from the content alone (only `top` is set), so it needs no intrinsic
+   sizing keyword: Firefox ignores `max-height: fit-content`, which stretched every dialog to the
+   full height. The dialog item in registry.json carries a copy of this block; registry.test.ts
+   keeps them in sync. */
+@utility dialog-position {
+  top: calc(var(--visual-viewport-top, 0px) + var(--visual-viewport-height, 100dvh) / 2);
+  translate: 0 -50%;
+  max-height: calc(var(--visual-viewport-height, 100dvh) - --spacing(8));
 }
 
 /* Rating fill: as wide as the share of a star the rating's score covers, from `--rating-fill`
