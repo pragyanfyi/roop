@@ -49,6 +49,12 @@ import {
   OtpInputSeparator,
   OtpInputSlot,
   PasswordInput,
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
   Rating,
@@ -1340,6 +1346,43 @@ const toastPreview: Preview = {
   },
 };
 
+// Live: the trigger opens a real panel, which closes and reopens on a loop. It renders `inline`,
+// under the trigger in the card, so it stays inside the preview, and takes no focus.
+const popover: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-center gap-1">
+      <div className="flex h-8 w-20 items-center justify-center rounded-md border bg-background shadow-xs">
+        <Bar className="w-10" />
+      </div>
+      <div className="size-2.5 translate-y-1.5 rotate-45 border-t border-l bg-popover" />
+      <div className="flex w-44 flex-col gap-2 rounded-lg border bg-popover p-3 shadow-xs">
+        <Bar className="w-20 bg-muted-foreground/40" />
+        <Bar className="w-32" />
+        <Bar className="w-24" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 900);
+    const open = active && tick % 4 !== 3;
+    return (
+      <Inert>
+        <div className="flex h-40 w-56 flex-col items-center gap-2">
+          <Popover open={open}>
+            <PopoverTrigger size="sm">Share</PopoverTrigger>
+            <PopoverContent inline initialFocus="none" className="w-56">
+              <PopoverHeader>
+                <PopoverTitle>Share this page</PopoverTitle>
+                <PopoverDescription>Anyone with the link can view it.</PopoverDescription>
+              </PopoverHeader>
+            </PopoverContent>
+          </Popover>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1369,6 +1412,7 @@ export const previews = {
   drawer,
   dialog,
   toast: toastPreview,
+  popover,
   field,
   label,
   card,
