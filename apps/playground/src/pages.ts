@@ -11,6 +11,7 @@ import { ComboboxDemo } from "./demos/combobox";
 import { DateInputDemo } from "./demos/date-input";
 import { DatePickerDemo } from "./demos/date-picker";
 import { FieldDemo } from "./demos/field";
+import { FileInputDemo } from "./demos/file-input";
 import { InputDemo } from "./demos/input";
 import { LabelDemo } from "./demos/label";
 import { NumberInputDemo } from "./demos/number-input";
@@ -69,6 +70,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "autocomplete", Demo: AutocompleteDemo },
       { slug: "date-input", Demo: DateInputDemo },
       { slug: "date-picker", Demo: DatePickerDemo },
+      { slug: "file-input", Demo: FileInputDemo },
       { slug: "number-input", Demo: NumberInputDemo },
       { slug: "otp-input", Demo: OtpInputDemo },
       { slug: "password-input", Demo: PasswordInputDemo },
