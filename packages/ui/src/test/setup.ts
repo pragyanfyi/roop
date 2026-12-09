@@ -11,6 +11,10 @@ setPlatform("other");
 HTMLElement.prototype.showPopover ??= () => {};
 HTMLElement.prototype.hidePopover ??= () => {};
 Element.prototype.getAnimations ??= () => [];
+// A Trigger Menu inside a Token Input anchors at the caret, measured from a Range, which jsdom
+// can't measure. An empty rect lets it place itself.
+Range.prototype.getBoundingClientRect ??= () => new DOMRect();
+Range.prototype.getClientRects ??= () => Object.assign([], { item: () => null }) as DOMRectList;
 document.head.append(
   Object.assign(document.createElement("style"), {
     textContent: "[popover] { display: block !important }",
