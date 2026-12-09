@@ -11,6 +11,13 @@ setPlatform("other");
 HTMLElement.prototype.showPopover ??= () => {};
 HTMLElement.prototype.hidePopover ??= () => {};
 Element.prototype.getAnimations ??= () => [];
+// A Drawer measures its sheet and re-measures on resize. jsdom lays nothing out, so there's nothing
+// to observe.
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 // A Trigger Menu inside a Token Input anchors at the caret, measured from a Range, which jsdom
 // can't measure. An empty rect lets it place itself.
 Range.prototype.getBoundingClientRect ??= () => new DOMRect();

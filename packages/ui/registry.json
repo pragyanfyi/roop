@@ -236,6 +236,24 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A dialog that slides in from any edge as a sheet, follows a drag and swipes away, with snap points, a resize handle, header, footer and close.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/drawer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
