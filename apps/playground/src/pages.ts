@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import registry from "../../../packages/ui/registry.json";
+import { AlertDialogDemo } from "./demos/alert-dialog";
 import { AutocompleteDemo } from "./demos/autocomplete";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
@@ -104,7 +105,10 @@ const entries: { title: string; pages: Entry[] }[] = [
   },
   {
     title: "Overlays",
-    pages: [{ slug: "tooltip", Demo: TooltipDemo }],
+    pages: [
+      { slug: "alert-dialog", Demo: AlertDialogDemo },
+      { slug: "tooltip", Demo: TooltipDemo },
+    ],
   },
   {
     title: "Forms",
