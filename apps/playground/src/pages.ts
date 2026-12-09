@@ -29,6 +29,7 @@ import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
 import { SliderDemo } from "./demos/slider";
 import { SwitchDemo } from "./demos/switch";
+import { TabsDemo } from "./demos/tabs";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
 import { ToastDemo } from "./demos/toast";
@@ -137,6 +138,10 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "separator", Demo: SeparatorDemo },
       { slug: "kbd", Demo: KbdDemo },
     ],
+  },
+  {
+    title: "Navigation",
+    pages: [{ slug: "tabs", Demo: TabsDemo }],
   },
 ];
 
