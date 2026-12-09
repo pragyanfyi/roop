@@ -88,7 +88,10 @@ function DialogBackdrop({ className, ...props }: DialogBackdropProps) {
   );
 }
 
-// Widths step up from `sm` to `xl`; `full` fills the screen but for a gutter. The content spans the
+// Each width is the Tailwind max-width of the same name, so `md` is `max-w-md`, except `xl`, which
+// takes `max-w-2xl` for a step big enough to tell apart: 384, 448, 512 and 672px. `lg` (512px) is
+// the default, a form's width, and `md` (448px) matches Alert Dialog. `full` fills the screen but
+// for a gutter. The content spans the
 // screen less a gutter and is centered across it by auto margins once a width caps it.
 // `dialog-position` (in styles.css) centers it in the visible part of the page, above an on-screen
 // keyboard, and caps its height a gutter short of that, so a short dialog is as tall as its content
@@ -107,14 +110,14 @@ const dialogContentVariants = cva(
     variants: {
       size: {
         sm: "max-w-sm",
-        md: "max-w-lg",
-        lg: "max-w-2xl",
-        xl: "max-w-4xl",
+        md: "max-w-md",
+        lg: "max-w-lg",
+        xl: "max-w-2xl",
         full: "h-dvh",
       },
     },
     defaultVariants: {
-      size: "md",
+      size: "lg",
     },
   },
 );
@@ -151,7 +154,7 @@ function DialogContent<Payload = unknown>({
     <>
       {backdrop && <DialogBackdrop />}
       <DialogContentPrimitive<Payload>
-        data-size={size ?? "md"}
+        data-size={size ?? "lg"}
         data-closable={showCloseButton ? "" : undefined}
         className={cn(dialogContentVariants({ size }), className)}
         {...props}
