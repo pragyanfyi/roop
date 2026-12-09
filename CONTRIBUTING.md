@@ -25,6 +25,7 @@ Requires Node 24 (see `.nvmrc`) and pnpm 10 (via `corepack enable`).
 ```bash
 pnpm install
 pnpm dev         # playground at http://localhost:5173
+pnpm docs        # docs at http://localhost:5400
 pnpm build
 pnpm typecheck
 pnpm test        # Vitest
@@ -71,7 +72,7 @@ Layout:
 
 - `packages/ui`: `@roop/ui`, components and `src/styles.css` (colors, radii, fonts, shadows, letter-spacing, spacing, motion)
 - `apps/playground`: imports `@roop/ui` and shows each component on its own page (`#/<name>`), listed by group as cards on the home page
-- `apps/docs`: documentation site, added later
+- `apps/docs`: the documentation site (Next.js + Fumadocs), built with `@roop/ui`. Pages are MDX in `apps/docs/content/docs`
 
 ## License
 
