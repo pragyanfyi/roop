@@ -31,3 +31,6 @@ pnpm-debug.log*
 # test artifacts
 playwright-report/
 test-results/
+
+# Next.js regenerates this on every dev or build run
+next-env.d.ts

@@ -2,6 +2,7 @@
 
 import {
   Drawer,
+  DrawerBackdrop,
   DrawerBody,
   DrawerClose,
   DrawerContent,
@@ -40,6 +41,7 @@ export function MobileDocsNav({ tree }: { tree: PageTree.Root }) {
           <MenuIcon aria-hidden="true" />
           Menu
         </DrawerTrigger>
+        <DrawerBackdrop />
         <DrawerContent>
           <DrawerHeader className="flex-row items-center justify-between">
             <DrawerTitle>Docs</DrawerTitle>
