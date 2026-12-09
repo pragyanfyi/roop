@@ -514,6 +514,24 @@
       ]
     },
     {
+      "name": "file-input",
+      "type": "registry:ui",
+      "title": "File Input",
+      "description": "Files chosen with a button, dropped on a zone or the whole page, or pasted, with type, size and count limits, rejections, image previews and a keyboard-friendly list.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/file-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
@@ -606,6 +624,20 @@
       "files": [
         {
           "path": "src/components/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "Trigger Menu",
+      "description": "Suggestions that open at the caret when you type a trigger like @, / or #, filter as you type and insert the choice, with commands that take arguments.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/trigger-menu.tsx",
           "type": "registry:ui"
         }
       ]

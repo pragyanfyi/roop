@@ -25,6 +25,10 @@ import {
   FieldDescription,
   FieldLabel,
   FieldTitle,
+  FileInput,
+  FileInputDropzone,
+  FileInputDropzoneIcon,
+  FileInputList,
   Input,
   Label,
   NumberInput,
@@ -49,6 +53,8 @@ import {
   TokenInput,
   TokenInputEditor,
   type TokenInputValue,
+  TriggerMenu,
+  TriggerMenuInput,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
 
@@ -263,6 +269,44 @@ const datePicker: Preview = {
     return (
       <Inert>
         <DatePicker locale="en-US" value={`2026-10-${day}`} className="w-56" />
+      </Inert>
+    );
+  },
+};
+
+const previewFiles = [
+  new File(["x".repeat(184_320)], "report.pdf", { type: "application/pdf" }),
+  new File(["x".repeat(2_048)], "notes.txt", { type: "text/plain" }),
+];
+
+const fileInput: Preview = {
+  Sketch: () => (
+    <div className="flex w-52 flex-col gap-2">
+      <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-muted-foreground/40 bg-background px-4 py-3">
+        <div className="size-6 rounded-full border bg-background shadow-xs" />
+        <Bar className="w-20" />
+      </div>
+      <div className="flex items-center gap-2 rounded-md border bg-background p-1.5 shadow-xs">
+        <div className="size-5 shrink-0 rounded-sm bg-muted-foreground/15" />
+        <Bar className="w-16" />
+        <Bar className="ml-auto w-3" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // One file lands, is swapped for the next, then the list empties and starts over.
+    const step = useTick(active, 1100) % (previewFiles.length + 1);
+    const file = previewFiles[step];
+    const value = file ? [file] : [];
+    return (
+      <Inert>
+        <FileInput multiple value={value} className="w-60">
+          <FileInputDropzone size="sm">
+            <FileInputDropzoneIcon className="size-8" />
+            <p className="text-xs">Drop files or browse</p>
+          </FileInputDropzone>
+          <FileInputList aria-label="Files" />
+        </FileInput>
       </Inert>
     );
   },
@@ -871,6 +915,63 @@ const separator: Preview = {
   ),
 };
 
+// Live: "Thanks @ko" types out in a single-line field while the suggestions below the @ narrow to
+// the match. The menu opens only for real typing, so the list here is drawn with the popup's own
+// tokens.
+const mentionPeople = ["Kofi Mensah", "Kira Holt"];
+
+const triggerMenu: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-1">
+      <SketchInput>
+        <Bar className="w-10" />
+        <div className="text-xs font-medium text-muted-foreground">@</div>
+        <div className="h-4 w-px bg-foreground" />
+      </SketchInput>
+      <div className="ms-12 flex w-36 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-xs">
+        <div className="flex h-6 items-center rounded-sm bg-accent px-2">
+          <Bar className="w-16" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-12" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 350);
+    const query = typed("ko", tick, 6);
+    const matches = mentionPeople.filter((person) => person.toLowerCase().includes(query));
+    return (
+      <Inert>
+        <div className="flex h-36 w-56 flex-col gap-1">
+          <TriggerMenu triggers={[{ char: "@" }]}>
+            <TriggerMenuInput
+              render={<input />}
+              aria-label="Message"
+              value={`Thanks @${query}`}
+              readOnly
+            />
+          </TriggerMenu>
+          <div className="ms-14 flex w-40 flex-col rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-md">
+            {matches.map((person, index) => (
+              <div
+                key={person}
+                className={cn(
+                  "rounded-md px-2 py-1.5",
+                  index === 0 && "bg-accent text-accent-foreground",
+                )}
+              >
+                {person}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const tokenAda = { type: "mention", value: "ada", label: "Ada", id: "ada" };
 const tokenFile = { type: "file", value: "src/routes.ts", label: "routes.ts", id: "routes" };
 
@@ -918,6 +1019,7 @@ export const previews = {
   button,
   "button-group": buttonGroup,
   "date-picker": datePicker,
+  "file-input": fileInput,
   input,
   "date-input": dateInput,
   "number-input": numberInput,
@@ -926,6 +1028,7 @@ export const previews = {
   textarea,
   "time-input": timeInput,
   "token-input": tokenInput,
+  "trigger-menu": triggerMenu,
   checkbox,
   "choice-card": choiceCard,
   "color-picker": colorPicker,
