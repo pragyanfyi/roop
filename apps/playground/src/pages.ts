@@ -7,6 +7,7 @@ import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
+import { CollapsibleDemo } from "./demos/collapsible";
 import { ColorPickerDemo } from "./demos/color-picker";
 import { ComboboxDemo } from "./demos/combobox";
 import { DateInputDemo } from "./demos/date-input";
@@ -132,6 +133,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Layout",
     pages: [
       { slug: "card", Demo: CardDemo },
+      { slug: "collapsible", Demo: CollapsibleDemo },
       { slug: "separator", Demo: SeparatorDemo },
       { slug: "kbd", Demo: KbdDemo },
     ],

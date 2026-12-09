@@ -86,6 +86,18 @@ export {
   type CheckboxProps,
 } from "./components/checkbox";
 export {
+  Collapsible,
+  type CollapsibleController,
+  type CollapsibleOpenChangeReason,
+  CollapsiblePanel,
+  type CollapsiblePanelProps,
+  type CollapsibleProps,
+  CollapsibleTrigger,
+  type CollapsibleTriggerProps,
+  collapsiblePanelAnimation,
+  createCollapsibleController,
+} from "./components/collapsible";
+export {
   ColorPicker,
   ColorPickerArea,
   ColorPickerAreaCanvas,
