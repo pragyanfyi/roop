@@ -305,6 +305,28 @@ export {
   type TimeInputSegmentProps,
 } from "./components/time-input";
 export {
+  createTokenInputController,
+  defaultCodec,
+  fromText,
+  type Token,
+  type TokenCodec,
+  type TokenDeletion,
+  TokenInput,
+  type TokenInputController,
+  TokenInputEditor,
+  type TokenInputEditorProps,
+  type TokenInputProps,
+  type TokenInputSubmitDetails,
+  TokenInputToken,
+  type TokenInputTokenProps,
+  TokenInputTokenRemove,
+  type TokenInputTokenRemoveProps,
+  type TokenInputValue,
+  type TokenInputValueChangeDetails,
+  toLabel,
+  toText,
+} from "./components/token-input";
+export {
   createTriggerMenuController,
   type TextEditorAdapter,
   type TriggerArgument,

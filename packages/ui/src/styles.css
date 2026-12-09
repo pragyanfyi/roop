@@ -315,6 +315,19 @@
   width: calc(var(--rating-fill, 0) * 100%);
 }
 
+/* Token Input placeholder: the editor's `aria-placeholder`, shown while it's empty. It floats with
+   no height so the caret stays at the start of the line, before it. The token-input item in
+   registry.json carries a copy of this block; registry.test.ts keeps them in sync. */
+@utility token-input-placeholder {
+  &[data-empty]::before {
+    content: attr(aria-placeholder);
+    float: left;
+    height: 0;
+    color: var(--color-muted-foreground);
+    pointer-events: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;

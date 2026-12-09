@@ -25,6 +25,7 @@ import { SliderDemo } from "./demos/slider";
 import { SwitchDemo } from "./demos/switch";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
+import { TokenInputDemo } from "./demos/token-input";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
 import { type Preview, previews } from "./previews";
 
@@ -77,6 +78,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "password-input", Demo: PasswordInputDemo },
       { slug: "textarea", Demo: TextareaDemo },
       { slug: "time-input", Demo: TimeInputDemo },
+      { slug: "token-input", Demo: TokenInputDemo },
       { slug: "trigger-menu", Demo: TriggerMenuDemo },
     ],
   },
