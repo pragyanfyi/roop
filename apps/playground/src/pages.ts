@@ -31,6 +31,7 @@ import { SwitchDemo } from "./demos/switch";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
 import { ToastDemo } from "./demos/toast";
+import { ToggleDemo } from "./demos/toggle";
 import { TokenInputDemo } from "./demos/token-input";
 import { TooltipDemo } from "./demos/tooltip";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
@@ -70,6 +71,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "button", Demo: ButtonDemo },
       { slug: "button-group", Demo: ButtonGroupDemo },
+      { slug: "toggle", Demo: ToggleDemo },
     ],
   },
   {
