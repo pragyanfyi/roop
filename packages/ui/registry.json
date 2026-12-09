@@ -602,6 +602,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "trigger-menu",
+      "type": "registry:ui",
+      "title": "Trigger Menu",
+      "description": "Suggestions that open at the caret when you type a trigger like @, / or #, filter as you type and insert the choice, with commands that take arguments.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/trigger-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

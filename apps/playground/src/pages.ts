@@ -25,6 +25,7 @@ import { SliderDemo } from "./demos/slider";
 import { SwitchDemo } from "./demos/switch";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
+import { TriggerMenuDemo } from "./demos/trigger-menu";
 import { type Preview, previews } from "./previews";
 
 // Every playground page, by group. The home page shows the groups in this order, and a page's
@@ -76,6 +77,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "password-input", Demo: PasswordInputDemo },
       { slug: "textarea", Demo: TextareaDemo },
       { slug: "time-input", Demo: TimeInputDemo },
+      { slug: "trigger-menu", Demo: TriggerMenuDemo },
     ],
   },
   {

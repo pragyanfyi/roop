@@ -50,6 +50,8 @@ import {
   Switch,
   Textarea,
   TimeInput,
+  TriggerMenu,
+  TriggerMenuInput,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
 
@@ -910,6 +912,63 @@ const separator: Preview = {
   ),
 };
 
+// Live: "Thanks @ko" types out in a single-line field while the suggestions below the @ narrow to
+// the match. The menu opens only for real typing, so the list here is drawn with the popup's own
+// tokens.
+const mentionPeople = ["Kofi Mensah", "Kira Holt"];
+
+const triggerMenu: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-1">
+      <SketchInput>
+        <Bar className="w-10" />
+        <div className="text-xs font-medium text-muted-foreground">@</div>
+        <div className="h-4 w-px bg-foreground" />
+      </SketchInput>
+      <div className="ms-12 flex w-36 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-xs">
+        <div className="flex h-6 items-center rounded-sm bg-accent px-2">
+          <Bar className="w-16" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-12" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 350);
+    const query = typed("ko", tick, 6);
+    const matches = mentionPeople.filter((person) => person.toLowerCase().includes(query));
+    return (
+      <Inert>
+        <div className="flex h-36 w-56 flex-col gap-1">
+          <TriggerMenu triggers={[{ char: "@" }]}>
+            <TriggerMenuInput
+              render={<input />}
+              aria-label="Message"
+              value={`Thanks @${query}`}
+              readOnly
+            />
+          </TriggerMenu>
+          <div className="ms-14 flex w-40 flex-col rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-md">
+            {matches.map((person, index) => (
+              <div
+                key={person}
+                className={cn(
+                  "rounded-md px-2 py-1.5",
+                  index === 0 && "bg-accent text-accent-foreground",
+                )}
+              >
+                {person}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -923,6 +982,7 @@ export const previews = {
   "password-input": passwordInput,
   textarea,
   "time-input": timeInput,
+  "trigger-menu": triggerMenu,
   checkbox,
   "choice-card": choiceCard,
   "color-picker": colorPicker,
