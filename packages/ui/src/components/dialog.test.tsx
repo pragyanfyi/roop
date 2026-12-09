@@ -90,10 +90,10 @@ describe("Dialog", () => {
   });
 
   it("draws the content like a Popover over a backdrop, in the chosen size", async () => {
-    render(<Example content={{ size: "lg" }} />);
+    render(<Example content={{ size: "xl" }} />);
     const dialog = await open();
     expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "max-w-2xl");
-    expect(dialog).toHaveAttribute("data-size", "lg");
+    expect(dialog).toHaveAttribute("data-size", "xl");
     const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');
     expect(backdrop).toHaveClass("bg-background/80");
   });
