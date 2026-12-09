@@ -421,6 +421,27 @@ export {
 } from "./components/radio-group";
 export { Rating, RatingItem, type RatingItemProps, type RatingProps } from "./components/rating";
 export {
+  createScrollAreaController,
+  ScrollArea,
+  ScrollAreaContent,
+  type ScrollAreaContentProps,
+  type ScrollAreaController,
+  ScrollAreaCorner,
+  type ScrollAreaCornerProps,
+  ScrollAreaFade,
+  type ScrollAreaFadeProps,
+  type ScrollAreaProps,
+  ScrollAreaScrollbar,
+  type ScrollAreaScrollbarProps,
+  ScrollAreaScrollToEnd,
+  type ScrollAreaScrollToEndProps,
+  ScrollAreaThumb,
+  type ScrollAreaThumbProps,
+  type ScrollAreaType,
+  ScrollAreaViewport,
+  type ScrollAreaViewportProps,
+} from "./components/scroll-area";
+export {
   createSegmentedControlController,
   SegmentedControl,
   type SegmentedControlController,

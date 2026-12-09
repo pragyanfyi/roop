@@ -26,6 +26,7 @@ import {
   ComboboxTrigger,
   ComboboxValueChips,
   cn,
+  createScrollAreaController,
   DateInput,
   DatePicker,
   Dialog,
@@ -69,6 +70,11 @@ import {
   RadioGroupItem,
   Rating,
   Toggle as RoopToggle,
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaFade,
+  ScrollAreaScrollbar,
+  ScrollAreaViewport,
   SegmentedControl,
   SegmentedControlIndicator,
   SegmentedControlItem,
@@ -1648,6 +1654,51 @@ const accordion: Preview = {
   },
 };
 
+// Live: a list of tags scrolls itself to the end and back on a loop, through a controller, with
+// the scrollbar always in view and the edges fading as content passes them.
+const scrollArea: Preview = {
+  Sketch: () => (
+    <div className="relative flex h-32 w-44 flex-col gap-3 overflow-hidden rounded-lg border bg-background p-3">
+      {["w-20", "w-28", "w-16", "w-24", "w-12", "w-32"].map((width) => (
+        <Bar key={width} className={width} />
+      ))}
+      <div className="absolute end-0.5 top-0.5 bottom-0.5 flex w-1.5 flex-col">
+        <div className="h-12 rounded-full bg-border" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const [controller] = useState(createScrollAreaController);
+    const tick = useTick(active, 1200);
+    useEffect(() => {
+      if (tick % 2 === 1) controller.scrollToEnd();
+      else controller.scrollToStart();
+    }, [controller, tick]);
+    return (
+      <Inert>
+        <div className="overflow-hidden rounded-lg border bg-background">
+          <ScrollArea type="always" controller={controller} className="h-32 w-44">
+            <ScrollAreaViewport>
+              <ScrollAreaContent>
+                <div className="flex flex-col p-3 text-sm">
+                  {Array.from({ length: 12 }, (_, index) => `v1.${12 - index}.0`).map((tag) => (
+                    <div key={tag} className="py-0.5">
+                      {tag}
+                    </div>
+                  ))}
+                </div>
+              </ScrollAreaContent>
+            </ScrollAreaViewport>
+            <ScrollAreaFade edge="top" />
+            <ScrollAreaFade edge="bottom" />
+            <ScrollAreaScrollbar />
+          </ScrollArea>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1688,4 +1739,5 @@ export const previews = {
   kbd,
   tabs,
   accordion,
+  "scroll-area": scrollArea,
 } satisfies Record<string, Preview>;
