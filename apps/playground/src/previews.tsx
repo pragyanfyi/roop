@@ -38,6 +38,8 @@ import {
   FileInputDropzoneIcon,
   FileInputList,
   Input,
+  Kbd,
+  KbdGroup,
   Label,
   NumberInput,
   NumberInputControl,
@@ -1383,6 +1385,32 @@ const popover: Preview = {
   },
 };
 
+const kbd: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-2">
+      {["w-6", "w-5", "w-9"].map((width) => (
+        <div
+          key={width}
+          className="flex h-6 items-center justify-center rounded-sm bg-muted px-1.5"
+        >
+          <Bar className={width} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: () => (
+    <Inert>
+      <div className="flex items-center gap-3 text-sm text-muted-foreground">
+        Search
+        <KbdGroup>
+          <Kbd>⌘</Kbd>
+          <Kbd>K</Kbd>
+        </KbdGroup>
+      </div>
+    </Inert>
+  ),
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1417,4 +1445,5 @@ export const previews = {
   label,
   card,
   separator,
+  kbd,
 } satisfies Record<string, Preview>;
