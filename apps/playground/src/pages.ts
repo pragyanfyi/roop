@@ -26,6 +26,7 @@ import { PasswordInputDemo } from "./demos/password-input";
 import { PopoverDemo } from "./demos/popover";
 import { RadioGroupDemo } from "./demos/radio-group";
 import { RatingDemo } from "./demos/rating";
+import { ScrollAreaDemo } from "./demos/scroll-area";
 import { SegmentedControlDemo } from "./demos/segmented-control";
 import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
@@ -141,6 +142,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "separator", Demo: SeparatorDemo },
       { slug: "kbd", Demo: KbdDemo },
       { slug: "accordion", Demo: AccordionDemo },
+      { slug: "scroll-area", Demo: ScrollAreaDemo },
     ],
   },
   {
