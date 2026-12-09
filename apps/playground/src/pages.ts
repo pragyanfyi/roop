@@ -28,6 +28,7 @@ import { SliderDemo } from "./demos/slider";
 import { SwitchDemo } from "./demos/switch";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
+import { ToastDemo } from "./demos/toast";
 import { TokenInputDemo } from "./demos/token-input";
 import { TooltipDemo } from "./demos/tooltip";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
@@ -111,6 +112,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "alert-dialog", Demo: AlertDialogDemo },
       { slug: "dialog", Demo: DialogDemo },
       { slug: "drawer", Demo: DrawerDemo },
+      { slug: "toast", Demo: ToastDemo },
       { slug: "tooltip", Demo: TooltipDemo },
     ],
   },

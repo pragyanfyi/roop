@@ -1263,6 +1263,83 @@ const drawer: Preview = {
   },
 };
 
+// A ToastRegion always renders in the top layer, at the viewport's edge, so a real one can't sit
+// inside a card. The live preview draws the stack instead: a new toast slides in front every tick,
+// pushing the older ones back, smaller.
+const toastPreviewMessages = [
+  { title: "Changes saved", tone: "text-foreground", path: "m9 12 2 2 4-4" },
+  { title: "Payment failed", tone: "text-destructive", path: "m15 9-6 6M9 9l6 6" },
+  { title: "Invite sent", tone: "text-foreground", path: "M12 16v-4M12 8h.01" },
+] as const;
+
+function ToastPreviewCard({
+  title,
+  tone,
+  path,
+  className,
+}: (typeof toastPreviewMessages)[number] & { className?: string }) {
+  return (
+    <div
+      className={cn(
+        "flex w-56 items-center gap-2.5 rounded-xl border bg-popover p-3 text-popover-foreground shadow-lg",
+        "transition-all duration-(--duration-slow) ease-out",
+        className,
+      )}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        className={cn("size-4 shrink-0", tone)}
+      >
+        <title>{title}</title>
+        <circle cx="12" cy="12" r="10" />
+        <path d={path} />
+      </svg>
+      <span className="truncate text-xs font-medium">{title}</span>
+    </div>
+  );
+}
+
+const toastPreview: Preview = {
+  Sketch: () => (
+    <div className="relative flex h-20 w-52 flex-col items-center justify-end">
+      <div className="absolute bottom-4 h-12 w-44 rounded-xl border bg-background shadow-xs" />
+      <div className="absolute bottom-2 h-12 w-48 rounded-xl border bg-background shadow-xs" />
+      <div className="relative flex h-12 w-52 items-center gap-2 rounded-xl border bg-background px-3 shadow-sm">
+        <div className="size-4 shrink-0 rounded-full bg-muted-foreground/25" />
+        <div className="flex flex-col gap-1.5">
+          <Bar className="w-24" />
+          <Bar className="w-16" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 1400);
+    const order = [0, 1, 2].map(
+      (back) => toastPreviewMessages[(tick + back) % toastPreviewMessages.length],
+    );
+    const [front, middle, last] = order;
+    if (!front || !middle || !last) return null;
+    return (
+      <Inert>
+        <div className="relative flex h-20 w-56 flex-col items-center justify-end">
+          <ToastPreviewCard {...last} className="absolute bottom-5 scale-90 opacity-60" />
+          <ToastPreviewCard {...middle} className="absolute bottom-2.5 scale-95" />
+          <ToastPreviewCard
+            key={tick}
+            {...front}
+            className="relative starting:translate-y-full starting:opacity-0"
+          />
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1291,6 +1368,7 @@ export const previews = {
   "alert-dialog": alertDialog,
   drawer,
   dialog,
+  toast: toastPreview,
   field,
   label,
   card,
