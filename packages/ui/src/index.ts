@@ -444,6 +444,22 @@ export {
   type SliderValueProps,
 } from "./components/slider";
 export { Switch, type SwitchProps } from "./components/switch";
+export {
+  createTabsController,
+  Tabs,
+  type TabsController,
+  TabsList,
+  type TabsListProps,
+  type TabsOrientation,
+  TabsPanel,
+  type TabsPanelProps,
+  type TabsProps,
+  TabsTab,
+  TabsTabIcon,
+  type TabsTabIconProps,
+  type TabsTabProps,
+  type TabsValueChangeReason,
+} from "./components/tabs";
 export { Textarea, type TextareaProps } from "./components/textarea";
 export {
   TimeInput,

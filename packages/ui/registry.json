@@ -883,6 +883,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch between related panels, one at a time, with a sliding indicator on a muted track or an underline, laid out horizontally or vertically.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

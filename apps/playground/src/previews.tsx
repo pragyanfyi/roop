@@ -68,6 +68,10 @@ import {
   Separator,
   Slider,
   Switch,
+  Tabs,
+  TabsList,
+  TabsPanel,
+  TabsTab,
   Textarea,
   TimeInput,
   ToggleGroup,
@@ -1492,6 +1496,58 @@ const kbd: Preview = {
   ),
 };
 
+// Live: real Tabs on a loop, so the pill slides from tab to tab and each panel fades in.
+const tabsLabels = ["Account", "Password", "Billing"] as const;
+
+const tabs: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 flex-col gap-3">
+      <div className="flex gap-1 rounded-lg bg-muted p-1">
+        <div className="flex h-7 flex-1 items-center justify-center rounded-md bg-background shadow-xs">
+          <Bar className="w-10 bg-muted-foreground/40" />
+        </div>
+        <div className="flex h-7 flex-1 items-center justify-center">
+          <Bar className="w-10" />
+        </div>
+        <div className="flex h-7 flex-1 items-center justify-center">
+          <Bar className="w-8" />
+        </div>
+      </div>
+      <div className="flex flex-col gap-2 px-1">
+        <Bar className="w-40" />
+        <Bar className="w-28" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const value = tabsLabels[useTick(active, 1100) % tabsLabels.length] ?? "Account";
+    return (
+      <Inert>
+        <Tabs value={value} className="w-64">
+          <TabsList aria-label="Settings" className="w-full">
+            {tabsLabels.map((label) => (
+              <TabsTab key={label} value={label} className="flex-1">
+                {label}
+              </TabsTab>
+            ))}
+          </TabsList>
+          {tabsLabels.map((label) => (
+            <TabsPanel key={label} value={label}>
+              <p className="px-1 text-muted-foreground">
+                {label === "Account"
+                  ? "Manage your name and email."
+                  : label === "Password"
+                    ? "Choose a new password."
+                    : "Update your card details."}
+              </p>
+            </TabsPanel>
+          ))}
+        </Tabs>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1529,4 +1585,5 @@ export const previews = {
   collapsible,
   separator,
   kbd,
+  tabs,
 } satisfies Record<string, Preview>;
