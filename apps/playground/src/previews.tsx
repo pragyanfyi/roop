@@ -20,6 +20,7 @@ import {
   cn,
   DateInput,
   DatePicker,
+  DrawerTrigger,
   Field,
   FieldContent,
   FieldDescription,
@@ -1139,6 +1140,50 @@ const alertDialog: Preview = {
   },
 };
 
+// Live: a real trigger on a small page; the sheet, drawn with the drawer's own tokens, rises over a
+// dimmed page, rests, and drops away. A real Drawer would take over the whole screen.
+const drawer: Preview = {
+  Sketch: () => (
+    <div className="relative flex h-36 w-56 flex-col gap-2 overflow-hidden rounded-xl border bg-background p-3 shadow-xs">
+      <Bar className="w-24" />
+      <Bar className="w-32" />
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 rounded-t-2xl border-t bg-popover px-3 pt-2 pb-3 shadow-lg">
+        <div className="h-1 w-8 self-center rounded-full bg-muted-foreground/30" />
+        <Bar className="w-20" />
+        <div className="h-6 rounded-md bg-primary" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Open for three ticks, closed for one; tick 0 shows it open.
+    const open = useTick(active, 900) % 4 !== 3;
+    return (
+      <Inert>
+        <div className="relative flex h-36 w-56 flex-col items-start gap-2 overflow-hidden rounded-xl border bg-background p-3">
+          <DrawerTrigger size="sm">Open drawer</DrawerTrigger>
+          <div
+            className={cn(
+              "absolute inset-0 bg-foreground/20 transition duration-(--duration-slow) ease-out dark:bg-background/70",
+              open ? "opacity-100" : "opacity-0",
+            )}
+          />
+          <div
+            className={cn(
+              "absolute inset-x-0 bottom-0 flex flex-col gap-1 rounded-t-2xl border-t bg-popover px-3 pt-2 pb-3 text-start text-popover-foreground shadow-lg",
+              "transition duration-(--duration-slow) ease-out",
+              open ? "translate-y-0" : "translate-y-full",
+            )}
+          >
+            <div className="h-1 w-8 self-center rounded-full bg-muted-foreground/30" />
+            <div className="text-sm font-semibold">Edit profile</div>
+            <div className="text-xs text-muted-foreground">Changes show on your page.</div>
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1165,6 +1210,7 @@ export const previews = {
   switch: switch_,
   tooltip,
   "alert-dialog": alertDialog,
+  drawer,
   field,
   label,
   card,
