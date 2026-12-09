@@ -662,7 +662,13 @@
           "path": "src/components/dialog.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@utility dialog-fit": {
+          "height": "fit-content",
+          "max-height": "calc(100% - --spacing(8))"
+        }
+      }
     },
     {
       "name": "trigger-menu",

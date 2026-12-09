@@ -307,6 +307,16 @@
   }
 }
 
+/* Dialog fit: a dialog as tall as its content, but no taller than the box its `inset-4` leaves, so a
+   short dialog sits in the middle and a long one stops at the gutter while DialogBody scrolls.
+   `max-height: fit-content` would say this in one line, but Firefox ignores intrinsic sizes on
+   max-height and stretched the dialog to the full height. The dialog item in registry.json carries
+   a copy of this block; registry.test.ts keeps them in sync. */
+@utility dialog-fit {
+  height: fit-content;
+  max-height: calc(100% - --spacing(8));
+}
+
 /* Rating fill: as wide as the share of a star the rating's score covers, from `--rating-fill`
    (0 to 1), which each RatingItem sets. A filled copy of the star's icon sits in a box this wide,
    so a half star paints halfway and an average of 4.2 paints a fifth of the last star. The rating

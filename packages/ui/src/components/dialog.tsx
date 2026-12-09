@@ -89,12 +89,13 @@ function DialogBackdrop({ className, ...props }: DialogBackdropProps) {
 }
 
 // Widths step up from `sm` to `xl`; `full` fills the screen but for a gutter. The content is fixed
-// in a box inset from the screen's edges and centered in it by auto margins. Its height stretches
-// to that box but is capped at its own content's height (`max-h-fit`), so a short dialog sits in
-// the middle and a long one stops at the gutter, with DialogBody scrolling.
+// in a box inset from the screen's edges and centered in it by auto margins. `dialog-fit` (in
+// styles.css) makes it as tall as its content but no taller than that box, so a short dialog sits in
+// the middle and a long one stops at the gutter, with DialogBody scrolling. `full` drops it and
+// stretches to the box.
 const dialogContentVariants = cva(
   [
-    "group/dialog fixed inset-4 z-50 m-auto flex max-h-fit flex-col gap-4 overflow-hidden",
+    "group/dialog fixed inset-4 z-50 m-auto flex flex-col gap-4 overflow-hidden",
     "rounded-xl border bg-popover py-6 text-popover-foreground shadow-lg outline-none",
     "transition duration-(--duration-normal) ease-out",
     "data-starting-style:scale-95 data-starting-style:opacity-0",
@@ -104,11 +105,11 @@ const dialogContentVariants = cva(
   {
     variants: {
       size: {
-        sm: "max-w-sm",
-        md: "max-w-lg",
-        lg: "max-w-2xl",
-        xl: "max-w-4xl",
-        full: "max-h-none",
+        sm: "dialog-fit max-w-sm",
+        md: "dialog-fit max-w-lg",
+        lg: "dialog-fit max-w-2xl",
+        xl: "dialog-fit max-w-4xl",
+        full: "",
       },
     },
     defaultVariants: {
