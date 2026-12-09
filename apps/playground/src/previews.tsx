@@ -64,6 +64,9 @@ import {
   RadioGroupItem,
   Rating,
   Toggle as RoopToggle,
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
   Select,
   Separator,
   Slider,
@@ -774,6 +777,41 @@ const radioGroup: Preview = {
             </Label>
           ))}
         </RadioGroup>
+      </Inert>
+    );
+  },
+};
+
+const segmentedControl: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-0.5 rounded-lg bg-muted p-0.5">
+      {(["w-10", "w-8", "w-12"] as const).map((width, index) => (
+        <div
+          key={width}
+          className={cn(
+            "flex h-9 items-center justify-center rounded-md px-3",
+            index === 0 && "bg-background shadow-xs",
+          )}
+        >
+          <Bar className={width} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    // The indicator slides from one package manager to the next a tick.
+    const items = ["pnpm", "npm", "yarn", "bun"];
+    const value = items[useTick(active, 900) % items.length];
+    return (
+      <Inert>
+        <SegmentedControl aria-label="Package manager" value={value}>
+          <SegmentedControlIndicator />
+          {items.map((item) => (
+            <SegmentedControlItem key={item} value={item}>
+              {item}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
       </Inert>
     );
   },
@@ -1570,6 +1608,7 @@ export const previews = {
   combobox,
   "radio-group": radioGroup,
   rating,
+  "segmented-control": segmentedControl,
   select,
   slider,
   switch: switch_,
