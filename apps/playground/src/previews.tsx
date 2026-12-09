@@ -10,6 +10,9 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
+  Collapsible,
+  CollapsiblePanel,
+  CollapsibleTrigger,
   ColorPicker,
   Combobox,
   ComboboxChips,
@@ -1010,6 +1013,50 @@ const card: Preview = {
   ),
 };
 
+// Live: the real trigger and panel, opening and closing on a loop, so the panel's height animates.
+const collapsible: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-1 rounded-lg border p-1">
+      <div className="flex h-8 items-center justify-between px-2">
+        <Bar className="w-20 bg-muted-foreground/40" />
+        <svg viewBox="0 0 24 24" fill="none" className="size-4 stroke-muted-foreground">
+          <title>Open</title>
+          <path d="m6 15 6-6 6 6" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
+      <div className="flex flex-col gap-2 px-2 pb-2">
+        <Bar className="w-32" />
+        <Bar className="w-24" />
+        <Bar className="w-28" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 900);
+    const open = !active || tick % 4 !== 3;
+    return (
+      <Inert>
+        <div className="flex h-36 w-52 flex-col">
+          <div className="rounded-lg border p-1">
+            <Collapsible open={open}>
+              <CollapsibleTrigger size="sm" className="w-full">
+                Order #4189
+              </CollapsibleTrigger>
+              <CollapsiblePanel keepMounted>
+                <ul className="flex flex-col gap-1 px-3 pt-1 pb-2">
+                  <li>2 × Linen shirt</li>
+                  <li>1 × Canvas tote</li>
+                  <li>1 × Wool socks</li>
+                </ul>
+              </CollapsiblePanel>
+            </Collapsible>
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const separator: Preview = {
   Sketch: () => (
     <div className="flex w-44 flex-col gap-3">
@@ -1479,6 +1526,7 @@ export const previews = {
   field,
   label,
   card,
+  collapsible,
   separator,
   kbd,
 } satisfies Record<string, Preview>;
