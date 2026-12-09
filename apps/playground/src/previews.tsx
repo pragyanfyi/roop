@@ -25,6 +25,13 @@ import {
   ComboboxInputGroup,
   ComboboxTrigger,
   ComboboxValueChips,
+  Command,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandInput,
+  CommandItem,
+  CommandItemText,
+  CommandList,
   cn,
   createScrollAreaController,
   DateInput,
@@ -1482,6 +1489,56 @@ const toastPreview: Preview = {
   },
 };
 
+// Live: a real Command whose search types out "set" while the list narrows to the match, with the
+// letters it matched in bold and the best match highlighted.
+const commandPreviewItems = ["Calendar", "Search emoji", "Settings", "Profile"];
+
+const command: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col rounded-lg border bg-popover shadow-xs">
+      <div className="flex h-8 items-center gap-2 border-b px-2.5">
+        <div className="size-2.5 rounded-full border-2 border-muted-foreground/40" />
+        <Bar className="w-16" />
+      </div>
+      <div className="flex flex-col gap-1 p-1">
+        <Bar className="mx-2 my-1 w-10 bg-muted-foreground/40" />
+        <div className="flex h-6 items-center gap-2 rounded-sm bg-accent px-2">
+          <Bar className="w-20" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-14" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-24" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 400);
+    const query = typed("set", tick, 6);
+    return (
+      <Inert>
+        <div className="flex h-44 w-60 flex-col">
+          <Command query={query}>
+            <CommandInput aria-label="Search commands" placeholder="Search…" readOnly />
+            <CommandList className="max-h-32">
+              <CommandGroup>
+                <CommandGroupLabel>Suggestions</CommandGroupLabel>
+                {commandPreviewItems.map((item) => (
+                  <CommandItem key={item} value={item}>
+                    <CommandItemText>{item}</CommandItemText>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            </CommandList>
+          </Command>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 // Live: the trigger opens a real panel, which closes and reopens on a loop. It renders `inline`,
 // under the trigger in the card, so it stays inside the preview, and takes no focus.
 const popover: Preview = {
@@ -1727,6 +1784,7 @@ export const previews = {
   switch: switch_,
   tooltip,
   "alert-dialog": alertDialog,
+  command,
   drawer,
   dialog,
   toast: toastPreview,
