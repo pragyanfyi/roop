@@ -1,0 +1,34 @@
+---
+title: Button
+description: A button with variants, sizes and a pending state for async actions.
+---
+
+<ComponentPreview name="button-demo" />
+
+## Installation
+
+```bash
+npx shadcn add https://roop.dev/r/button.json
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button variant="outline">Button</Button>
+```
+
+`size` takes `sm`, `md` (the default), `lg` or `icon`. An `icon` button needs an `aria-label`.
+
+## Variants
+
+`default`, `secondary`, `outline`, `ghost`, `destructive` and `link`.
+
+<ComponentPreview name="button-variants" />
+
+## Pending
+
+Return a Promise from `onClick` and the button is pending until it settles. It ignores presses meanwhile, so a form can't submit twice, and screen readers hear `pendingAnnouncement` after a second.
+
+<ComponentPreview name="button-pending" />

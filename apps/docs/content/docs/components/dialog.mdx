@@ -1,0 +1,50 @@
+---
+title: Dialog
+description: A window over the page with a title, description, close button, scrolling body and footer actions.
+---
+
+<ComponentPreview name="dialog-demo" />
+
+## Installation
+
+```bash
+npx shadcn add https://roop.dev/r/dialog.json
+```
+
+## Usage
+
+```tsx
+import {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
+<Dialog>
+  <DialogTrigger>Open</DialogTrigger>
+  <DialogContent>
+    <DialogHeader>
+      <DialogTitle>Title</DialogTitle>
+      <DialogDescription>Description</DialogDescription>
+    </DialogHeader>
+    <DialogBody>Content</DialogBody>
+    <DialogFooter>
+      <DialogClose>Close</DialogClose>
+    </DialogFooter>
+  </DialogContent>
+</Dialog>
+```
+
+It's modal by default: the page behind is inert, focus stays inside, and Escape or a press outside closes it. It's uncontrolled, or controlled with `open` and `onOpenChange`. When the dialog reaches the screen's edge, `DialogBody` scrolls and the header and footer stay put.
+
+## Sizes
+
+`size` on `DialogContent` takes `sm`, `md`, `lg` (the default), `xl` or `full`.
+
+<ComponentPreview name="dialog-sizes" />

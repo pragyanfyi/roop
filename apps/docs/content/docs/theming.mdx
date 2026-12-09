@@ -1,0 +1,41 @@
+---
+title: Theming
+description: Use roop's look, or any shadcn preset or tweakcn theme.
+---
+
+roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweakcn.com) theme styles roop components too, including colors, radius, fonts, shadows, letter-spacing and spacing.
+
+```bash
+# roop's default: shadcn preset bdvw9IJe (zinc, Geist, 0.625rem radius)
+npx shadcn add https://roop.dev/r/theme.json
+
+# any shadcn preset, from ui.shadcn.com/create
+npx shadcn apply --preset <code>
+
+# any tweakcn theme
+npx shadcn add https://tweakcn.com/r/themes/<name>.json
+```
+
+Whichever you apply last wins. Installing a roop component never overwrites your theme. It only adds the tokens your project is missing, such as roop's motion tokens.
+
+## Tokens
+
+roop reads [shadcn's tokens](https://ui.shadcn.com/docs/theming): `background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`. It also reads the ones tweakcn themes add: `font-*`, `shadow-*`, `tracking-*` and `spacing`.
+
+The radius scale, `rounded-xs` to `rounded-4xl`, is calculated from `--radius`, so changing one value reshapes every component. roop adds `--radius-xs` (`--radius * 0.25`) for small controls like Checkbox.
+
+Dark mode is the `.dark` class on `<html>`.
+
+## Motion
+
+Motion is the one thing shadcn has no tokens for, so roop adds its own:
+
+| Token | Default |
+| --- | --- |
+| `--duration-fast` | `120ms` |
+| `--duration-normal` | `200ms` |
+| `--duration-slow` | `360ms` |
+| `--motion-ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
+| `--motion-ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` |
+
+Tailwind's `ease-out` and `ease-in-out` read the easing tokens. With reduced motion on, every duration is `0ms`.

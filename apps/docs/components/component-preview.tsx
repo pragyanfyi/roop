@@ -6,10 +6,12 @@ import { BareCode, Pre } from "@/components/code";
 import { CopyButton } from "@/components/copy-button";
 import { demos } from "@/demos";
 
-// Read on the server at build time, so the Code tab always matches the demo it shows.
+// Read on the server at build time, so the Code tab always matches the demo it shows. A leading
+// "use client" is how Next renders the demo here, not part of the example, so it's left out.
 async function demoSource(name: string) {
   const file = path.join(process.cwd(), "demos", `${name}.tsx`);
-  return (await readFile(file, "utf8")).trimEnd();
+  const code = await readFile(file, "utf8");
+  return code.replace(/^["']use client["'];?\s*/, "").trimEnd();
 }
 
 // A demo from `demos/<name>.tsx`, rendered live, with its source in a second tab.

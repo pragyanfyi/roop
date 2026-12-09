@@ -1,0 +1,36 @@
+---
+title: Switch
+description: A switch that turns a setting on or off, in two sizes.
+---
+
+<ComponentPreview name="switch-demo" />
+
+## Installation
+
+```bash
+npx shadcn add https://roop.dev/r/switch.json
+```
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+
+<Switch id="airplane-mode" />
+<Label htmlFor="airplane-mode">Airplane mode</Label>
+```
+
+It's uncontrolled with `defaultChecked`, or controlled with `checked` and `onCheckedChange`. Give it a `name` and it submits with its form.
+
+## Sizes
+
+`md` suits most forms and settings; `sm` fits dense rows.
+
+<ComponentPreview name="switch-sizes" />
+
+## In a field
+
+In a Field, the switch takes the field's label, description, invalid and disabled state.
+
+<ComponentPreview name="switch-field" />

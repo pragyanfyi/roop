@@ -1,0 +1,36 @@
+---
+title: Installation
+description: Add roop's theme once, then install components one at a time.
+---
+
+The registry URL is a placeholder and will change once the registry is live.
+
+## Prerequisites
+
+A React project with Tailwind CSS v4 and [shadcn](https://ui.shadcn.com/docs/installation) set up.
+
+## Add the theme
+
+Once per project. It adds roop's colors, radius and motion tokens:
+
+```bash
+npx shadcn add https://roop.dev/r/theme.json
+```
+
+## Add components
+
+Each component installs on its own, along with any roop components it uses:
+
+```bash
+npx shadcn add https://roop.dev/r/button.json
+```
+
+The code lands in your components folder. Import it from there:
+
+```tsx title="app/page.tsx"
+import { Button } from "@/components/ui/button";
+
+export default function Page() {
+  return <Button>Get started</Button>;
+}
+```

@@ -1,32 +1,17 @@
 ---
 title: Get Started
-description: Install roop's theme, then add the components you need.
+description: A React UI library, distributed as a shadcn registry.
 ---
 
-roop is a React UI library distributed as a shadcn registry. You copy each component into your project and own its code.
+roop is early. Nothing is published yet, and it's being built in the open, one PR at a time.
 
-## Install the theme
+- **Copy-paste components.** You own the code. Install what you need, skip what you don't.
+- **Light and dark built in.** Neutral colors, calm motion and a single radius scale you can tune.
+- **Built on solid primitives.** Accessible, headless behavior underneath, roop's look on top.
+- **Agent-friendly.** Ships a skill so coding agents use roop correctly.
 
-roop's components read shadcn's theme tokens. Add roop's theme to your project first:
+## Next steps
 
-```bash
-npx shadcn@latest add https://roop.dev/r/theme.json
-```
-
-## Add a component
-
-Each component installs on its own, along with anything it depends on:
-
-```bash
-npx shadcn@latest add https://roop.dev/r/button.json
-```
-
-Then import it from your components folder:
-
-```tsx title="app/page.tsx"
-import { Button } from "@/components/ui/button";
-
-export default function Page() {
-  return <Button>Get started</Button>;
-}
-```
+- [Installation](/docs/installation): add roop's theme, then the components you need.
+- [Theming](/docs/theming): use roop's look, or any shadcn preset or tweakcn theme.
+- [Components](/docs/components): every roop component, with live previews.
