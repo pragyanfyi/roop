@@ -4,3 +4,29 @@ description: Install roop's theme, then add the components you need.
 ---
 
 roop is a React UI library distributed as a shadcn registry. You copy each component into your project and own its code.
+
+## Install the theme
+
+roop's components read shadcn's theme tokens. Add roop's theme to your project first:
+
+```bash
+npx shadcn@latest add https://roop.dev/r/theme.json
+```
+
+## Add a component
+
+Each component installs on its own, along with anything it depends on:
+
+```bash
+npx shadcn@latest add https://roop.dev/r/button.json
+```
+
+Then import it from your components folder:
+
+```tsx title="app/page.tsx"
+import { Button } from "@/components/ui/button";
+
+export default function Page() {
+  return <Button>Get started</Button>;
+}
+```

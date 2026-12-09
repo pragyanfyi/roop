@@ -1,0 +1,52 @@
+"use client";
+
+import { cn } from "@roop/ui";
+import { AnchorProvider, type TableOfContents, useActiveAnchor } from "fumadocs-core/toc";
+
+// "On this page", beside the article from xl. fumadocs-core watches the headings and reports the
+// one in view, which takes the highlight.
+export function PageToc({ toc }: { toc: TableOfContents }) {
+  const items = toc.filter((item) => item.depth <= 3);
+  if (items.length < 2) return null;
+
+  return (
+    <nav
+      aria-label="On this page"
+      className="sticky top-16 hidden h-dvh w-56 shrink-0 overflow-y-auto overscroll-contain pt-10 pb-24 xl:block"
+    >
+      <AnchorProvider toc={items} single>
+        <p className="mb-3 text-xs font-medium text-muted-foreground">On this page</p>
+        <Items items={items} />
+      </AnchorProvider>
+    </nav>
+  );
+}
+
+function Items({ items }: { items: TableOfContents }) {
+  const active = useActiveAnchor();
+  return (
+    <ul className="flex flex-col border-s border-border">
+      {items.map((item) => {
+        const current = active === item.url.slice(1);
+        return (
+          <li key={item.url}>
+            <a
+              href={item.url}
+              aria-current={current ? "location" : undefined}
+              className={cn(
+                "-ms-px block border-s py-1 text-sm outline-none transition-colors",
+                "focus-visible:ring-3 focus-visible:ring-ring",
+                item.depth > 2 ? "ps-6" : "ps-3",
+                current
+                  ? "border-foreground text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {item.title}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
