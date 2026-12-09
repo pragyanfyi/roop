@@ -25,6 +25,10 @@ import {
   FieldDescription,
   FieldLabel,
   FieldTitle,
+  FileInput,
+  FileInputDropzone,
+  FileInputDropzoneIcon,
+  FileInputList,
   Input,
   Label,
   NumberInput,
@@ -262,6 +266,44 @@ const datePicker: Preview = {
     return (
       <Inert>
         <DatePicker locale="en-US" value={`2026-10-${day}`} className="w-56" />
+      </Inert>
+    );
+  },
+};
+
+const previewFiles = [
+  new File(["x".repeat(184_320)], "report.pdf", { type: "application/pdf" }),
+  new File(["x".repeat(2_048)], "notes.txt", { type: "text/plain" }),
+];
+
+const fileInput: Preview = {
+  Sketch: () => (
+    <div className="flex w-52 flex-col gap-2">
+      <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-muted-foreground/40 bg-background px-4 py-3">
+        <div className="size-6 rounded-full border bg-background shadow-xs" />
+        <Bar className="w-20" />
+      </div>
+      <div className="flex items-center gap-2 rounded-md border bg-background p-1.5 shadow-xs">
+        <div className="size-5 shrink-0 rounded-sm bg-muted-foreground/15" />
+        <Bar className="w-16" />
+        <Bar className="ml-auto w-3" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // One file lands, is swapped for the next, then the list empties and starts over.
+    const step = useTick(active, 1100) % (previewFiles.length + 1);
+    const file = previewFiles[step];
+    const value = file ? [file] : [];
+    return (
+      <Inert>
+        <FileInput multiple value={value} className="w-60">
+          <FileInputDropzone size="sm">
+            <FileInputDropzoneIcon className="size-8" />
+            <p className="text-xs">Drop files or browse</p>
+          </FileInputDropzone>
+          <FileInputList aria-label="Files" />
+        </FileInput>
       </Inert>
     );
   },
@@ -932,6 +974,7 @@ export const previews = {
   button,
   "button-group": buttonGroup,
   "date-picker": datePicker,
+  "file-input": fileInput,
   input,
   "date-input": dateInput,
   "number-input": numberInput,
