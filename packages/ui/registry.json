@@ -915,6 +915,20 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Stacked sections that each open from their heading, one at a time or several, with a chevron that turns and a panel that animates its height.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
