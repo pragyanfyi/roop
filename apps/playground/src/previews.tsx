@@ -20,6 +20,13 @@ import {
   cn,
   DateInput,
   DatePicker,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
   DrawerTrigger,
   Field,
   FieldContent,
@@ -819,6 +826,78 @@ const switch_: Preview = {
   },
 };
 
+const dialog: Preview = {
+  Sketch: () => (
+    <div className="relative grid h-32 w-56 place-items-center overflow-hidden rounded-lg border bg-background">
+      <div className="absolute inset-0 flex flex-col gap-2 p-3 opacity-40">
+        <Bar className="w-20" />
+        <Bar className="w-32" />
+        <Bar className="w-24" />
+      </div>
+      <div className="relative flex w-40 flex-col gap-2 rounded-lg border bg-popover p-3 shadow-lg">
+        <div className="flex items-center justify-between">
+          <div className="h-2 w-16 rounded-full bg-foreground/50" />
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            className="size-3 text-muted-foreground/60"
+          >
+            <title>Close</title>
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </div>
+        <Bar className="w-28" />
+        <div className="flex justify-end gap-1.5 pt-1">
+          <div className="h-5 w-10 rounded-md border bg-background" />
+          <div className="h-5 w-12 rounded-md bg-primary" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Open for two ticks, closed for one, so the dialog scales in and out over a page. The content
+    // renders in place, not in the top layer, so it stays inside the card, drawn at 3/4 size in a box
+    // that matches the scaled size, since scaling leaves the layout box as it was.
+    const open = useTick(active, 1200) % 3 !== 2;
+    return (
+      <Inert>
+        <div className="h-36 w-60">
+          <div className="relative h-48 w-80 origin-top-left scale-75 overflow-hidden rounded-lg border bg-background">
+            <div className="flex flex-col gap-2 p-4">
+              <Bar className="w-24" />
+              <Bar className="w-56" />
+              <Bar className="w-44" />
+              <Bar className="w-48" />
+            </div>
+            <div
+              className={cn(
+                "absolute inset-0 bg-background/80 backdrop-blur-sm transition duration-(--duration-normal) ease-out",
+                !open && "opacity-0",
+              )}
+            />
+            <Dialog open={open} modal={false}>
+              <DialogContent inline initialFocus="none" backdrop={false} className="absolute">
+                <DialogHeader>
+                  <DialogTitle>Invite your team</DialogTitle>
+                  <DialogDescription>Work on projects together.</DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <DialogClose size="sm">Cancel</DialogClose>
+                  <DialogClose size="sm" variant="default">
+                    Invite
+                  </DialogClose>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const field: Preview = {
   Sketch: () => (
     <div className="flex flex-col gap-2">
@@ -1211,6 +1290,7 @@ export const previews = {
   tooltip,
   "alert-dialog": alertDialog,
   drawer,
+  dialog,
   field,
   label,
   card,
