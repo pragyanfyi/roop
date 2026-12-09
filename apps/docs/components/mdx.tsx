@@ -18,7 +18,7 @@ function heading(Tag: "h2" | "h3" | "h4", className: string) {
     return (
       <Tag
         id={id}
-        className={cn("group scroll-mt-28 text-foreground lg:scroll-mt-20", className)}
+        className={cn("group scroll-mt-28 text-foreground lg:scroll-mt-18", className)}
         {...props}
       >
         {id ? (

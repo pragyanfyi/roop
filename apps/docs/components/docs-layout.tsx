@@ -5,7 +5,7 @@ import { Sidebar } from "@/components/sidebar";
 import { source } from "@/lib/source";
 
 // The docs shell: a sticky sidebar from lg, the mobile nav bar below it, and the page beside.
-// `top-16` clears the site header.
+// `top-14` clears the site header.
 export function DocsLayout({ children }: { children: ReactNode }) {
   const tree = source.getPageTree();
 
@@ -14,7 +14,7 @@ export function DocsLayout({ children }: { children: ReactNode }) {
       {/* Size containment keeps a tall sidebar from stretching a short page. */}
       <aside className="hidden w-64 shrink-0 border-e border-border contain-size lg:block">
         {/* As tall as the window; the bottom padding is the part the header pushes off screen. */}
-        <div className="sticky top-16 h-dvh pb-16">
+        <div className="sticky top-14 h-dvh pb-16">
           <ScrollArea className="relative h-full">
             <ScrollAreaViewport>
               <div className="px-4 py-8">

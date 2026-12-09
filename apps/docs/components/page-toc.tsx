@@ -12,7 +12,7 @@ export function PageToc({ toc }: { toc: TableOfContents }) {
   return (
     <nav
       aria-label="On this page"
-      className="sticky top-16 hidden h-dvh w-56 shrink-0 overflow-y-auto overscroll-contain pt-10 pb-24 xl:block"
+      className="sticky top-14 hidden h-dvh w-56 shrink-0 overflow-y-auto overscroll-contain pt-10 pb-24 xl:block"
     >
       <AnchorProvider toc={items} single>
         <p className="mb-3 text-xs font-medium text-muted-foreground">On this page</p>

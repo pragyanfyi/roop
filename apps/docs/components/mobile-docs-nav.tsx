@@ -34,7 +34,7 @@ export function MobileDocsNav({ tree }: { tree: PageTree.Root }) {
   const name = findName(tree.children, pathname);
 
   return (
-    <div className="sticky top-16 z-10 flex h-12 items-center gap-2 border-b border-border bg-background px-4 lg:hidden">
+    <div className="sticky top-14 z-10 flex h-12 items-center gap-2 border-b border-border bg-background px-4 lg:hidden">
       <Drawer side="left" open={open} onOpenChange={setOpen}>
         <DrawerTrigger variant="ghost" size="sm">
           <MenuIcon aria-hidden="true" />
