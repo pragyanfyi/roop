@@ -1080,6 +1080,65 @@ const tooltip: Preview = {
   },
 };
 
+// Live: a dialog asking "Delete this project?" scales in over a dimmed page, Cancel takes focus,
+// then focus moves to Delete, and it starts over. The real dialog is modal and would make the page
+// inert, so the preview draws it with the content's own tokens around real Buttons.
+const alertDialog: Preview = {
+  Sketch: () => (
+    <div className="flex w-52 flex-col gap-4 rounded-xl border bg-card p-4 shadow-lg">
+      <div className="flex flex-col gap-2">
+        <div className="h-2 w-28 rounded-full bg-foreground/50" />
+        <Bar className="w-40" />
+        <Bar className="w-32" />
+      </div>
+      <div className="flex justify-end gap-2">
+        <div className="flex h-7 w-14 items-center justify-center rounded-md border bg-background">
+          <Bar className="w-7" />
+        </div>
+        <div className="flex h-7 w-14 items-center justify-center rounded-md bg-destructive">
+          <div className="h-2 w-7 rounded-full bg-destructive-foreground/60" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // 0: just opened, Cancel focused. 1-2: Delete focused. 3: closed for a beat.
+    const step = useTick(active, 900) % 4;
+    return (
+      <Inert>
+        <div className="grid h-36 w-64 place-items-center rounded-lg bg-background/80">
+          <div
+            className={cn(
+              "flex w-60 flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-lg",
+              "transition duration-(--duration-normal) ease-out",
+              step === 3 && "scale-95 opacity-0",
+            )}
+          >
+            <div className="flex flex-col gap-1">
+              <div className="text-sm font-semibold">Delete this project?</div>
+              <div className="text-xs text-muted-foreground">
+                Its files and history are removed for good.
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <div className={cn("rounded-lg", step === 0 && "ring-3 ring-ring")}>
+                <Button variant="outline" size="sm">
+                  Cancel
+                </Button>
+              </div>
+              <div className={cn("rounded-lg", (step === 1 || step === 2) && "ring-3 ring-ring")}>
+                <Button variant="destructive" size="sm">
+                  Delete
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1105,6 +1164,7 @@ export const previews = {
   slider,
   switch: switch_,
   tooltip,
+  "alert-dialog": alertDialog,
   field,
   label,
   card,
