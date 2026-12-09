@@ -1,0 +1,34 @@
+---
+title: Input
+description: A text field, with a group for text, icons and a clear button around it.
+---
+
+<ComponentPreview name="input-demo" />
+
+## Installation
+
+```bash
+npx shadcn add https://roop.dev/r/input.json
+```
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+
+<Input type="email" aria-label="Email" placeholder="Email" />
+```
+
+Set `aria-invalid` to mark it invalid. In a Field, it takes the field's label instead of an `aria-label`.
+
+## Group
+
+`InputGroup` draws the border and focus ring around an input and the text or icons beside it.
+
+<ComponentPreview name="input-group" />
+
+## Clear button
+
+`InputClear` shows only while the input has text. Pressing it, or Escape in the input, empties the field.
+
+<ComponentPreview name="input-clear" />
