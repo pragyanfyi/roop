@@ -60,12 +60,14 @@ import {
   RadioGroup,
   RadioGroupItem,
   Rating,
+  Toggle as RoopToggle,
   Select,
   Separator,
   Slider,
   Switch,
   Textarea,
   TimeInput,
+  ToggleGroup,
   TokenInput,
   TokenInputEditor,
   type TokenInputValue,
@@ -261,6 +263,38 @@ const buttonGroup: Preview = {
           ))}
           <Button variant="outline">Next</Button>
         </ButtonGroup>
+      </Inert>
+    );
+  },
+};
+
+// Live: a formatting group that presses one more toggle each tick, then starts over from Bold.
+const toggle: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-1">
+      {[true, false, true].map((pressed, index) => (
+        <div
+          key={index}
+          className={cn(
+            "flex size-9 items-center justify-center rounded-lg border",
+            pressed ? "bg-accent" : "bg-background",
+          )}
+        >
+          <Bar className="w-3" />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const formats = ["bold", "italic", "underline"];
+    const value = formats.slice(0, useTick(active, 900) % 4 || 1);
+    return (
+      <Inert>
+        <ToggleGroup multiple variant="outline" aria-label="Text formatting" value={value}>
+          <RoopToggle value="bold">Bold</RoopToggle>
+          <RoopToggle value="italic">Italic</RoopToggle>
+          <RoopToggle value="underline">Underline</RoopToggle>
+        </ToggleGroup>
       </Inert>
     );
   },
@@ -1415,6 +1449,7 @@ export const previews = {
   autocomplete,
   button,
   "button-group": buttonGroup,
+  toggle,
   "date-picker": datePicker,
   "file-input": fileInput,
   input,
