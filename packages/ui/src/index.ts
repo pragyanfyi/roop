@@ -327,6 +327,27 @@ export {
   toText,
 } from "./components/token-input";
 export {
+  createTooltipController,
+  Tooltip,
+  type TooltipApi,
+  TooltipArrow,
+  type TooltipArrowProps,
+  type TooltipArrowState,
+  TooltipContent,
+  type TooltipContentProps,
+  type TooltipContentState,
+  type TooltipController,
+  type TooltipOpenChangeReason,
+  type TooltipPayloadChangeReason,
+  type TooltipProps,
+  TooltipShortcut,
+  type TooltipShortcutProps,
+  type TooltipShortcutState,
+  TooltipTrigger,
+  type TooltipTriggerProps,
+  type TooltipTriggerState,
+} from "./components/tooltip";
+export {
   createTriggerMenuController,
   type TextEditorAdapter,
   type TriggerArgument,
