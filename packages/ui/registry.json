@@ -897,6 +897,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:ui",
+      "title": "Segmented Control",
+      "description": "One choice from a row of buttons on a muted track, with a raised indicator that slides to the checked item, in Button's sizes, icon-only or vertical.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/segmented-control.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

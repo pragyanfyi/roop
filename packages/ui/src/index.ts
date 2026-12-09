@@ -405,6 +405,18 @@ export {
 } from "./components/radio-group";
 export { Rating, RatingItem, type RatingItemProps, type RatingProps } from "./components/rating";
 export {
+  createSegmentedControlController,
+  SegmentedControl,
+  type SegmentedControlController,
+  SegmentedControlIndicator,
+  type SegmentedControlIndicatorProps,
+  SegmentedControlItem,
+  type SegmentedControlItemProps,
+  type SegmentedControlProps,
+  type SegmentedControlValueChangeReason,
+  segmentedControlItemVariants,
+} from "./components/segmented-control";
+export {
   Select,
   SelectContent,
   type SelectContentProps,
