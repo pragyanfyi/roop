@@ -362,6 +362,29 @@ export {
 } from "./components/otp-input";
 export { PasswordInput, type PasswordInputProps } from "./components/password-input";
 export {
+  createPopoverController,
+  Popover,
+  PopoverArrow,
+  type PopoverArrowProps,
+  PopoverClose,
+  type PopoverCloseProps,
+  PopoverContent,
+  type PopoverContentProps,
+  type PopoverController,
+  PopoverDescription,
+  type PopoverDescriptionProps,
+  PopoverHeader,
+  type PopoverHeaderProps,
+  type PopoverOpenChangeReason,
+  type PopoverProps,
+  PopoverShortcut,
+  type PopoverShortcutProps,
+  PopoverTitle,
+  type PopoverTitleProps,
+  PopoverTrigger,
+  type PopoverTriggerProps,
+} from "./components/popover";
+export {
   RadioGroup,
   RadioGroupItem,
   type RadioGroupItemProps,

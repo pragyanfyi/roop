@@ -20,6 +20,7 @@ import { LabelDemo } from "./demos/label";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
 import { PasswordInputDemo } from "./demos/password-input";
+import { PopoverDemo } from "./demos/popover";
 import { RadioGroupDemo } from "./demos/radio-group";
 import { RatingDemo } from "./demos/rating";
 import { SelectDemo } from "./demos/select";
@@ -112,6 +113,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "alert-dialog", Demo: AlertDialogDemo },
       { slug: "dialog", Demo: DialogDemo },
       { slug: "drawer", Demo: DrawerDemo },
+      { slug: "popover", Demo: PopoverDemo },
       { slug: "toast", Demo: ToastDemo },
       { slug: "tooltip", Demo: TooltipDemo },
     ],
