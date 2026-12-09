@@ -1,4 +1,20 @@
 export {
+  Accordion,
+  type AccordionController,
+  AccordionHeader,
+  type AccordionHeaderProps,
+  AccordionItem,
+  type AccordionItemProps,
+  AccordionPanel,
+  type AccordionPanelProps,
+  type AccordionProps,
+  AccordionTrigger,
+  type AccordionTriggerProps,
+  type AccordionValueChangeReason,
+  accordionPanelAnimation,
+  createAccordionController,
+} from "./components/accordion";
+export {
   AlertDialog,
   AlertDialogAction,
   type AlertDialogActionProps,

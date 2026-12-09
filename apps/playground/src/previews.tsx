@@ -1,4 +1,9 @@
 import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
   Autocomplete,
   AutocompleteContent,
   AutocompleteInput,
@@ -1586,6 +1591,63 @@ const tabs: Preview = {
   },
 };
 
+// Live: a real Accordion whose open item moves down the list on a loop, so one panel closes as the
+// next opens and both heights animate.
+const accordionItems = [
+  { value: "returns", question: "Returns", answer: "Free within 30 days." },
+  { value: "shipping", question: "Shipping", answer: "Five to seven days." },
+  { value: "sizing", question: "Sizing", answer: "True to size." },
+] as const;
+
+const accordion: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col">
+      <div className="flex flex-col gap-2 border-b py-2">
+        <div className="flex items-center justify-between">
+          <Bar className="w-20 bg-muted-foreground/40" />
+          <svg viewBox="0 0 24 24" fill="none" className="size-4 stroke-muted-foreground">
+            <title>Open</title>
+            <path d="m6 15 6-6 6 6" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <Bar className="w-32" />
+        <Bar className="w-24" />
+      </div>
+      {["w-24", "w-16"].map((width) => (
+        <div
+          key={width}
+          className="flex items-center justify-between border-b py-2 last:border-b-0"
+        >
+          <Bar className={width} />
+          <svg viewBox="0 0 24 24" fill="none" className="size-4 stroke-muted-foreground">
+            <title>Closed</title>
+            <path d="m6 9 6 6 6-6" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const open = accordionItems[useTick(active, 1200) % accordionItems.length]?.value ?? "returns";
+    return (
+      <Inert>
+        <div className="flex h-52 w-56 flex-col">
+          <Accordion value={[open]}>
+            {accordionItems.map((item) => (
+              <AccordionItem key={item.value} value={item.value}>
+                <AccordionHeader>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                </AccordionHeader>
+                <AccordionPanel>{item.answer}</AccordionPanel>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1625,4 +1687,5 @@ export const previews = {
   separator,
   kbd,
   tabs,
+  accordion,
 } satisfies Record<string, Preview>;
