@@ -46,6 +46,9 @@ import {
   Switch,
   Textarea,
   TimeInput,
+  TokenInput,
+  TokenInputEditor,
+  type TokenInputValue,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
 
@@ -868,6 +871,48 @@ const separator: Preview = {
   ),
 };
 
+const tokenAda = { type: "mention", value: "ada", label: "Ada", id: "ada" };
+const tokenFile = { type: "file", value: "src/routes.ts", label: "routes.ts", id: "routes" };
+
+// Live: types a request a step at a tick, mentioning Ada and attaching a file that loads, then
+// holds the finished message and starts over.
+const tokenInputSteps: TokenInputValue[] = [
+  ["Ask "],
+  ["Ask ", tokenAda],
+  ["Ask ", tokenAda, " to review "],
+  ["Ask ", tokenAda, " to review ", { ...tokenFile, status: "pending" }],
+  ["Ask ", tokenAda, " to review ", { ...tokenFile, status: "pending" }],
+  ["Ask ", tokenAda, " to review ", tokenFile],
+];
+
+const tokenInput: Preview = {
+  Sketch: () => (
+    <div className="flex h-20 w-56 flex-col gap-2 rounded-md border bg-background p-3 shadow-xs">
+      <div className="flex items-center gap-1.5">
+        <Bar className="w-6" />
+        <div className="h-4 w-10 shrink-0 rounded-sm bg-secondary" />
+        <Bar className="w-14" />
+      </div>
+      <div className="flex items-center gap-1.5">
+        <div className="h-4 w-14 shrink-0 rounded-sm bg-secondary" />
+        <Bar className="w-10" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const step = useTick(active, 600) % (tokenInputSteps.length + 4);
+    const last = tokenInputSteps[tokenInputSteps.length - 1];
+    const value = active ? (tokenInputSteps[step] ?? last) : last;
+    return (
+      <Inert>
+        <TokenInput value={value} readOnly>
+          <TokenInputEditor aria-label="Message" className="w-56" />
+        </TokenInput>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -880,6 +925,7 @@ export const previews = {
   "password-input": passwordInput,
   textarea,
   "time-input": timeInput,
+  "token-input": tokenInput,
   checkbox,
   "choice-card": choiceCard,
   "color-picker": colorPicker,

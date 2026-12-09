@@ -329,6 +329,31 @@
       ]
     },
     {
+      "name": "token-input",
+      "type": "registry:ui",
+      "title": "Token Input",
+      "description": "A text field that mixes text with inline tokens, like people, files and tags, that move, delete and copy as one unit, with async tokens, undo, codecs and form support.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/token-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility token-input-placeholder": {
+          "&[data-empty]::before": {
+            "content": "attr(aria-placeholder)",
+            "float": "left",
+            "height": "0",
+            "color": "var(--color-muted-foreground)",
+            "pointer-events": "none"
+          }
+        }
+      }
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
