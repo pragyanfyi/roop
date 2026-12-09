@@ -16,6 +16,7 @@ import { DrawerDemo } from "./demos/drawer";
 import { FieldDemo } from "./demos/field";
 import { FileInputDemo } from "./demos/file-input";
 import { InputDemo } from "./demos/input";
+import { KbdDemo } from "./demos/kbd";
 import { LabelDemo } from "./demos/label";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
@@ -130,6 +131,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "card", Demo: CardDemo },
       { slug: "separator", Demo: SeparatorDemo },
+      { slug: "kbd", Demo: KbdDemo },
     ],
   },
 ];

@@ -337,6 +337,7 @@ export {
   type InputGroupProps,
   type InputProps,
 } from "./components/input";
+export { Kbd, KbdGroup, type KbdGroupProps, type KbdProps } from "./components/kbd";
 export { Label, type LabelProps } from "./components/label";
 export {
   NumberInput,
