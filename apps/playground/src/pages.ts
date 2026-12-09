@@ -26,6 +26,7 @@ import { SwitchDemo } from "./demos/switch";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
 import { TokenInputDemo } from "./demos/token-input";
+import { TooltipDemo } from "./demos/tooltip";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
 import { type Preview, previews } from "./previews";
 
@@ -100,6 +101,10 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "slider", Demo: SliderDemo },
       { slug: "switch", Demo: SwitchDemo },
     ],
+  },
+  {
+    title: "Overlays",
+    pages: [{ slug: "tooltip", Demo: TooltipDemo }],
   },
   {
     title: "Forms",

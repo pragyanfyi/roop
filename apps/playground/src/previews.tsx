@@ -53,6 +53,10 @@ import {
   TokenInput,
   TokenInputEditor,
   type TokenInputValue,
+  Tooltip,
+  TooltipArrow,
+  TooltipContent,
+  TooltipTrigger,
   TriggerMenu,
   TriggerMenuInput,
 } from "@roop/ui";
@@ -1014,6 +1018,68 @@ const tokenInput: Preview = {
   },
 };
 
+// Live: the tooltip moves along a row of icon buttons, one a tick, like a pointer resting on each in
+// turn. Each tooltip is a real popup in the top layer, so it opens only while the card is active.
+const tooltipTools = [
+  { label: "Bold", path: "M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8" },
+  { label: "Italic", path: "M19 4h-9M14 20H5M15 4 9 20" },
+  { label: "Underline", path: "M6 4v6a6 6 0 0 0 12 0V4M4 20h16" },
+];
+
+const tooltip: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative flex h-6 w-20 items-center justify-center rounded-md bg-foreground">
+        <div className="h-2 w-12 rounded-full bg-background/60" />
+        <div className="absolute top-full size-2 -translate-y-1/2 rotate-45 rounded-xs bg-foreground" />
+      </div>
+      <div className="flex items-center gap-1">
+        {["w-3", "w-2", "w-3"].map((width, index) => (
+          <div
+            key={index}
+            className={cn(
+              "flex size-9 items-center justify-center rounded-md",
+              index === 1 ? "bg-accent" : "bg-transparent",
+            )}
+          >
+            <Bar className={width} />
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const current = useTick(active, 900) % tooltipTools.length;
+    return (
+      <Inert>
+        <div className="flex h-24 items-end gap-1">
+          {tooltipTools.map((tool, index) => (
+            <Tooltip key={tool.label} open={active && index === current}>
+              <TooltipTrigger render={<Button variant="ghost" size="icon" />}>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d={tool.path} />
+                </svg>
+              </TooltipTrigger>
+              <TooltipContent>
+                <TooltipArrow />
+                {tool.label}
+              </TooltipContent>
+            </Tooltip>
+          ))}
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1038,6 +1104,7 @@ export const previews = {
   select,
   slider,
   switch: switch_,
+  tooltip,
   field,
   label,
   card,
