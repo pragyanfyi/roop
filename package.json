@@ -14,7 +14,8 @@
     "format": "biome format --write .",
     "prepare": "simple-git-hooks",
     "test": "turbo run test",
-    "dev": "pnpm --filter playground dev"
+    "dev": "pnpm --filter playground dev",
+    "docs": "pnpm --filter docs dev"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

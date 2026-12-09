@@ -1,0 +1,31 @@
+{
+  "name": "docs",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 5400",
+    "build": "next build",
+    "start": "next start --port 5400",
+    "typecheck": "next typegen && tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf .next .source .turbo"
+  },
+  "dependencies": {
+    "@roop/ui": "workspace:*",
+    "fumadocs-core": "^16.20.2",
+    "fumadocs-mdx": "^16.1.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}
