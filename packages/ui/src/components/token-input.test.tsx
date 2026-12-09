@@ -13,6 +13,7 @@ import {
   type TokenInputValue,
   toText,
 } from "./token-input";
+import { createTriggerMenuController, TriggerMenu } from "./trigger-menu";
 
 const ada: Token = { type: "mention", value: "ada", label: "Ada", id: "ada" };
 const readme: Token = { type: "file", value: "README.md", label: "README.md", id: "readme" };
@@ -165,6 +166,41 @@ describe("TokenInput", () => {
     );
     await act(settle);
     expect(screen.getByTestId("menu")).toBeInTheDocument();
+  });
+
+  it("inserts the suggestion a Trigger Menu inside it chooses as a token", async () => {
+    const menu = createTriggerMenuController();
+    const people = [
+      { value: "ada", label: "Ada Lovelace" },
+      { value: "grace", label: "Grace Hopper" },
+    ];
+    const onValueChange = vi.fn();
+    render(
+      <TokenInput defaultValue={["Ask "]} onValueChange={onValueChange}>
+        <TokenInputEditor aria-label="Message" />
+        <TriggerMenu controller={menu} triggers={[{ char: "@", type: "mention", items: people }]} />
+      </TokenInput>,
+    );
+    await act(settle);
+
+    act(() => {
+      screen.getByRole("textbox", { name: "Message" }).focus();
+      void menu.open({ trigger: "@" });
+    });
+    await act(settle);
+    const list = screen.getByRole("listbox");
+    expect(list).toHaveTextContent("Ada Lovelace");
+    expect(list).toHaveTextContent("Grace Hopper");
+
+    fireEvent.click(screen.getByRole("option", { name: "Grace Hopper" }));
+    await act(settle);
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(chips()).toHaveLength(1);
+    expect(chips()[0]).toHaveTextContent("Grace Hopper");
+    const [value] = onValueChange.mock.lastCall ?? [];
+    expect(value).toContainEqual(
+      expect.objectContaining({ type: "mention", value: "grace", label: "Grace Hopper" }),
+    );
   });
 
   it("joins a Field", async () => {

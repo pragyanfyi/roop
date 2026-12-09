@@ -15,6 +15,8 @@ import {
   TokenInputToken,
   TokenInputTokenRemove,
   type TokenInputValue,
+  type TriggerDefinition,
+  TriggerMenu,
   toLabel,
   toText,
 } from "@roop/ui";
@@ -60,6 +62,14 @@ function HashIcon() {
   return (
     <Icon>
       <path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18" />
+    </Icon>
+  );
+}
+
+function SlashIcon() {
+  return (
+    <Icon>
+      <path d="m15 4-6 16" />
     </Icon>
   );
 }
@@ -134,6 +144,8 @@ function renderToken(token: Token) {
       <FileIcon />
     ) : token.type === "tag" ? (
       <HashIcon />
+    ) : token.type === "skill" ? (
+      <SlashIcon />
     ) : (
       <UserIcon />
     );
@@ -145,6 +157,33 @@ function renderToken(token: Token) {
     </TokenInputToken>
   );
 }
+
+const tags = ["launch", "bug", "design", "docs"];
+
+// `@` suggests people and `#` tags. Choosing one inserts it as a token of the trigger's type.
+const messageTriggers: TriggerDefinition[] = [
+  { char: "@", type: "mention", items: people },
+  { char: "#", type: "tag", items: tags },
+];
+
+// `@` suggests files, and `/` at the start of a line suggests skills.
+const promptTriggers: TriggerDefinition[] = [
+  {
+    char: "@",
+    type: "file",
+    items: files.map((path) => ({
+      value: path,
+      label: path.split("/").pop() ?? path,
+      keywords: [path],
+    })),
+  },
+  {
+    char: "/",
+    type: "skill",
+    boundary: "start",
+    items: ["summarize", "review", "explain", "test"],
+  },
+];
 
 const message: TokenInputValue = [
   "Hey ",
@@ -181,10 +220,12 @@ function MentionsDemo() {
         onSubmit={(value) => setSent(toLabel(value))}
       >
         <TokenInputEditor aria-label="Message" placeholder="Write a message" />
+        <TriggerMenu triggers={messageTriggers} />
       </TokenInput>
       <p className="text-sm text-muted-foreground">
-        Arrow keys step over a token, Backspace removes it, and copy and paste keep it whole. The
-        dashed “Sam” is unresolved. Enter sends, Shift+Enter adds a line.
+        Type @ for people or # for tags. Arrow keys step over a token, Backspace removes it, and
+        copy and paste keep it whole. The dashed “Sam” is unresolved. Enter sends, Shift+Enter adds
+        a line.
       </p>
       {sent && <output className="text-sm text-muted-foreground">Sent: {sent}</output>}
     </Section>
@@ -470,9 +511,10 @@ function ComposerDemo() {
       <TokenInput controller={prompt} renderToken={renderToken} onSubmit={send}>
         <TokenInputEditor
           aria-label="Prompt"
-          placeholder="Ask anything, attach files"
+          placeholder="Ask anything. @ for files, / for skills"
           className="max-h-48"
         />
+        <TriggerMenu triggers={promptTriggers} />
       </TokenInput>
       <div className="flex items-center justify-between">
         <Button
