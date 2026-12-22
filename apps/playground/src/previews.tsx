@@ -121,6 +121,13 @@ import {
   Select,
   Separator,
   Slider,
+  Stepper,
+  StepperIndicator,
+  StepperItem,
+  StepperList,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
   Switch,
   Tabs,
   TabsList,
@@ -2084,6 +2091,57 @@ function PreviewChevron({ end }: { end?: boolean }) {
   );
 }
 
+// Live: a real Stepper, inert, whose current step moves along the row and starts over, so each
+// step fills with a check and its line turns primary as the next one becomes current.
+const stepperSteps = ["Cart", "Ship", "Pay", "Done"] as const;
+
+const stepper: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 items-start">
+      {stepperSteps.map((step, index) => (
+        <div key={step} className="relative flex flex-1 flex-col items-center gap-2">
+          <div
+            className={cn(
+              "size-6 rounded-full border-2 bg-background",
+              index === 0 && "border-primary bg-primary",
+              index === 1 && "border-primary",
+            )}
+          />
+          <Bar className={index < 2 ? "w-8 bg-muted-foreground/40" : "w-8"} />
+          {index < stepperSteps.length - 1 && (
+            <div
+              className={cn(
+                "absolute start-1/2 top-2.75 h-0.5 w-full bg-border bg-clip-content px-5",
+                index === 0 && "bg-primary",
+              )}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const value = stepperSteps[useTick(active, 900) % stepperSteps.length] ?? "Cart";
+    return (
+      <Inert>
+        <Stepper aria-label="Checkout" value={value} className="w-64">
+          <StepperList>
+            {stepperSteps.map((step, index) => (
+              <StepperItem key={step} value={step}>
+                <StepperTrigger>
+                  <StepperIndicator>{index + 1}</StepperIndicator>
+                </StepperTrigger>
+                <StepperTitle>{step}</StepperTitle>
+                {index < stepperSteps.length - 1 && <StepperSeparator />}
+              </StepperItem>
+            ))}
+          </StepperList>
+        </Stepper>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real Accordion whose open item moves down the list on a loop, so one panel closes as the
 // next opens and both heights animate.
 const accordionItems = [
@@ -2328,6 +2386,7 @@ export const previews = {
   tabs,
   pagination,
   "navigation-menu": navigationMenu,
+  stepper,
   accordion,
   "scroll-area": scrollArea,
   avatar,
