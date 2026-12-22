@@ -473,9 +473,6 @@ export {
   type MenuValueChangeDetails,
   type MenuValueChangeReason,
 } from "./components/menu";
-
-} from "./components/menu";
-
 export {
   getMeterStatus,
   Meter,
