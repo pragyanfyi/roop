@@ -7,6 +7,10 @@ import {
   Autocomplete,
   AutocompleteContent,
   AutocompleteInput,
+  Avatar,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
   Button,
   ButtonGroup,
   Card,
@@ -1756,6 +1760,44 @@ const scrollArea: Preview = {
   },
 };
 
+// Live: a real AvatarGroup on a loop, where one more member joins at a time and the count of the
+// rest goes down.
+const avatarMembers = ["CN", "AL", "GH", "MK", "JS"] as const;
+
+const avatar: Preview = {
+  Sketch: () => (
+    <div className="flex items-center -space-x-2.5 rounded-lg border bg-background p-3 shadow-xs">
+      {["a", "b", "c"].map((key) => (
+        <div
+          key={key}
+          className="size-10 rounded-full bg-muted-foreground/25 ring-2 ring-background"
+        />
+      ))}
+      <div className="grid size-10 place-items-center rounded-full bg-muted ring-2 ring-background">
+        <Bar className="w-4" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const shown = 2 + (useTick(active, 900) % (avatarMembers.length - 1));
+    const rest = avatarMembers.length + 3 - shown;
+    return (
+      <Inert>
+        <div className="rounded-lg border bg-background p-3 shadow-xs">
+          <AvatarGroup size="lg" aria-label="Project members">
+            {avatarMembers.slice(0, shown).map((initials) => (
+              <Avatar key={initials}>
+                <AvatarFallback>{initials}</AvatarFallback>
+              </Avatar>
+            ))}
+            <AvatarGroupCount aria-label={`${rest} more`}>+{rest}</AvatarGroupCount>
+          </AvatarGroup>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1798,4 +1840,5 @@ export const previews = {
   tabs,
   accordion,
   "scroll-area": scrollArea,
+  avatar,
 } satisfies Record<string, Preview>;

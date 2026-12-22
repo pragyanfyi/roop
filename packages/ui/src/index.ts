@@ -76,6 +76,22 @@ export {
   AutocompleteTrigger,
   type AutocompleteTriggerProps,
 } from "./components/autocomplete";
+export {
+  Avatar,
+  AvatarFallback,
+  type AvatarFallbackProps,
+  AvatarGroup,
+  AvatarGroupCount,
+  type AvatarGroupCountProps,
+  type AvatarGroupProps,
+  AvatarImage,
+  type AvatarImageProps,
+  type AvatarLoadingStatus,
+  type AvatarLoadingStatusChangeReason,
+  type AvatarProps,
+  type AvatarState,
+  avatarVariants,
+} from "./components/avatar";
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
 export { ButtonGroup, type ButtonGroupProps, buttonGroupVariants } from "./components/button-group";
 export {

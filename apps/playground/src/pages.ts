@@ -3,6 +3,7 @@ import registry from "../../../packages/ui/registry.json";
 import { AccordionDemo } from "./demos/accordion";
 import { AlertDialogDemo } from "./demos/alert-dialog";
 import { AutocompleteDemo } from "./demos/autocomplete";
+import { AvatarDemo } from "./demos/avatar";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
@@ -150,6 +151,10 @@ const entries: { title: string; pages: Entry[] }[] = [
   {
     title: "Navigation",
     pages: [{ slug: "tabs", Demo: TabsDemo }],
+  },
+  {
+    title: "Display",
+    pages: [{ slug: "avatar", Demo: AvatarDemo }],
   },
 ];
 
