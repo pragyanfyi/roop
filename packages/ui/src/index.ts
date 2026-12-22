@@ -529,6 +529,32 @@ export {
   OtpInputSlot,
   type OtpInputSlotProps,
 } from "./components/otp-input";
+export {
+  createPaginationController,
+  Pagination,
+  type PaginationChangeOptions,
+  type PaginationController,
+  PaginationEllipsis,
+  type PaginationEllipsisProps,
+  PaginationFirst,
+  PaginationItem,
+  type PaginationItemProps,
+  PaginationLast,
+  PaginationLink,
+  type PaginationLinkProps,
+  PaginationList,
+  type PaginationListProps,
+  PaginationNext,
+  type PaginationPageChangeReason,
+  PaginationPrevious,
+  type PaginationProps,
+  type PaginationRangeItem,
+  type PaginationRangeOptions,
+  type PaginationState,
+  type PaginationStepProps,
+  type PaginationStepState,
+  paginationRange,
+} from "./components/pagination";
 export { PasswordInput, type PasswordInputProps } from "./components/password-input";
 export {
   createPopoverController,
