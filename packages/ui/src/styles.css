@@ -324,6 +324,23 @@
   max-height: calc(var(--visual-viewport-height, 100dvh) - --spacing(8));
 }
 
+/* Menu icon inset: while a menu's items have icons, the items, submenu triggers and group labels
+   without one start where the icons' text does. `@scope` stops at a nested submenu, which lines up
+   its own items, so a submenu without icons inside a menu with them keeps the normal inset. It's in
+   the utilities layer so it wins over the items' own padding. The menu item in registry.json
+   carries a copy of this block; registry.test.ts keeps them in sync. */
+@layer utilities {
+  @scope ([data-slot="menu-content"][data-has-icons]) to ([data-slot="menu-content"]) {
+    :is([data-slot="menu-item"], [data-slot="menu-trigger"]):not([data-has-icon]) {
+      padding-inline-start: calc(var(--spacing) * 8);
+    }
+
+    [data-slot="menu-group-label"] {
+      padding-inline-start: calc(var(--spacing) * 8);
+    }
+  }
+}
+
 /* Rating fill: as wide as the share of a star the rating's score covers, from `--rating-fill`
    (0 to 1), which each RatingItem sets. A filled copy of the star's icon sits in a box this wide,
    so a half star paints halfway and an average of 4.2 paints a fifth of the last star. The rating

@@ -11,6 +11,8 @@ setPlatform("other");
 HTMLElement.prototype.showPopover ??= () => {};
 HTMLElement.prototype.hidePopover ??= () => {};
 Element.prototype.getAnimations ??= () => [];
+// A Menu scrolls the highlighted item into view as the arrow keys move. jsdom doesn't scroll.
+Element.prototype.scrollIntoView ??= () => {};
 // A Drawer measures its sheet and re-measures on resize. jsdom lays nothing out, so there's nothing
 // to observe.
 globalThis.ResizeObserver ??= class {
