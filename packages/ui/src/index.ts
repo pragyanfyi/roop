@@ -419,6 +419,24 @@ export {
   relativePath,
 } from "./components/file-input";
 export {
+  createHoverCardController,
+  HoverCard,
+  type HoverCardApi,
+  HoverCardArrow,
+  type HoverCardArrowProps,
+  type HoverCardArrowState,
+  HoverCardContent,
+  type HoverCardContentProps,
+  type HoverCardContentState,
+  type HoverCardController,
+  type HoverCardOpenChangeReason,
+  type HoverCardPayloadChangeReason,
+  type HoverCardProps,
+  HoverCardTrigger,
+  type HoverCardTriggerProps,
+  type HoverCardTriggerState,
+} from "./components/hover-card";
+export {
   Input,
   InputClear,
   type InputClearProps,

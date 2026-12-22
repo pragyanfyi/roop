@@ -836,6 +836,20 @@
       ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "title": "Hover Card",
+      "description": "A preview of where a link goes, like a profile, shown on a Popover surface when the pointer rests on the link or keyboard focus stays on it, with an arrow and one card shared by many links.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/hover-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",

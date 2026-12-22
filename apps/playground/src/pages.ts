@@ -19,6 +19,7 @@ import { DialogDemo } from "./demos/dialog";
 import { DrawerDemo } from "./demos/drawer";
 import { FieldDemo } from "./demos/field";
 import { FileInputDemo } from "./demos/file-input";
+import { HoverCardDemo } from "./demos/hover-card";
 import { InputDemo } from "./demos/input";
 import { KbdDemo } from "./demos/kbd";
 import { LabelDemo } from "./demos/label";
@@ -128,6 +129,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "command", Demo: CommandDemo },
       { slug: "dialog", Demo: DialogDemo },
       { slug: "drawer", Demo: DrawerDemo },
+      { slug: "hover-card", Demo: HoverCardDemo },
       { slug: "menu", Demo: MenuDemo },
       { slug: "popover", Demo: PopoverDemo },
       { slug: "toast", Demo: ToastDemo },
