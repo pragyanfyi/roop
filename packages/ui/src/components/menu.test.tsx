@@ -107,7 +107,7 @@ describe("Menu", () => {
     expect(document.querySelector("[data-slot=menu-separator]")).toHaveClass("h-px", "bg-border");
   });
 
-  it("highlights items in the accent, and lines up items without an icon", async () => {
+  it("highlights items in the accent, and marks which items have an icon", async () => {
     render(<Actions />);
     screen.getByRole("button", { name: "Actions" }).focus();
     await userEvent.keyboard("{Enter}");
@@ -121,7 +121,10 @@ describe("Menu", () => {
       "aria-hidden",
       "true",
     );
-    expect(item(/Duplicate/)).toHaveClass("in-data-has-icons:not-data-has-icon:ps-8");
+    // styles.css lines up items without an icon from these attributes. jsdom can't apply its
+    // @scope rule, so the padding itself was checked in a browser.
+    expect(rename).toHaveAttribute("data-has-icon");
+    expect(item(/Duplicate/)).not.toHaveAttribute("data-has-icon");
   });
 
   it("runs an item through onAction and closes", async () => {

@@ -151,7 +151,6 @@ function MenuItem({ className, children, shortcut, ...props }: MenuItemProps) {
         "data-pending:cursor-progress data-pending:opacity-60",
         "data-destructive:text-destructive data-destructive:data-highlighted:bg-destructive/10",
         "data-destructive:data-highlighted:text-destructive",
-        "in-data-has-icons:not-data-has-icon:ps-8",
         "*:data-[slot=menu-shortcut]:hidden",
         className,
       )}
@@ -285,10 +284,7 @@ type MenuGroupLabelProps = Omit<
 function MenuGroupLabel({ className, ...props }: MenuGroupLabelProps) {
   return (
     <MenuGroupLabelPrimitive
-      className={cn(
-        "px-2 py-1.5 text-xs font-medium text-muted-foreground in-data-has-icons:ps-8",
-        className,
-      )}
+      className={cn("px-2 py-1.5 text-xs font-medium text-muted-foreground", className)}
       {...props}
     />
   );
@@ -330,12 +326,7 @@ type MenuSubTriggerProps = Omit<
 function MenuSubTrigger({ className, children, ...props }: MenuSubTriggerProps) {
   return (
     <MenuSubTriggerPrimitive
-      className={cn(
-        itemClasses,
-        "data-open:bg-accent data-open:text-accent-foreground",
-        "in-data-has-icons:not-data-has-icon:ps-8",
-        className,
-      )}
+      className={cn(itemClasses, "data-open:bg-accent data-open:text-accent-foreground", className)}
       {...props}
     >
       {children}
