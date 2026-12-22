@@ -178,14 +178,20 @@ export function MenuDemo() {
         <Menu>
           <MenuTrigger className="self-start">View</MenuTrigger>
           <MenuContent align="start" className="w-52">
-            <MenuGroupLabel>Appearance</MenuGroupLabel>
-            <MenuCheckboxItem value="status-bar" checked={statusBar} onCheckedChange={setStatusBar}>
-              Status bar
-            </MenuCheckboxItem>
-            <MenuCheckboxItem value="minimap">Minimap</MenuCheckboxItem>
-            <MenuCheckboxItem value="activity-bar" defaultChecked disabled>
-              Activity bar
-            </MenuCheckboxItem>
+            <MenuGroup>
+              <MenuGroupLabel>Appearance</MenuGroupLabel>
+              <MenuCheckboxItem
+                value="status-bar"
+                checked={statusBar}
+                onCheckedChange={setStatusBar}
+              >
+                Status bar
+              </MenuCheckboxItem>
+              <MenuCheckboxItem value="minimap">Minimap</MenuCheckboxItem>
+              <MenuCheckboxItem value="activity-bar" defaultChecked disabled>
+                Activity bar
+              </MenuCheckboxItem>
+            </MenuGroup>
             <MenuSeparator />
             <MenuRadioGroup value={panel} onValueChange={setPanel}>
               <MenuGroupLabel>Panel position</MenuGroupLabel>
