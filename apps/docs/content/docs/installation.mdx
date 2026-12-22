@@ -17,6 +17,15 @@ Once per project. It adds roop's colors, radius and motion tokens:
 npx shadcn add https://roop.dev/r/theme.json
 ```
 
+It also adds `@import "@ui-sdk/core/layer.css"` to your global stylesheet. shadcn writes it below `@import "tailwindcss"`, so move it to the top, above every other import:
+
+```css title="app/globals.css"
+@import "@ui-sdk/core/layer.css";
+@import "tailwindcss";
+```
+
+roop's components are built on [ui-sdk](https://ui-sdk.dev), which adds a little CSS of its own in a `ui-sdk` cascade layer. Importing `layer.css` first puts that layer below Tailwind's, so roop's styles win over it. It also keeps closed popups and native form inputs hidden in server-rendered HTML before the page hydrates.
+
 ## Add components
 
 Each component installs on its own, along with any roop components it uses:

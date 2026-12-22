@@ -1,3 +1,7 @@
+/* ui-sdk's cascade layer, declared before Tailwind's so roop's styles win over the CSS ui-sdk adds
+   at runtime. It also keeps closed content and native form inputs hidden in server-rendered HTML
+   before the page hydrates. It must come first. The theme item in registry.json imports it too. */
+@import "@ui-sdk/core/layer.css";
 @import "tailwindcss";
 @import "@fontsource-variable/geist";
 
