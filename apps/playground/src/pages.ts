@@ -22,6 +22,7 @@ import { FileInputDemo } from "./demos/file-input";
 import { InputDemo } from "./demos/input";
 import { KbdDemo } from "./demos/kbd";
 import { LabelDemo } from "./demos/label";
+import { MenuDemo } from "./demos/menu";
 import { MeterDemo } from "./demos/meter";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
@@ -127,6 +128,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "command", Demo: CommandDemo },
       { slug: "dialog", Demo: DialogDemo },
       { slug: "drawer", Demo: DrawerDemo },
+      { slug: "menu", Demo: MenuDemo },
       { slug: "popover", Demo: PopoverDemo },
       { slug: "toast", Demo: ToastDemo },
       { slug: "tooltip", Demo: TooltipDemo },

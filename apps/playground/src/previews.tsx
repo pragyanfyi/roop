@@ -61,6 +61,8 @@ import {
   Kbd,
   KbdGroup,
   Label,
+  Menu,
+  MenuTrigger,
   Meter,
   MeterIndicator,
   MeterLabel,
@@ -1590,6 +1592,73 @@ const popover: Preview = {
   },
 };
 
+const menuPreviewItems = [
+  { label: "Profile", keys: "mod+shift+p" },
+  { label: "Billing", keys: "mod+b" },
+  { label: "Settings", keys: "mod+," },
+];
+
+// Live: a real trigger over a drawn panel, since a real menu opens in the top layer, outside the
+// card. The highlight steps down the items, then onto Log out, and starts over.
+const menu: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-start gap-1">
+      <div className="flex h-8 w-20 items-center justify-center rounded-md border bg-background shadow-xs">
+        <Bar className="w-10" />
+      </div>
+      <div className="flex w-44 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-xs">
+        <div className="flex h-6 items-center gap-2 rounded-sm bg-accent px-2">
+          <Bar className="w-14" />
+          <Bar className="ms-auto w-6 bg-muted-foreground/40" />
+        </div>
+        <div className="flex h-6 items-center gap-2 px-2">
+          <Bar className="w-12" />
+          <Bar className="ms-auto w-6 bg-muted-foreground/40" />
+        </div>
+        <div className="mx-1 h-px bg-border" />
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-16 bg-destructive/40" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const highlighted = useTick(active, 700) % (menuPreviewItems.length + 1);
+    return (
+      <Inert>
+        <div className="flex h-44 w-52 flex-col items-start gap-1">
+          <Menu>
+            <MenuTrigger size="sm">My account</MenuTrigger>
+          </Menu>
+          <div className="flex w-52 flex-col rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-md">
+            {menuPreviewItems.map((item, index) => (
+              <div
+                key={item.label}
+                className={cn(
+                  "flex items-center gap-2 rounded-md px-2 py-1.5",
+                  index === highlighted && "bg-accent text-accent-foreground",
+                )}
+              >
+                {item.label}
+                <Kbd keys={item.keys} className="ms-auto" />
+              </div>
+            ))}
+            <div className="-mx-1 my-1 h-px bg-border" />
+            <div
+              className={cn(
+                "rounded-md px-2 py-1.5 text-destructive",
+                highlighted === menuPreviewItems.length && "bg-destructive/10",
+              )}
+            >
+              Log out
+            </div>
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const kbd: Preview = {
   Sketch: () => (
     <div className="flex items-center gap-2">
@@ -1899,6 +1968,7 @@ export const previews = {
   dialog,
   toast: toastPreview,
   popover,
+  menu,
   field,
   label,
   card,

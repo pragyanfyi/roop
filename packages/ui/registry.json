@@ -1025,6 +1025,25 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Actions and settings from a button or a right-click, with icons, shortcuts, groups, checkbox and radio items, submenus, destructive and disabled items, and a sheet on small screens.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json",
+        "https://roop.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
