@@ -1106,6 +1106,26 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "A row of buttons, toggles, menus and fields, like an editor's formatting bar, with one tab stop and arrow keys between the items.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json",
+        "https://roop.dev/r/input.json",
+        "https://roop.dev/r/toggle.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
