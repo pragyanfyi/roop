@@ -36,14 +36,15 @@ type HoverCardTriggerProps = Omit<
 };
 
 // The link the card previews. It's an `<a>`, so give it an `href`: pressing it follows the link.
-// It's drawn as an inline link that underlines on hover and while its card is open. Give it
-// another look with `className` or `render`. A trigger outside the HoverCard connects through
-// `controller`, and its `payload` reaches the content.
+// It's drawn as an inline link that underlines on hover and while its card is open, and stays as
+// wide as its text even in a flex or grid column, so the card centers on the link rather than on
+// the row. Give it another look with `className` or `render`. A trigger outside the HoverCard
+// connects through `controller`, and its `payload` reaches the content.
 function HoverCardTrigger({ className, ...props }: HoverCardTriggerProps) {
   return (
     <HoverCardTriggerPrimitive
       className={cn(
-        "rounded-xs font-medium text-foreground underline-offset-4 outline-none",
+        "w-fit rounded-xs font-medium text-foreground underline-offset-4 outline-none",
         "hover:underline data-open:underline",
         "focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
