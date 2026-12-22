@@ -166,7 +166,7 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "A button with variants, sizes and a pending state for async actions.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -180,7 +180,7 @@
       "type": "registry:ui",
       "title": "Separator",
       "description": "A horizontal or vertical line between groups of content.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -194,7 +194,7 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "A text field, with a group for text, icons and a clear button around it.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -226,7 +226,7 @@
       "type": "registry:ui",
       "title": "Label",
       "description": "A label that names a form control and focuses or toggles it when pressed.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -240,7 +240,7 @@
       "type": "registry:ui",
       "title": "Drawer",
       "description": "A dialog that slides in from any edge as a sheet, follows a drag and swipes away, with snap points, a resize handle, header, footer and close.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -258,7 +258,7 @@
       "type": "registry:ui",
       "title": "Field",
       "description": "Ties a form control to its label, description and error, and groups fields in a field set.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -337,7 +337,7 @@
       "type": "registry:ui",
       "title": "Textarea",
       "description": "A multi-line text field that can grow with its text and submit on a shortcut.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -351,7 +351,7 @@
       "type": "registry:ui",
       "title": "Token Input",
       "description": "A text field that mixes text with inline tokens, like people, files and tags, that move, delete and copy as one unit, with async tokens, undo, codecs and form support.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -376,7 +376,7 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "A checkbox that can be checked, unchecked or indeterminate, and a group that checks values under one name.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -394,7 +394,7 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "A switch that turns a setting on or off, in two sizes.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -408,7 +408,7 @@
       "type": "registry:ui",
       "title": "Radio Group",
       "description": "Radios that share one value, with one tab stop and arrow keys between them.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -426,7 +426,7 @@
       "type": "registry:ui",
       "title": "Password Input",
       "description": "A password field with a button that shows and hides the password.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -440,7 +440,7 @@
       "type": "registry:ui",
       "title": "OTP Input",
       "description": "A one-time code input: character slots over one real input, with paste, autofill and Field support.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -454,7 +454,7 @@
       "type": "registry:ui",
       "title": "Number Input",
       "description": "A number field with step buttons, keyboard stepping, bounds and locale formatting.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -472,7 +472,7 @@
       "type": "registry:ui",
       "title": "Time Input",
       "description": "A time field with a segment for each unit, keyboard stepping, a 12 or 24 hour clock, bounds and Field support.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -486,7 +486,7 @@
       "type": "registry:ui",
       "title": "Autocomplete",
       "description": "A text field that suggests as you type, with filtering, groups, async results and an empty state. Any text is a valid value.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -504,7 +504,7 @@
       "type": "registry:ui",
       "title": "Date Input",
       "description": "A date typed in segments in the locale's order, with keyboard stepping, bounds, unavailable dates and Field support.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -518,7 +518,7 @@
       "type": "registry:ui",
       "title": "Date Picker",
       "description": "A date field with a calendar popup, for a single date or a range, with typed entry, bounds, unavailable days and presets.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -536,7 +536,7 @@
       "type": "registry:ui",
       "title": "File Input",
       "description": "Files chosen with a button, dropped on a zone or the whole page, or pasted, with type, size and count limits, rejections, image previews and a keyboard-friendly list.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -554,7 +554,7 @@
       "type": "registry:ui",
       "title": "Rating",
       "description": "A score picked from a row of stars, whole or half, with a hover preview, a read-only mode for averages and Field support.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -577,7 +577,7 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "A slider for one value or a range, with drag, track presses, keyboard steps, vertical orientation and Field support.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -605,7 +605,7 @@
       "type": "registry:ui",
       "title": "Combobox",
       "description": "A text field that filters a list of options as you type, for one value or several shown as chips, with groups, disabled items, select all and creatable options.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -623,7 +623,7 @@
       "type": "registry:ui",
       "title": "Color Picker",
       "description": "A color picker with a saturation area, channel sliders, a swatch, text and channel inputs, an eye dropper and presets, in HSV, HSL, RGB or OKLCH.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -637,7 +637,7 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "A button that opens a list to pick one value, or several, with groups, separators, disabled items and an optional search field.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -651,7 +651,7 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "A window over the page with a backdrop, title, description, close button, scrolling body and footer actions, in four widths or full screen, modal or not.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -676,7 +676,7 @@
       "type": "registry:ui",
       "title": "Trigger Menu",
       "description": "Suggestions that open at the caret when you type a trigger like @, / or #, filter as you type and insert the choice, with commands that take arguments.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -690,7 +690,7 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "A short label or hint that appears when the pointer rests on a trigger or focus reaches it, with sides, an arrow and keyboard shortcuts.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -704,7 +704,7 @@
       "type": "registry:ui",
       "title": "Alert Dialog",
       "description": "A modal dialog that interrupts with an important question, like \"Delete this project?\", and waits for an answer, with destructive and async confirms.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -722,7 +722,7 @@
       "type": "registry:ui",
       "title": "Toast",
       "description": "Brief messages shown from anywhere with toast(), in success, info, warning, error, loading and promise variants, with actions, a stack that expands on hover or focus, swipe to dismiss and F6 to reach them.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -821,7 +821,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Rich content in a floating panel opened from a button, with a title, description, close buttons, an arrow, a keyboard shortcut and a sheet on small screens.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -839,7 +839,7 @@
       "type": "registry:ui",
       "title": "Kbd",
       "description": "A key or key combination drawn as a keycap, in the platform's keys: ⌘K on a Mac and Ctrl+K elsewhere.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -853,7 +853,7 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "A button that stays pressed, alone or in a group that shares one value with arrow-key navigation, in default and outline variants and Button's sizes.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -871,7 +871,7 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "A button that shows and hides a panel of content, animating its height, with a chevron that turns while open.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -889,7 +889,7 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "Switch between related panels, one at a time, with a sliding indicator on a muted track or an underline, laid out horizontally or vertically.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -903,7 +903,7 @@
       "type": "registry:ui",
       "title": "Segmented Control",
       "description": "One choice from a row of buttons on a muted track, with a raised indicator that slides to the checked item, in Button's sizes, icon-only or vertical.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -921,7 +921,7 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "Stacked sections that each open from their heading, one at a time or several, with a chevron that turns and a panel that animates its height.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
       "files": [
         {
@@ -935,7 +935,7 @@
       "type": "registry:ui",
       "title": "Scroll Area",
       "description": "A scrolling region with thin, rounded scrollbars that show on hover or scroll, edge fades, a jump-to-end button and a controller, over the browser's own scrolling.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20", "class-variance-authority"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
@@ -953,7 +953,7 @@
       "type": "registry:ui",
       "title": "Command",
       "description": "A search field over a list of commands that filters as you type, with groups, icons, shortcuts, pages, loading and empty states, and a ⌘K palette in a dialog.",
-      "dependencies": ["@ui-sdk/react@0.1.0-beta.20"],
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
