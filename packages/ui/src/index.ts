@@ -492,6 +492,17 @@ export {
   type MenuValueChangeReason,
 } from "./components/menu";
 export {
+  createMenubarController,
+  Menubar,
+  type MenubarApi,
+  type MenubarController,
+  type MenubarOrientation,
+  type MenubarProps,
+  type MenubarState,
+  MenubarTrigger,
+  type MenubarTriggerProps,
+} from "./components/menubar";
+export {
   getMeterStatus,
   Meter,
   MeterIndicator,

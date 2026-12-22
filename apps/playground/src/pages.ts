@@ -24,6 +24,7 @@ import { InputDemo } from "./demos/input";
 import { KbdDemo } from "./demos/kbd";
 import { LabelDemo } from "./demos/label";
 import { MenuDemo } from "./demos/menu";
+import { MenubarDemo } from "./demos/menubar";
 import { MeterDemo } from "./demos/meter";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
@@ -132,6 +133,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "drawer", Demo: DrawerDemo },
       { slug: "hover-card", Demo: HoverCardDemo },
       { slug: "menu", Demo: MenuDemo },
+      { slug: "menubar", Demo: MenubarDemo },
       { slug: "popover", Demo: PopoverDemo },
       { slug: "toast", Demo: ToastDemo },
       { slug: "tooltip", Demo: TooltipDemo },
