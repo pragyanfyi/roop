@@ -1699,7 +1699,8 @@ const hoverCard: Preview = {
           <div className="text-sm text-muted-foreground">
             Notes by{" "}
             <HoverCard open={open}>
-              <HoverCardTrigger href="#/hover-card">@ada</HoverCardTrigger>
+              {/* A span, not a link: the whole tile is already a link, and links can't nest. */}
+              <HoverCardTrigger render={<span />}>@ada</HoverCardTrigger>
               <HoverCardContent sideOffset={10} className="w-56">
                 <HoverCardArrow />
                 <div className="flex gap-3">
