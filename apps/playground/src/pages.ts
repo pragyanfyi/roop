@@ -40,6 +40,7 @@ import { SegmentedControlDemo } from "./demos/segmented-control";
 import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
 import { SliderDemo } from "./demos/slider";
+import { StepperDemo } from "./demos/stepper";
 import { SwitchDemo } from "./demos/switch";
 import { TabsDemo } from "./demos/tabs";
 import { TextareaDemo } from "./demos/textarea";
@@ -166,6 +167,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "tabs", Demo: TabsDemo },
       { slug: "pagination", Demo: PaginationDemo },
       { slug: "navigation-menu", Demo: NavigationMenuDemo },
+      { slug: "stepper", Demo: StepperDemo },
     ],
   },
   {
