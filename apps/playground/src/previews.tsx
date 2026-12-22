@@ -128,6 +128,9 @@ import {
   TokenInput,
   TokenInputEditor,
   type TokenInputValue,
+  Toolbar,
+  ToolbarButton,
+  ToolbarSeparator,
   Tooltip,
   TooltipArrow,
   TooltipContent,
@@ -352,6 +355,55 @@ const toggle: Preview = {
           <RoopToggle value="italic">Italic</RoopToggle>
           <RoopToggle value="underline">Underline</RoopToggle>
         </ToggleGroup>
+      </Inert>
+    );
+  },
+};
+
+const toolbarPreviewStyles = [
+  { value: "bold", label: "B", className: "font-bold" },
+  { value: "italic", label: "I", className: "italic" },
+  { value: "underline", label: "U", className: "underline" },
+];
+
+// Live: the styles press one after another, as Space would on each in turn.
+const toolbar: Preview = {
+  Sketch: () => (
+    <div className="flex h-9 items-center gap-1 rounded-md border bg-background p-1 shadow-xs">
+      {[true, false, false].map((pressed, index) => (
+        <div
+          key={index}
+          className={cn(
+            "flex size-7 items-center justify-center rounded-sm",
+            pressed && "bg-accent",
+          )}
+        >
+          <Bar className="w-3" />
+        </div>
+      ))}
+      <div className="mx-0.5 h-5 w-px bg-border" />
+      <div className="flex h-7 items-center px-2">
+        <Bar className="w-8" />
+      </div>
+      <div className="flex h-7 items-center px-2">
+        <Bar className="w-6" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const pressed = useTick(active, 900) % (toolbarPreviewStyles.length + 1);
+    return (
+      <Inert>
+        <Toolbar aria-label="Formatting">
+          {toolbarPreviewStyles.map((style, index) => (
+            <RoopToggle key={style.value} size="sm" pressed={index < pressed}>
+              <span className={style.className}>{style.label}</span>
+            </RoopToggle>
+          ))}
+          <ToolbarSeparator />
+          <ToolbarButton size="sm">Link</ToolbarButton>
+          <ToolbarButton size="sm">Comment</ToolbarButton>
+        </Toolbar>
       </Inert>
     );
   },
@@ -2149,6 +2201,7 @@ export const previews = {
   button,
   "button-group": buttonGroup,
   toggle,
+  toolbar,
   "date-picker": datePicker,
   "file-input": fileInput,
   input,

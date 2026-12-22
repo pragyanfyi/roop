@@ -46,6 +46,7 @@ import { TimeInputDemo } from "./demos/time-input";
 import { ToastDemo } from "./demos/toast";
 import { ToggleDemo } from "./demos/toggle";
 import { TokenInputDemo } from "./demos/token-input";
+import { ToolbarDemo } from "./demos/toolbar";
 import { TooltipDemo } from "./demos/tooltip";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
 import { type Preview, previews } from "./previews";
@@ -85,6 +86,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "button", Demo: ButtonDemo },
       { slug: "button-group", Demo: ButtonGroupDemo },
       { slug: "toggle", Demo: ToggleDemo },
+      { slug: "toolbar", Demo: ToolbarDemo },
     ],
   },
   {
