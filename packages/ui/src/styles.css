@@ -332,6 +332,28 @@
   width: calc(var(--rating-fill, 0) * 100%);
 }
 
+/* Progress indeterminate: a fill two-fifths of the track wide that sweeps from before the track's
+   start to past its end on a loop, while a Progress doesn't know how far its task has got. It moves
+   along the inline axis, so it runs right to left in RTL. Its pace follows `--duration-slow`.
+   ProgressIndicator turns the animation off with reduced motion. The progress item in
+   registry.json carries a copy of this block and of its keyframes; registry.test.ts keeps them in
+   sync. */
+@utility progress-indeterminate {
+  position: relative;
+  width: 40%;
+  animation: progress-indeterminate calc(var(--duration-slow) * 4) var(--ease-in-out) infinite;
+}
+
+@keyframes progress-indeterminate {
+  from {
+    inset-inline-start: -40%;
+  }
+
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
 /* Token Input placeholder: the editor's `aria-placeholder`, shown while it's empty. It floats with
    no height so the caret stays at the start of the line, before it. The token-input item in
    registry.json carries a copy of this block; registry.test.ts keeps them in sync. */

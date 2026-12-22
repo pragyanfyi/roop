@@ -61,6 +61,11 @@ import {
   Kbd,
   KbdGroup,
   Label,
+  Meter,
+  MeterIndicator,
+  MeterLabel,
+  MeterTrack,
+  MeterValue,
   NumberInput,
   NumberInputControl,
   NumberInputDecrement,
@@ -77,6 +82,11 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
+  Progress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
   RadioGroup,
   RadioGroupItem,
   Rating,
@@ -1798,6 +1808,64 @@ const avatar: Preview = {
   },
 };
 
+const progress: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <Bar className="w-20" />
+        <Bar className="w-6" />
+      </div>
+      <div className="h-1.5 w-full rounded-full bg-input">
+        <div className="h-1.5 w-3/5 rounded-full bg-primary" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Fills in steps of 10 from 20, then starts over.
+    const value = 20 + ((useTick(active, 300) * 10) % 90);
+    return (
+      <Inert>
+        <Progress value={value} className="w-48">
+          <ProgressLabel>Uploading</ProgressLabel>
+          <ProgressValue />
+          <ProgressTrack>
+            <ProgressIndicator />
+          </ProgressTrack>
+        </Progress>
+      </Inert>
+    );
+  },
+};
+
+const meter: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-2">
+      <div className="flex items-center justify-between">
+        <Bar className="w-16" />
+        <Bar className="w-8" />
+      </div>
+      <div className="h-1.5 w-full rounded-full bg-input">
+        <div className="h-1.5 w-4/5 rounded-full bg-destructive/60" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    // Storage climbs from 50% through the warning and critical ranges, then starts over.
+    const value = 50 + ((useTick(active, 250) * 4) % 52);
+    return (
+      <Inert>
+        <Meter value={value} low={70} high={90} optimum={0} className="w-48">
+          <MeterLabel>Storage</MeterLabel>
+          <MeterValue />
+          <MeterTrack>
+            <MeterIndicator />
+          </MeterTrack>
+        </Meter>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -1841,4 +1909,6 @@ export const previews = {
   accordion,
   "scroll-area": scrollArea,
   avatar,
+  progress,
+  meter,
 } satisfies Record<string, Preview>;

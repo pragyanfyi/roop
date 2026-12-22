@@ -982,6 +982,49 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "A progress bar for a task, with a label, a formatted value, sizes and an animated indeterminate state.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/progress.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility progress-indeterminate": {
+          "position": "relative",
+          "width": "40%",
+          "animation": "progress-indeterminate calc(var(--duration-slow) * 4) var(--ease-in-out) infinite"
+        },
+        "@keyframes progress-indeterminate": {
+          "from": {
+            "inset-inline-start": "-40%"
+          },
+          "to": {
+            "inset-inline-start": "100%"
+          }
+        }
+      }
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "A reading in a known range, like storage used, with a label, a formatted value, sizes and low, high and optimum states.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/meter.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

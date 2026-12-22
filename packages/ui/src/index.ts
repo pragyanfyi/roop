@@ -429,6 +429,22 @@ export {
 export { Kbd, KbdGroup, type KbdGroupProps, type KbdProps } from "./components/kbd";
 export { Label, type LabelProps } from "./components/label";
 export {
+  getMeterStatus,
+  Meter,
+  MeterIndicator,
+  type MeterIndicatorProps,
+  MeterLabel,
+  type MeterLabelProps,
+  type MeterProps,
+  type MeterSize,
+  type MeterStatus,
+  MeterTrack,
+  type MeterTrackProps,
+  MeterValue,
+  type MeterValueProps,
+  meterTrackVariants,
+} from "./components/meter";
+export {
   NumberInput,
   NumberInputControl,
   type NumberInputControlProps,
@@ -474,6 +490,20 @@ export {
   PopoverTrigger,
   type PopoverTriggerProps,
 } from "./components/popover";
+export {
+  Progress,
+  ProgressIndicator,
+  type ProgressIndicatorProps,
+  ProgressLabel,
+  type ProgressLabelProps,
+  type ProgressProps,
+  type ProgressSize,
+  ProgressTrack,
+  type ProgressTrackProps,
+  ProgressValue,
+  type ProgressValueProps,
+  progressTrackVariants,
+} from "./components/progress";
 export {
   RadioGroup,
   RadioGroupItem,
