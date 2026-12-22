@@ -22,10 +22,12 @@ import { FileInputDemo } from "./demos/file-input";
 import { InputDemo } from "./demos/input";
 import { KbdDemo } from "./demos/kbd";
 import { LabelDemo } from "./demos/label";
+import { MeterDemo } from "./demos/meter";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
 import { PasswordInputDemo } from "./demos/password-input";
 import { PopoverDemo } from "./demos/popover";
+import { ProgressDemo } from "./demos/progress";
 import { RadioGroupDemo } from "./demos/radio-group";
 import { RatingDemo } from "./demos/rating";
 import { ScrollAreaDemo } from "./demos/scroll-area";
@@ -155,6 +157,13 @@ const entries: { title: string; pages: Entry[] }[] = [
   {
     title: "Display",
     pages: [{ slug: "avatar", Demo: AvatarDemo }],
+  },
+  {
+    title: "Feedback",
+    pages: [
+      { slug: "progress", Demo: ProgressDemo },
+      { slug: "meter", Demo: MeterDemo },
+    ],
   },
 ];
 
