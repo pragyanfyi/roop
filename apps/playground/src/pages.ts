@@ -26,6 +26,7 @@ import { LabelDemo } from "./demos/label";
 import { MenuDemo } from "./demos/menu";
 import { MenubarDemo } from "./demos/menubar";
 import { MeterDemo } from "./demos/meter";
+import { NavigationMenuDemo } from "./demos/navigation-menu";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
 import { PaginationDemo } from "./demos/pagination";
@@ -164,6 +165,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "tabs", Demo: TabsDemo },
       { slug: "pagination", Demo: PaginationDemo },
+      { slug: "navigation-menu", Demo: NavigationMenuDemo },
     ],
   },
   {

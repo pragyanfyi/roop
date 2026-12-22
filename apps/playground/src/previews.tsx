@@ -74,6 +74,10 @@ import {
   MeterLabel,
   MeterTrack,
   MeterValue,
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
   NumberInput,
   NumberInputControl,
   NumberInputDecrement,
@@ -1982,6 +1986,88 @@ const pagination: Preview = {
   },
 };
 
+const navigationMenuPreviewItems = [
+  { label: "Guides", links: ["Introduction", "Installation", "Theming"], wide: false },
+  { label: "Components", links: ["Alert Dialog", "Hover Card", "Progress", "Tabs"], wide: true },
+];
+
+// Live: a real bar over a drawn highlight and panel, since a real panel opens in the top layer,
+// outside the card. The open panel steps from Getting started to Components and resizes, as the
+// viewport does.
+const navigationMenu: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-start gap-1.5">
+      <div className="flex h-9 items-center gap-1 rounded-lg border bg-background p-1 shadow-xs">
+        <div className="flex h-7 items-center gap-1 rounded-md bg-accent px-2">
+          <Bar className="w-10" />
+          <Bar className="w-1.5" />
+        </div>
+        <div className="flex h-7 items-center gap-1 px-2">
+          <Bar className="w-12" />
+          <Bar className="w-1.5" />
+        </div>
+        <div className="flex h-7 items-center px-2">
+          <Bar className="w-6" />
+        </div>
+      </div>
+      <div className="grid w-48 grid-cols-2 gap-1 rounded-lg border bg-popover p-1.5 shadow-xs">
+        {[0, 1, 2, 3].map((index) => (
+          <div
+            key={index}
+            className={cn("flex flex-col gap-1 rounded-sm p-1.5", index === 0 && "bg-accent")}
+          >
+            <Bar className="w-10" />
+            <Bar className="w-14 bg-muted-foreground/15" />
+          </div>
+        ))}
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const open = useTick(active, 1200) % navigationMenuPreviewItems.length;
+    const item = navigationMenuPreviewItems[open];
+    return (
+      <Inert>
+        <div className="flex h-44 w-64 flex-col items-start">
+          <div className="rounded-lg border bg-background p-1 shadow-xs">
+            <NavigationMenu aria-label="Main">
+              <NavigationMenuList>
+                {navigationMenuPreviewItems.map((entry, index) => (
+                  <NavigationMenuItem key={entry.label} className="relative isolate">
+                    {index === open && (
+                      <div className="absolute inset-0 -z-10 rounded-md bg-accent" />
+                    )}
+                    <NavigationMenuTrigger>{entry.label}</NavigationMenuTrigger>
+                  </NavigationMenuItem>
+                ))}
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+          <div
+            className={cn(
+              "mt-1.5 grid gap-1 rounded-xl border bg-popover p-1.5 text-sm text-popover-foreground shadow-md",
+              "transition-all duration-(--duration-normal) ease-out",
+              item?.wide ? "w-64 grid-cols-2" : "w-40",
+            )}
+          >
+            {item?.links.map((link, index) => (
+              <div
+                key={link}
+                className={cn(
+                  "rounded-md px-2 py-1.5 font-medium",
+                  index === 0 && "bg-accent text-accent-foreground",
+                )}
+              >
+                {link}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 function PreviewChevron({ end }: { end?: boolean }) {
   return (
     <svg
@@ -2241,6 +2327,7 @@ export const previews = {
   kbd,
   tabs,
   pagination,
+  "navigation-menu": navigationMenu,
   accordion,
   "scroll-area": scrollArea,
   avatar,
