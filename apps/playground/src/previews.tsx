@@ -66,6 +66,8 @@ import {
   KbdGroup,
   Label,
   Menu,
+  Menubar,
+  MenubarTrigger,
   MenuTrigger,
   Meter,
   MeterIndicator,
@@ -1722,6 +1724,80 @@ const menu: Preview = {
   },
 };
 
+const menubarPreviewMenus = [
+  { label: "File", items: ["New window", "Open…", "Export"] },
+  { label: "Edit", items: ["Undo", "Cut", "Copy", "Paste"] },
+  { label: "View", items: ["Zoom in", "Zoom out"] },
+];
+
+// Live: a real bar over drawn highlights and panels, since a real menu opens in the top layer,
+// outside the card. The open menu steps from File to Edit to View, as the arrow keys would.
+const menubar: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-start gap-1">
+      <div className="flex h-8 items-center gap-1 rounded-md border bg-background p-1 shadow-xs">
+        <div className="flex h-6 items-center rounded-sm bg-accent px-2">
+          <Bar className="w-6" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-6" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-8" />
+        </div>
+      </div>
+      <div className="flex w-36 flex-col gap-1 rounded-lg border bg-popover p-1 shadow-xs">
+        <div className="flex h-6 items-center rounded-sm bg-accent px-2">
+          <Bar className="w-14" />
+        </div>
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-10" />
+        </div>
+        <div className="mx-1 h-px bg-border" />
+        <div className="flex h-6 items-center px-2">
+          <Bar className="w-12" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const open = useTick(active, 900) % menubarPreviewMenus.length;
+    return (
+      <Inert>
+        <div className="flex h-44 w-60 flex-col items-start">
+          <Menubar>
+            {menubarPreviewMenus.map((entry, index) => (
+              <Menu key={entry.label}>
+                <div className="relative isolate">
+                  {index === open && (
+                    <div className="absolute inset-0 -z-10 rounded-md bg-accent" />
+                  )}
+                  <MenubarTrigger>{entry.label}</MenubarTrigger>
+                  {index === open && (
+                    <div className="absolute start-0 top-full mt-2 flex w-40 flex-col rounded-xl border bg-popover p-1 text-sm text-popover-foreground shadow-md">
+                      {entry.items.map((item, itemIndex) => (
+                        <div
+                          key={item}
+                          className={cn(
+                            "rounded-md px-2 py-1.5",
+                            itemIndex === 0 && "bg-accent text-accent-foreground",
+                          )}
+                        >
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </Menu>
+            ))}
+          </Menubar>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const kbd: Preview = {
   Sketch: () => (
     <div className="flex items-center gap-2">
@@ -2103,6 +2179,7 @@ export const previews = {
   toast: toastPreview,
   popover,
   menu,
+  menubar,
   field,
   label,
   card,

@@ -1088,6 +1088,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "title": "Menubar",
+      "description": "A desktop app's row of menus, like File, Edit and View, with one tab stop and arrow keys between the menus, built from Menu's items.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/menu.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
