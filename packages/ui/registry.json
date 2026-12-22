@@ -8,7 +8,7 @@
       "type": "registry:theme",
       "title": "Theme",
       "description": "roop's default look, shadcn preset bdvw9IJe (zinc, Geist, 0.625rem radius), plus the font, shadow, letter-spacing, spacing and motion tokens themes set, using shadcn's token names.",
-      "dependencies": ["@fontsource-variable/geist"],
+      "dependencies": ["@fontsource-variable/geist", "@ui-sdk/core@0.1.0-beta.26"],
       "cssVars": {
         "theme": {
           "font-sans": "\"Geist Variable\", sans-serif",
@@ -127,6 +127,7 @@
         }
       },
       "css": {
+        "@import \"@ui-sdk/core/layer.css\"": {},
         "@import \"@fontsource-variable/geist\"": {},
         "@layer base": {
           "*": {
