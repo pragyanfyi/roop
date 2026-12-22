@@ -81,6 +81,13 @@ import {
   OtpInputGroup,
   OtpInputSeparator,
   OtpInputSlot,
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationList,
+  PaginationNext,
+  PaginationPrevious,
   PasswordInput,
   Popover,
   PopoverContent,
@@ -1793,6 +1800,76 @@ const tabs: Preview = {
   },
 };
 
+// Live: a real Pagination, inert, whose current page steps from 1 to 10 and starts over. With no
+// siblings the range keeps the same five entries, so the row doesn't change width as it goes.
+const pagination: Preview = {
+  Sketch: () => (
+    <div className="flex items-center gap-1">
+      {[0, 1, 2, 3, 4, 5, 6].map((index) => (
+        <div
+          key={index}
+          className={cn(
+            "grid size-8 place-items-center rounded-md",
+            index === 1 && "border bg-background shadow-xs",
+          )}
+        >
+          <Bar className={index === 1 ? "w-3 bg-muted-foreground/40" : "w-3"} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const page = (useTick(active, 900) % 10) + 1;
+    return (
+      <Inert>
+        <Pagination aria-label="Pagination" pageCount={10} page={page} siblings={0}>
+          <PaginationList>
+            {({ items }) => (
+              <>
+                <PaginationItem>
+                  <PaginationPrevious size="icon" aria-label="Previous page">
+                    <PreviewChevron />
+                  </PaginationPrevious>
+                </PaginationItem>
+                {items.map((item) => (
+                  <PaginationItem key={item}>
+                    {typeof item === "number" ? (
+                      <PaginationLink page={item} />
+                    ) : (
+                      <PaginationEllipsis />
+                    )}
+                  </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext size="icon" aria-label="Next page">
+                    <PreviewChevron end />
+                  </PaginationNext>
+                </PaginationItem>
+              </>
+            )}
+          </PaginationList>
+        </Pagination>
+      </Inert>
+    );
+  },
+};
+
+function PreviewChevron({ end }: { end?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={end ? "m9 18 6-6-6-6" : "m15 18-6-6 6-6"} />
+    </svg>
+  );
+}
+
 // Live: a real Accordion whose open item moves down the list on a loop, so one panel closes as the
 // next opens and both heights animate.
 const accordionItems = [
@@ -2033,6 +2110,7 @@ export const previews = {
   separator,
   kbd,
   tabs,
+  pagination,
   accordion,
   "scroll-area": scrollArea,
   avatar,

@@ -27,6 +27,7 @@ import { MenuDemo } from "./demos/menu";
 import { MeterDemo } from "./demos/meter";
 import { NumberInputDemo } from "./demos/number-input";
 import { OtpInputDemo } from "./demos/otp-input";
+import { PaginationDemo } from "./demos/pagination";
 import { PasswordInputDemo } from "./demos/password-input";
 import { PopoverDemo } from "./demos/popover";
 import { ProgressDemo } from "./demos/progress";
@@ -156,7 +157,10 @@ const entries: { title: string; pages: Entry[] }[] = [
   },
   {
     title: "Navigation",
-    pages: [{ slug: "tabs", Demo: TabsDemo }],
+    pages: [
+      { slug: "tabs", Demo: TabsDemo },
+      { slug: "pagination", Demo: PaginationDemo },
+    ],
   },
   {
     title: "Display",
