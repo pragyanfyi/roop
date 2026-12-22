@@ -57,6 +57,10 @@ import {
   FileInputDropzone,
   FileInputDropzoneIcon,
   FileInputList,
+  HoverCard,
+  HoverCardArrow,
+  HoverCardContent,
+  HoverCardTrigger,
   Input,
   Kbd,
   KbdGroup,
@@ -1592,6 +1596,58 @@ const popover: Preview = {
   },
 };
 
+// Live: the pointer rests on a link in a line of text, and its profile card opens below it with an
+// arrow, then closes, on a loop. The card is a real popup in the top layer, so it opens only while
+// the card is active.
+const hoverCard: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-center gap-1">
+      <div className="flex items-center gap-1.5">
+        <Bar className="w-8" />
+        <Bar className="w-10 bg-foreground/60" />
+        <Bar className="w-12" />
+      </div>
+      <div className="size-2.5 translate-y-1.5 rotate-45 border-t border-l bg-popover" />
+      <div className="flex w-44 gap-2 rounded-lg border bg-popover p-3 shadow-xs">
+        <div className="size-6 shrink-0 rounded-full bg-muted" />
+        <div className="flex flex-col gap-2">
+          <Bar className="w-16 bg-muted-foreground/40" />
+          <Bar className="w-24" />
+          <Bar className="w-20" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 900);
+    const open = active && tick % 4 !== 3;
+    return (
+      <Inert>
+        <div className="flex h-40 w-56 flex-col items-center">
+          <div className="text-sm text-muted-foreground">
+            Notes by{" "}
+            <HoverCard open={open}>
+              <HoverCardTrigger href="#/hover-card">@ada</HoverCardTrigger>
+              <HoverCardContent sideOffset={10} className="w-56">
+                <HoverCardArrow />
+                <div className="flex gap-3">
+                  <Avatar>
+                    <AvatarFallback>AL</AvatarFallback>
+                  </Avatar>
+                  <div className="flex flex-col gap-1">
+                    <p className="font-medium">Ada Lovelace</p>
+                    <p className="text-muted-foreground">Writes about the Analytical Engine.</p>
+                  </div>
+                </div>
+              </HoverCardContent>
+            </HoverCard>
+          </div>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 const menuPreviewItems = [
   { label: "Profile", keys: "mod+shift+p" },
   { label: "Billing", keys: "mod+b" },
@@ -1965,6 +2021,7 @@ export const previews = {
   "alert-dialog": alertDialog,
   command,
   drawer,
+  "hover-card": hoverCard,
   dialog,
   toast: toastPreview,
   popover,
