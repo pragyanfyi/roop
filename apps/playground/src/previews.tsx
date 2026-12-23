@@ -68,6 +68,13 @@ import {
   HoverCardArrow,
   HoverCardContent,
   HoverCardTrigger,
+  type ImageCrop,
+  ImageCropper,
+  ImageCropperGrid,
+  ImageCropperHandles,
+  ImageCropperImage,
+  ImageCropperSelection,
+  ImageCropperViewport,
   Input,
   Kbd,
   KbdGroup,
@@ -158,6 +165,7 @@ import {
   TriggerMenuInput,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
+import { landscape } from "./sample-images";
 
 // Each home-page card shows a preview of its component in two states. At rest it's a sketch: plain
 // shapes drawn with theme tokens (`bg-muted-foreground/25`, `border`, the radius scale), so a theme
@@ -489,6 +497,45 @@ const fileInput: Preview = {
           </FileInputDropzone>
           <FileInputList aria-label="Files" />
         </FileInput>
+      </Inert>
+    );
+  },
+};
+
+// Live: a real ImageCropper whose crop reframes the picture on a loop: the whole scene, the sun,
+// then the hills.
+const previewCrops: ImageCrop[] = [
+  { x: 60, y: 60, width: 840, height: 520 },
+  { x: 500, y: 60, width: 340, height: 300 },
+  { x: 80, y: 280, width: 560, height: 320 },
+];
+
+const imageCropper: Preview = {
+  Sketch: () => (
+    <div className="relative h-28 w-44 overflow-hidden rounded-lg bg-muted-foreground/15">
+      <div className="absolute inset-x-8 inset-y-5 border-2 border-primary bg-background">
+        <div className="absolute inset-y-0 left-1/3 w-1/3 border-x" />
+        <div className="absolute inset-x-0 top-1/3 h-1/3 border-y" />
+        <div className="absolute -top-1.5 -left-1.5 size-2.5 rounded-full bg-primary" />
+        <div className="absolute -top-1.5 -right-1.5 size-2.5 rounded-full bg-primary" />
+        <div className="absolute -bottom-1.5 -left-1.5 size-2.5 rounded-full bg-primary" />
+        <div className="absolute -right-1.5 -bottom-1.5 size-2.5 rounded-full bg-primary" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const crop = previewCrops[useTick(active, 1100) % previewCrops.length];
+    return (
+      <Inert>
+        <ImageCropper aria-label="Photo" src={landscape} crop={crop} className="w-56">
+          <ImageCropperViewport className="h-40">
+            <ImageCropperImage alt="Hills under a low sun" />
+            <ImageCropperSelection>
+              <ImageCropperGrid alwaysVisible />
+            </ImageCropperSelection>
+            <ImageCropperHandles positions={["nw", "ne", "se", "sw"]} />
+          </ImageCropperViewport>
+        </ImageCropper>
       </Inert>
     );
   },
@@ -2504,6 +2551,7 @@ export const previews = {
   toolbar,
   "date-picker": datePicker,
   "file-input": fileInput,
+  "image-cropper": imageCropper,
   input,
   "date-input": dateInput,
   "number-input": numberInput,

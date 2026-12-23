@@ -570,6 +570,24 @@
       ]
     },
     {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image Cropper",
+      "description": "Crops an image with a resizable selection or a fixed frame, with aspect ratios, round crops, grid lines, zoom, rotate and flip, full keyboard support, and export to a new image file.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/image-cropper.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:ui",
       "title": "Rating",
