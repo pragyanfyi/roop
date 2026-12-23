@@ -12,6 +12,7 @@ import {
   treeFromPaths,
 } from "@ui-sdk/react/tree";
 import * as React from "react";
+import { Spinner } from "#/components/spinner";
 import { cn } from "#/lib/utils";
 
 // Whether the tree has checkboxes, so TreeItems knows to draw them.
@@ -174,11 +175,8 @@ function TreeItemIndicator({ className, children, ...props }: TreeItemIndicatorP
       {children ??
         ((state) => {
           if (state.loading) {
-            return (
-              <IndicatorIcon className="animate-spin">
-                <path d="M21 12a9 9 0 1 1-6.2-8.6" />
-              </IndicatorIcon>
-            );
+            // The item itself is marked busy, so the spinner is only for the eye.
+            return <Spinner aria-hidden="true" />;
           }
           if (state.failed) {
             return (

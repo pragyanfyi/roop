@@ -7,6 +7,7 @@ import {
   FieldError,
   FieldLabel,
   fromText,
+  Spinner,
   type Token,
   type TokenCodec,
   type TokenDeletion,
@@ -74,19 +75,6 @@ function SlashIcon() {
   );
 }
 
-function SpinnerIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="animate-spin">
-      <path
-        d="M21 12a9 9 0 1 1-6.2-8.6"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 function PaperclipIcon() {
   return (
     <Icon>
@@ -139,7 +127,7 @@ function load(ms = 1200) {
 function renderToken(token: Token) {
   const icon =
     token.status === "pending" ? (
-      <SpinnerIcon />
+      <Spinner aria-hidden="true" />
     ) : token.type === "file" ? (
       <FileIcon />
     ) : token.type === "tag" ? (
@@ -532,7 +520,7 @@ function ComposerDemo() {
           disabled={sending}
           onClick={send}
         >
-          {sending ? <SpinnerIcon /> : <ArrowUpIcon />}
+          {sending ? <Spinner aria-hidden="true" /> : <ArrowUpIcon />}
         </Button>
       </div>
       {log.map((entry, index) => (
