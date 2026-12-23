@@ -836,6 +836,20 @@
       ]
     },
     {
+      "name": "preferences",
+      "type": "registry:ui",
+      "title": "Preferences",
+      "description": "Saved choices like color scheme or density, put on data attributes before first paint so CSS can style by them, for the whole page or one part of it. A color scheme switches the theme's dark mode.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.26", "@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": ["https://roop.dev/r/theme.json"],
+      "files": [
+        {
+          "path": "src/components/preferences.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:ui",
       "title": "Hover Card",

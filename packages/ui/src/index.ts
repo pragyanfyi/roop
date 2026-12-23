@@ -620,6 +620,27 @@ export {
   type PopoverTriggerProps,
 } from "./components/popover";
 export {
+  type ColorScheme,
+  type ColorSchemeOptions,
+  type ColorSchemeState,
+  type ColorSchemeValue,
+  type CookieStorageOptions,
+  colorSchemeOf,
+  createColorScheme,
+  createCookieStorage,
+  createLocalStorage,
+  createPreference,
+  createSessionStorage,
+  type Preference,
+  type PreferenceLike,
+  type PreferenceOptions,
+  Preferences,
+  type PreferencesProps,
+  type SystemColorScheme,
+  usePreference,
+  type ValueStorage,
+} from "./components/preferences";
+export {
   Progress,
   ProgressIndicator,
   type ProgressIndicatorProps,

@@ -1,5 +1,6 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@roop/ui";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, Preferences } from "@roop/ui";
 import { useEffect, useState } from "react";
+import { colorScheme } from "./color-scheme";
 import { groups, type Page, pages } from "./pages";
 import { href, useSlug } from "./route";
 import { ThemeSwitcher } from "./theme-switcher";
@@ -15,6 +16,7 @@ export function App() {
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-10 p-8">
+      <Preferences preferences={[colorScheme]} />
       <ThemeSwitcher />
       {page ? <ComponentPage page={page} /> : <Home />}
     </main>

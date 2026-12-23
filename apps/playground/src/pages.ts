@@ -32,6 +32,7 @@ import { OtpInputDemo } from "./demos/otp-input";
 import { PaginationDemo } from "./demos/pagination";
 import { PasswordInputDemo } from "./demos/password-input";
 import { PopoverDemo } from "./demos/popover";
+import { PreferencesDemo } from "./demos/preferences";
 import { ProgressDemo } from "./demos/progress";
 import { RadioGroupDemo } from "./demos/radio-group";
 import { RatingDemo } from "./demos/rating";
@@ -148,6 +149,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "field", Demo: FieldDemo },
       { slug: "label", Demo: LabelDemo },
+      { slug: "preferences", Demo: PreferencesDemo },
     ],
   },
   {
