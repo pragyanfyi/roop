@@ -15,6 +15,17 @@ export {
   createAccordionController,
 } from "./components/accordion";
 export {
+  Alert,
+  AlertAction,
+  type AlertActionProps,
+  AlertDescription,
+  type AlertDescriptionProps,
+  type AlertProps,
+  AlertTitle,
+  type AlertTitleProps,
+  alertVariants,
+} from "./components/alert";
+export {
   AlertDialog,
   AlertDialogAction,
   type AlertDialogActionProps,
