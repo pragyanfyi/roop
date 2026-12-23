@@ -1152,6 +1152,42 @@
       ]
     },
     {
+      "name": "waterfall",
+      "type": "registry:ui",
+      "title": "Waterfall",
+      "description": "A trace or a page's requests as bars on a shared time axis, with nested spans that expand and collapse, marks, extra columns, chart colors, failed spans, zoom, selection and a controller.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/waterfall.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility waterfall-indent": {
+          "padding-inline-start": "calc(--spacing(3) + (var(--waterfall-level, 1) - 1) * --spacing(4))"
+        },
+        "@utility waterfall-bar": {
+          "inset-inline-start": "min(var(--waterfall-start, 0%), 100% - --spacing(1))",
+          "width": "max(var(--waterfall-size, 0%), --spacing(1))"
+        },
+        "@utility waterfall-column": {
+          "width": "--spacing(20)",
+          "min-width": "0",
+          "flex": "none",
+          "&:where(:first-child)": {
+            "width": "--spacing(44)"
+          },
+          "&:where(:has([data-slot=\"waterfall-axis\"]))": {
+            "width": "auto",
+            "min-width": "--spacing(80)",
+            "flex": "1"
+          }
+        }
+      }
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",

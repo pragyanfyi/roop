@@ -384,6 +384,38 @@
   }
 }
 
+/* Waterfall: places a span's row on its tree and its time axis from the variables ui-sdk sets on
+   each WaterfallRow. `waterfall-indent` steps the name in by `--waterfall-level`, from 1 at the top.
+   `waterfall-bar` runs the bar from `--waterfall-start` for `--waterfall-size`, both percentages of
+   the axis, but never thinner than a sliver, which it keeps inside the axis's end.
+   `waterfall-column` sizes a column header like its cells: the first like the names, the one with
+   the axis like the bars. `:where` keeps it as weak as one class, so a `w-*` wins. The waterfall
+   item in registry.json carries a copy of these blocks; registry.test.ts keeps them in sync. */
+@utility waterfall-indent {
+  padding-inline-start: calc(--spacing(3) + (var(--waterfall-level, 1) - 1) * --spacing(4));
+}
+
+@utility waterfall-bar {
+  inset-inline-start: min(var(--waterfall-start, 0%), 100% - --spacing(1));
+  width: max(var(--waterfall-size, 0%), --spacing(1));
+}
+
+@utility waterfall-column {
+  width: --spacing(20);
+  min-width: 0;
+  flex: none;
+
+  &:where(:first-child) {
+    width: --spacing(44);
+  }
+
+  &:where(:has([data-slot="waterfall-axis"])) {
+    width: auto;
+    min-width: --spacing(80);
+    flex: 1;
+  }
+}
+
 /* Toast stack: lays a ToastRegion's toasts out from the variables ui-sdk sets on them. The list is
    as tall as the front toast, or the whole stack while expanded, and takes the pointer while the
    region around it lets clicks through to the page. Collapsed, every toast is as tall as the front

@@ -173,6 +173,15 @@ import {
   Tree,
   TriggerMenu,
   TriggerMenuInput,
+  Waterfall,
+  WaterfallAxis,
+  WaterfallBar,
+  WaterfallColumnHeader,
+  type WaterfallData,
+  WaterfallHeaderRow,
+  WaterfallIndicator,
+  WaterfallRow,
+  WaterfallRowHeader,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
 import { landscape } from "./sample-images";
@@ -2751,6 +2760,76 @@ const meter: Preview = {
   },
 };
 
+const waterfallSpans: WaterfallData = [
+  {
+    value: "checkout",
+    label: "checkout",
+    start: 0,
+    duration: 1000,
+    children: [
+      { value: "auth", label: "auth", start: 20, duration: 180 },
+      { value: "charge", label: "charge", start: 200, duration: 740 },
+    ],
+  },
+];
+
+const waterfallRows = waterfallSpans.flatMap((span) => [span, ...(span.children ?? [])]);
+
+// Live: a real Waterfall, inert, that selects each span of a trace in turn, then closes the trace
+// and opens it again.
+const waterfall: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 flex-col gap-3 rounded-lg border bg-background p-3 shadow-xs">
+      <div className="flex items-center gap-3">
+        <Bar className="w-14" />
+        <div className="h-2 w-full rounded-xs bg-muted-foreground/40" />
+      </div>
+      <div className="flex items-center gap-3 ps-3">
+        <Bar className="w-11" />
+        <div className="h-2 w-6 rounded-xs bg-muted-foreground/40" />
+      </div>
+      <div className="flex items-center gap-3 ps-3">
+        <Bar className="w-11" />
+        <div className="ms-6 h-2 w-10 rounded-xs bg-muted-foreground/40" />
+      </div>
+      <div className="flex items-center gap-3 ps-3">
+        <Bar className="w-11" />
+        <div className="ms-16 h-2 w-16 rounded-xs bg-muted-foreground/40" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const step = useTick(active, 900) % (waterfallRows.length + 1);
+    return (
+      <Inert>
+        <Waterfall
+          aria-label="Checkout trace"
+          items={waterfallSpans}
+          expanded={step < waterfallRows.length ? ["checkout"] : []}
+          value={waterfallRows[step]?.value ?? "checkout"}
+          className="w-64"
+        >
+          <WaterfallHeaderRow>
+            <WaterfallColumnHeader className="w-28">Span</WaterfallColumnHeader>
+            <WaterfallColumnHeader aria-label="Timeline" className="min-w-0">
+              <WaterfallAxis maxTicks={2} />
+            </WaterfallColumnHeader>
+          </WaterfallHeaderRow>
+          {waterfallRows.map((span) => (
+            <WaterfallRow key={span.value} value={span.value}>
+              <WaterfallRowHeader className="w-28">
+                {span.children && <WaterfallIndicator />}
+                {span.label}
+              </WaterfallRowHeader>
+              <WaterfallBar className="min-w-0" />
+            </WaterfallRow>
+          ))}
+        </Waterfall>
+      </Inert>
+    );
+  },
+};
+
 export const previews = {
   autocomplete,
   button,
@@ -2809,6 +2888,7 @@ export const previews = {
   avatar,
   carousel,
   timeline,
+  waterfall,
   progress,
   meter,
 } satisfies Record<string, Preview>;
