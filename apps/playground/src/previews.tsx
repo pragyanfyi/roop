@@ -152,6 +152,7 @@ import {
   SegmentedControlIndicator,
   SegmentedControlItem,
   Select,
+  SelectTrigger,
   Separator,
   Skeleton,
   Slider,
@@ -1142,7 +1143,9 @@ const select: Preview = {
     return (
       <Inert>
         <div className="w-48">
-          <Select items={fruits} value={value} />
+          <Select items={fruits} value={value}>
+            <SelectTrigger aria-label="Fruit" />
+          </Select>
         </div>
       </Inert>
     );

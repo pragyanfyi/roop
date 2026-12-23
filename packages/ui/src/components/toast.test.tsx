@@ -87,7 +87,7 @@ describe("Toast", () => {
     ]);
     expect(icons[1]).toHaveClass("text-destructive");
     expect(icons[2]).toHaveClass("text-foreground");
-    expect(icons[0]?.querySelector("svg")).toHaveClass("animate-spin");
+    expect(icons[0]?.querySelector("[data-slot=spinner]")).toBeInTheDocument();
     for (const icon of icons) expect(icon).toHaveAttribute("aria-hidden", "true");
   });
 

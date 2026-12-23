@@ -315,7 +315,8 @@ describe("Tree", () => {
     render(<Lazy />);
     await click(label("users"));
     expect(item("users")).toHaveAttribute("aria-busy", "true");
-    expect(part("users", "indicator").querySelector("svg")).toHaveClass("animate-spin");
+    const spinner = part("users", "indicator").querySelector("[data-slot=spinner]");
+    expect(spinner).toHaveAttribute("aria-hidden", "true");
     await act(async () => {
       load.reject(new Error("offline"));
       await settle();

@@ -140,7 +140,7 @@ export function ThemeSwitcher() {
 
   return (
     <div className="sticky top-0 z-10 -mx-8 flex flex-wrap items-end gap-4 border-b bg-background px-8 py-4">
-      <div className="flex flex-col gap-2">
+      <div className="flex max-w-full flex-col gap-2">
         <Label htmlFor="playground-theme">Theme</Label>
         <select
           id="playground-theme"
