@@ -11,6 +11,7 @@ import {
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
+  Badge,
   Button,
   ButtonGroup,
   Calendar,
@@ -2606,6 +2607,39 @@ const avatar: Preview = {
   },
 };
 
+// Live: a page's status in a real Badge, which steps from draft to published in a new variant each
+// time.
+const badgeStatuses = [
+  { label: "Published", variant: "default" },
+  { label: "Draft", variant: "outline" },
+  { label: "In review", variant: "secondary" },
+  { label: "Rejected", variant: "destructive" },
+  { label: "In review", variant: "secondary" },
+] as const;
+
+const badge: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 items-center justify-between rounded-lg border bg-background p-3 shadow-xs">
+      <Bar className="w-20" />
+      <div className="flex h-5 w-18 items-center justify-center rounded-4xl bg-primary">
+        <div className="h-1.5 w-10 rounded-full bg-primary-foreground/60" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 1100);
+    const { label, variant } = badgeStatuses[tick % badgeStatuses.length] ?? badgeStatuses[0];
+    return (
+      <Inert>
+        <div className="flex w-56 items-center justify-between rounded-lg border bg-background p-3 text-sm shadow-xs">
+          Release notes
+          <Badge variant={variant}>{label}</Badge>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real looping Carousel, inert, that moves on to its next slide with the dots following.
 const carouselSlides = [
   { title: "Dunes", tint: "bg-chart-1" },
@@ -2931,6 +2965,7 @@ export const previews = {
   "scroll-area": scrollArea,
   resizable,
   avatar,
+  badge,
   carousel,
   "code-block": codeBlock,
   timeline,

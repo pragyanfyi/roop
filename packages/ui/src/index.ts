@@ -92,6 +92,7 @@ export {
   type AvatarState,
   avatarVariants,
 } from "./components/avatar";
+export { Badge, type BadgeProps, badgeVariants } from "./components/badge";
 export { Button, type ButtonProps, buttonVariants } from "./components/button";
 export { ButtonGroup, type ButtonGroupProps, buttonGroupVariants } from "./components/button-group";
 export {

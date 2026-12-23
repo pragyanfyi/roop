@@ -4,6 +4,7 @@ import { AccordionDemo } from "./demos/accordion";
 import { AlertDialogDemo } from "./demos/alert-dialog";
 import { AutocompleteDemo } from "./demos/autocomplete";
 import { AvatarDemo } from "./demos/avatar";
+import { BadgeDemo } from "./demos/badge";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
 import { CalendarDemo } from "./demos/calendar";
@@ -190,6 +191,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Display",
     pages: [
       { slug: "avatar", Demo: AvatarDemo },
+      { slug: "badge", Demo: BadgeDemo },
       { slug: "carousel", Demo: CarouselDemo },
       { slug: "code-block", Demo: CodeBlockDemo },
       { slug: "timeline", Demo: TimelineDemo },
