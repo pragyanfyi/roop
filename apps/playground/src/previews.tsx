@@ -146,6 +146,7 @@ import {
   TooltipArrow,
   TooltipContent,
   TooltipTrigger,
+  Tree,
   TriggerMenu,
   TriggerMenuInput,
 } from "@roop/ui";
@@ -2143,6 +2144,57 @@ const stepper: Preview = {
   },
 };
 
+// Live: a real file Tree, inert, that opens its folders one by one, picks a file, then starts over.
+const treePaths = ["src/lib/utils.ts", "src/app.tsx"];
+const treeSteps = [
+  { expanded: ["src"], value: null },
+  { expanded: ["src", "src/lib"], value: null },
+  { expanded: ["src", "src/lib"], value: "src/lib/utils.ts" },
+  { expanded: ["src"], value: "src/app.tsx" },
+];
+
+const tree: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col rounded-lg border bg-background p-1 shadow-xs">
+      {[
+        { indent: "ps-2", width: "w-12" },
+        { indent: "ps-7", width: "w-16" },
+        { indent: "ps-12", width: "w-20", selected: true },
+        { indent: "ps-7", width: "w-14" },
+        { indent: "ps-2", width: "w-20" },
+      ].map((row, index) => (
+        <div
+          key={index}
+          className={cn(
+            "flex h-6 items-center gap-2 rounded-md",
+            row.indent,
+            row.selected && "bg-accent",
+          )}
+        >
+          <div className="size-3 shrink-0 rounded-xs bg-muted-foreground/40" />
+          <Bar className={row.width} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const step = treeSteps[useTick(active, 900) % treeSteps.length];
+    return (
+      <Inert>
+        <div className="h-36 w-48 rounded-lg border bg-background p-1 shadow-xs">
+          <Tree
+            aria-label="Files"
+            guides
+            paths={treePaths}
+            expanded={step?.expanded}
+            value={step?.value ?? null}
+          />
+        </div>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real Accordion whose open item moves down the list on a loop, so one panel closes as the
 // next opens and both heights animate.
 const accordionItems = [
@@ -2388,6 +2440,7 @@ export const previews = {
   pagination,
   "navigation-menu": navigationMenu,
   stepper,
+  tree,
   accordion,
   "scroll-area": scrollArea,
   avatar,

@@ -50,6 +50,7 @@ import { ToggleDemo } from "./demos/toggle";
 import { TokenInputDemo } from "./demos/token-input";
 import { ToolbarDemo } from "./demos/toolbar";
 import { TooltipDemo } from "./demos/tooltip";
+import { TreeDemo } from "./demos/tree";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
 import { type Preview, previews } from "./previews";
 
@@ -168,6 +169,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "pagination", Demo: PaginationDemo },
       { slug: "navigation-menu", Demo: NavigationMenuDemo },
       { slug: "stepper", Demo: StepperDemo },
+      { slug: "tree", Demo: TreeDemo },
     ],
   },
   {
