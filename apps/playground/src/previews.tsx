@@ -150,6 +150,7 @@ import {
   SegmentedControlItem,
   Select,
   Separator,
+  Skeleton,
   Slider,
   Stepper,
   StepperIndicator,
@@ -1498,6 +1499,55 @@ const separator: Preview = {
       </div>
     </Inert>
   ),
+};
+
+// Live: a card's skeletons give way to the person they stood for, then come back.
+const skeleton: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-3 rounded-lg border bg-card p-4 shadow-xs">
+      <div className="flex items-center gap-3">
+        <div className="size-8 shrink-0 rounded-full bg-muted-foreground/25" />
+        <div className="flex flex-col gap-2">
+          <Bar className="w-20" />
+          <Bar className="w-14" />
+        </div>
+      </div>
+      <Bar className="w-full" />
+      <Bar className="w-2/3" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    const loaded = useTick(active, 1600) % 2 === 1;
+    return (
+      <Inert>
+        <div className="flex w-48 flex-col gap-3 rounded-lg border bg-card p-4 text-xs shadow-xs">
+          <div className="flex items-center gap-3">
+            {loaded ? (
+              <Avatar>
+                <AvatarFallback>AL</AvatarFallback>
+              </Avatar>
+            ) : (
+              <Skeleton shape="circle" className="size-8 shrink-0" />
+            )}
+            <div className="flex flex-col">
+              {loaded ? (
+                <>
+                  <span className="font-medium">Ada Lovelace</span>
+                  <span className="text-muted-foreground">Owner</span>
+                </>
+              ) : (
+                <>
+                  <Skeleton className="my-0.5 h-3 w-20" />
+                  <Skeleton className="my-0.5 h-3 w-14" />
+                </>
+              )}
+            </div>
+          </div>
+          {loaded ? <span>Joined in March 2026</span> : <Skeleton className="my-0.5 h-3 w-full" />}
+        </div>
+      </Inert>
+    );
+  },
 };
 
 // Live: "Thanks @ko" types out in a single-line field while the suggestions below the @ narrow to
@@ -3001,6 +3051,7 @@ export const previews = {
   empty,
   collapsible,
   separator,
+  skeleton,
   kbd,
   tabs,
   pagination,

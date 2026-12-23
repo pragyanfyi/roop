@@ -48,6 +48,7 @@ import { ScrollAreaDemo } from "./demos/scroll-area";
 import { SegmentedControlDemo } from "./demos/segmented-control";
 import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
+import { SkeletonDemo } from "./demos/skeleton";
 import { SliderDemo } from "./demos/slider";
 import { StepperDemo } from "./demos/stepper";
 import { SwitchDemo } from "./demos/switch";
@@ -204,6 +205,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Feedback",
     pages: [
       { slug: "progress", Demo: ProgressDemo },
+      { slug: "skeleton", Demo: SkeletonDemo },
       { slug: "meter", Demo: MeterDemo },
     ],
   },

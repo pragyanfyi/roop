@@ -926,6 +926,7 @@ export {
   type SelectValueProps,
 } from "./components/select";
 export { Separator, type SeparatorProps } from "./components/separator";
+export { Skeleton, type SkeletonProps } from "./components/skeleton";
 export {
   Slider,
   SliderControl,
