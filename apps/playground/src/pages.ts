@@ -6,6 +6,7 @@ import { AutocompleteDemo } from "./demos/autocomplete";
 import { AvatarDemo } from "./demos/avatar";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
+import { CalendarDemo } from "./demos/calendar";
 import { CardDemo } from "./demos/card";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
@@ -111,6 +112,7 @@ const entries: { title: string; pages: Entry[] }[] = [
   {
     title: "Selection",
     pages: [
+      { slug: "calendar", Demo: CalendarDemo },
       { slug: "checkbox", Demo: CheckboxDemo },
       {
         slug: "choice-card",

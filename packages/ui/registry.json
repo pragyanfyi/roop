@@ -523,11 +523,30 @@
       "registryDependencies": [
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
-        "https://roop.dev/r/button.json"
+        "https://roop.dev/r/button.json",
+        "https://roop.dev/r/calendar.json"
       ],
       "files": [
         {
           "path": "src/components/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "Months of days to pick one, several or a range from, with bounds, unavailable days, month and year selects, locales, full keyboard support, controlled or uncontrolled.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/calendar.tsx",
           "type": "registry:ui"
         }
       ]

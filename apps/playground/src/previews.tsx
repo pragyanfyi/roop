@@ -13,6 +13,7 @@ import {
   AvatarGroupCount,
   Button,
   ButtonGroup,
+  Calendar,
   Card,
   CardDescription,
   CardFooter,
@@ -683,6 +684,52 @@ const timeInput: Preview = {
     return (
       <Inert>
         <TimeInput aria-label="Start time" locale="en-US" hourCycle={12} value={value} />
+      </Inert>
+    );
+  },
+};
+
+// The top of a month: the box runs past the card's bottom edge. Live, a real Calendar, inert, whose
+// range grows a day at a time over two weeks and starts over.
+const calendar: Preview = {
+  Sketch: () => (
+    <div className="h-44 w-56 overflow-hidden px-2 pt-4">
+      <div className="flex h-48 flex-col gap-3 rounded-lg border bg-background p-3">
+        <div className="flex items-center justify-between">
+          <Bar className="w-2" />
+          <Bar className="w-16" />
+          <Bar className="w-2" />
+        </div>
+        <div className="grid grid-cols-7 justify-items-center gap-y-3">
+          {Array.from({ length: 28 }, (_, day) => (
+            <div
+              key={day}
+              className={cn(
+                "size-4 rounded-xs bg-muted-foreground/25",
+                day < 4 && "invisible",
+                (day === 9 || day === 12) && "bg-primary",
+                (day === 10 || day === 11) && "bg-primary/25",
+              )}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const end = String(8 + (useTick(active, 500) % 8)).padStart(2, "0");
+    return (
+      <Inert>
+        <div className="h-44 w-56 overflow-hidden ps-2 pt-4">
+          <div className="w-max origin-top-left scale-75 rounded-lg border bg-background p-3">
+            <Calendar
+              locale="en-US"
+              mode="range"
+              today="2026-10-01"
+              value={["2026-10-06", `2026-10-${end}`]}
+            />
+          </div>
+        </div>
       </Inert>
     );
   },
@@ -2358,6 +2405,7 @@ export const previews = {
   "time-input": timeInput,
   "token-input": tokenInput,
   "trigger-menu": triggerMenu,
+  calendar,
   checkbox,
   "choice-card": choiceCard,
   "color-picker": colorPicker,
