@@ -813,6 +813,26 @@ export {
 } from "./components/radio-group";
 export { Rating, RatingItem, type RatingItemProps, type RatingProps } from "./components/rating";
 export {
+  createResizableController,
+  Resizable,
+  type ResizableChangeOptions,
+  type ResizableController,
+  ResizableHandle,
+  type ResizableHandleProps,
+  type ResizableHandleState,
+  type ResizableLayoutChangeDetails,
+  type ResizableLayoutChangeReason,
+  type ResizableLayoutCommitDetails,
+  ResizablePanel,
+  type ResizablePanelProps,
+  type ResizablePanelState,
+  type ResizableProps,
+  type ResizableSize,
+  type ResizableState,
+  type ResizableStorage,
+  resizableStorageKey,
+} from "./components/resizable";
+export {
   createScrollAreaController,
   ScrollArea,
   ScrollAreaContent,

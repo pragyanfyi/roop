@@ -125,6 +125,9 @@ import {
   RadioGroup,
   RadioGroupItem,
   Rating,
+  Resizable,
+  ResizableHandle,
+  ResizablePanel,
   Toggle as RoopToggle,
   ScrollArea,
   ScrollAreaContent,
@@ -2435,6 +2438,64 @@ const scrollArea: Preview = {
   },
 };
 
+// Live: a real Resizable whose lines move on a loop: the sidebar widens, then the terminal grows.
+const resizableLayouts = [
+  { files: 35, editor: 60 },
+  { files: 50, editor: 60 },
+  { files: 50, editor: 35 },
+  { files: 35, editor: 35 },
+] as const;
+
+const resizable: Preview = {
+  Sketch: () => (
+    <div className="flex h-32 w-56 overflow-hidden rounded-lg border bg-background shadow-xs">
+      <div className="flex w-20 flex-col gap-2 p-3">
+        <Bar className="w-10" />
+        <Bar className="w-12" />
+        <Bar className="w-8" />
+      </div>
+      <div className="relative w-px bg-border">
+        <div className="absolute top-1/2 left-1/2 h-6 w-2.5 -translate-1/2 rounded-xs border bg-background" />
+      </div>
+      <div className="flex flex-1 flex-col divide-y">
+        <div className="flex-1 p-3">
+          <Bar className="w-16" />
+        </div>
+        <div className="h-12 p-3">
+          <Bar className="w-10" />
+        </div>
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const tick = useTick(active, 900);
+    const { files, editor } = resizableLayouts[tick % 4] ?? resizableLayouts[0];
+    return (
+      <Inert>
+        <div className="h-32 w-56 overflow-hidden rounded-lg border bg-background text-xs shadow-xs">
+          <Resizable layout={[files, 100 - files]}>
+            <ResizablePanel>
+              <div className="p-3">Files</div>
+            </ResizablePanel>
+            <ResizableHandle grip aria-label="Resize files" />
+            <ResizablePanel>
+              <Resizable orientation="vertical" layout={[editor, 100 - editor]}>
+                <ResizablePanel>
+                  <div className="p-3">Editor</div>
+                </ResizablePanel>
+                <ResizableHandle aria-label="Resize editor" />
+                <ResizablePanel>
+                  <div className="p-3">Terminal</div>
+                </ResizablePanel>
+              </Resizable>
+            </ResizablePanel>
+          </Resizable>
+        </div>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real AvatarGroup on a loop, where one more member joins at a time and the count of the
 // rest goes down.
 const avatarMembers = ["CN", "AL", "GH", "MK", "JS"] as const;
@@ -2634,6 +2695,7 @@ export const previews = {
   stepper,
   accordion,
   "scroll-area": scrollArea,
+  resizable,
   avatar,
   carousel,
   progress,

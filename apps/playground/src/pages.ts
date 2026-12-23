@@ -40,6 +40,7 @@ import { PreferencesDemo } from "./demos/preferences";
 import { ProgressDemo } from "./demos/progress";
 import { RadioGroupDemo } from "./demos/radio-group";
 import { RatingDemo } from "./demos/rating";
+import { ResizableDemo } from "./demos/resizable";
 import { ScrollAreaDemo } from "./demos/scroll-area";
 import { SegmentedControlDemo } from "./demos/segmented-control";
 import { SelectDemo } from "./demos/select";
@@ -168,6 +169,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "kbd", Demo: KbdDemo },
       { slug: "accordion", Demo: AccordionDemo },
       { slug: "scroll-area", Demo: ScrollAreaDemo },
+      { slug: "resizable", Demo: ResizableDemo },
     ],
   },
   {
