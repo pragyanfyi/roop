@@ -1152,6 +1152,19 @@
       ]
     },
     {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "A turning arc that says something is loading, in the text color around it, that fades in place with reduced motion.",
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "waterfall",
       "type": "registry:ui",
       "title": "Waterfall",

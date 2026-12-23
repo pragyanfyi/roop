@@ -47,6 +47,7 @@ import { SegmentedControlDemo } from "./demos/segmented-control";
 import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
 import { SliderDemo } from "./demos/slider";
+import { SpinnerDemo } from "./demos/spinner";
 import { StepperDemo } from "./demos/stepper";
 import { SwitchDemo } from "./demos/switch";
 import { TabsDemo } from "./demos/tabs";
@@ -201,6 +202,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "progress", Demo: ProgressDemo },
       { slug: "meter", Demo: MeterDemo },
+      { slug: "spinner", Demo: SpinnerDemo },
     ],
   },
 ];
