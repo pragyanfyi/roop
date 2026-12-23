@@ -59,6 +59,7 @@ import { ToolbarDemo } from "./demos/toolbar";
 import { TooltipDemo } from "./demos/tooltip";
 import { TreeDemo } from "./demos/tree";
 import { TriggerMenuDemo } from "./demos/trigger-menu";
+import { WaterfallDemo } from "./demos/waterfall";
 import { type Preview, previews } from "./previews";
 
 // Every playground page, by group. The home page shows the groups in this order, and a page's
@@ -190,6 +191,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "avatar", Demo: AvatarDemo },
       { slug: "carousel", Demo: CarouselDemo },
       { slug: "timeline", Demo: TimelineDemo },
+      { slug: "waterfall", Demo: WaterfallDemo },
     ],
   },
   {
