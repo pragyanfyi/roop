@@ -416,6 +416,45 @@
   }
 }
 
+/* Code Block: the parts classes can't express. `code-block-numbered` lays numbered lines on two
+   columns, so the gutter is as wide as the longest number, and starts the count from the
+   `--code-block-start` CodeBlockContent sets. `code-block-number` counts and prints one line's
+   number; being generated content, it's left out of a copied selection. `code-block-added` and
+   `code-block-removed` print a diff's markers in the line's padding. The code-block item in
+   registry.json carries a copy of these blocks; registry.test.ts keeps them in sync. */
+@utility code-block-numbered {
+  grid-template-columns: auto minmax(0, 1fr);
+  counter-reset: code-block-line var(--code-block-start, 0);
+}
+
+@utility code-block-number {
+  counter-increment: code-block-line;
+
+  &::before {
+    content: counter(code-block-line);
+  }
+}
+
+@utility code-block-added {
+  &::after {
+    content: "+";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: --spacing(1);
+    color: var(--color-muted-foreground);
+  }
+}
+
+@utility code-block-removed {
+  &::after {
+    content: "−";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: --spacing(1);
+    color: var(--color-destructive);
+  }
+}
+
 /* Toast stack: lays a ToastRegion's toasts out from the variables ui-sdk sets on them. The list is
    as tall as the front toast, or the whole stack while expanded, and takes the pointer while the
    region around it lets clicks through to the page. Collapsed, every toast is as tall as the front
