@@ -1169,6 +1169,40 @@
       }
     },
     {
+      "name": "tree",
+      "type": "registry:ui",
+      "title": "Tree",
+      "description": "Nested items that expand and collapse, like a file explorer, with single or multiple selection, checkboxes, icons, links, guide lines, disabled items, children that load on demand and virtualized rows.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/tree.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility tree-indent": {
+          "padding-inline-start": "calc(--spacing(2) + (var(--tree-level, 1) - 1) * --spacing(4))"
+        },
+        "@utility tree-guides": {
+          "&::before": {
+            "--tree-guide": "var(--color-border) 0 1px, transparent 1px --spacing(4)",
+            "content": "\"\"",
+            "position": "absolute",
+            "inset-block": "0",
+            "inset-inline-start": "--spacing(4)",
+            "width": "calc((var(--tree-level, 1) - 1) * --spacing(4))",
+            "background-image": "repeating-linear-gradient(to right, var(--tree-guide))",
+            "pointer-events": "none"
+          },
+          "&:dir(rtl)::before": {
+            "background-image": "repeating-linear-gradient(to left, var(--tree-guide))"
+          }
+        }
+      }
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
