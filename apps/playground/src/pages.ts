@@ -11,6 +11,7 @@ import { CardDemo } from "./demos/card";
 import { CarouselDemo } from "./demos/carousel";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
+import { CodeBlockDemo } from "./demos/code-block";
 import { CollapsibleDemo } from "./demos/collapsible";
 import { ColorPickerDemo } from "./demos/color-picker";
 import { ComboboxDemo } from "./demos/combobox";
@@ -190,6 +191,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "avatar", Demo: AvatarDemo },
       { slug: "carousel", Demo: CarouselDemo },
+      { slug: "code-block", Demo: CodeBlockDemo },
       { slug: "timeline", Demo: TimelineDemo },
       { slug: "waterfall", Demo: WaterfallDemo },
     ],

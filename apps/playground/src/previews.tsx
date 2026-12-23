@@ -25,6 +25,11 @@ import {
   CarouselItem,
   CarouselViewport,
   Checkbox,
+  CodeBlock,
+  CodeBlockContent,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
@@ -173,6 +178,7 @@ import {
   Tree,
   TriggerMenu,
   TriggerMenuInput,
+  useHighlightedCode,
   Waterfall,
   WaterfallAxis,
   WaterfallBar,
@@ -2650,6 +2656,45 @@ const carousel: Preview = {
   },
 };
 
+// Live: a real CodeBlock whose code streams in and starts over, highlighted as it arrives.
+const codeBlockLines = [
+  'import { Button } from "@/ui";',
+  "",
+  "export function Save() {",
+  "  return <Button>Save</Button>;",
+  "}",
+];
+
+const codeBlock: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 flex-col gap-3 rounded-lg border bg-background p-4 shadow-xs">
+      <Bar className="w-32 bg-muted-foreground/40" />
+      <Bar className="w-20" />
+      <Bar className="ms-4 w-28" />
+      <Bar className="ms-4 w-16 bg-muted-foreground/40" />
+      <Bar className="w-6" />
+    </div>
+  ),
+  Live: ({ active }) => {
+    const shown = 1 + (useTick(active, 500) % codeBlockLines.length);
+    const lines = useHighlightedCode(codeBlockLines.slice(0, shown).join("\n"), "tsx");
+    return (
+      <Inert>
+        <CodeBlock size="sm" className="h-40 w-64">
+          <CodeBlockHeader>
+            <CodeBlockTitle>save.tsx</CodeBlockTitle>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {lines.map((line, index) => (
+              <CodeBlockLine key={index}>{line}</CodeBlockLine>
+            ))}
+          </CodeBlockContent>
+        </CodeBlock>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real Timeline of an order, whose current event moves down the line and starts over.
 const timelineEvents = ["Order placed", "Shipped", "Delivered"] as const;
 
@@ -2887,6 +2932,7 @@ export const previews = {
   resizable,
   avatar,
   carousel,
+  "code-block": codeBlock,
   timeline,
   waterfall,
   progress,

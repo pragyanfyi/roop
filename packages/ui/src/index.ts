@@ -201,6 +201,26 @@ export {
   type CheckboxProps,
 } from "./components/checkbox";
 export {
+  CodeBlock,
+  CodeBlockActions,
+  type CodeBlockActionsProps,
+  CodeBlockContent,
+  type CodeBlockContentProps,
+  CodeBlockCopyButton,
+  type CodeBlockCopyButtonProps,
+  CodeBlockFooter,
+  type CodeBlockFooterProps,
+  CodeBlockHeader,
+  type CodeBlockHeaderProps,
+  CodeBlockLine,
+  type CodeBlockLineProps,
+  type CodeBlockProps,
+  CodeBlockTitle,
+  type CodeBlockTitleProps,
+  codeBlockLineVariants,
+  codeBlockVariants,
+} from "./components/code-block";
+export {
   Collapsible,
   type CollapsibleController,
   type CollapsibleOpenChangeReason,
@@ -1215,4 +1235,6 @@ export {
   type WaterfallValueChangeReason,
   waterfallBarVariants,
 } from "./components/waterfall";
+export { useHighlightedCode } from "./hooks/use-highlighted-code";
+export { highlightCode, loadHighlighter } from "./lib/highlighter";
 export { cn } from "./lib/utils";

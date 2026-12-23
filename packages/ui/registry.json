@@ -1339,6 +1339,74 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "description": "Code, terminal output and diffs, with syntax highlighting, a header, line numbers, highlighted lines, wrapping and a copy button.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json",
+        "https://roop.dev/r/use-highlighted-code.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility code-block-numbered": {
+          "grid-template-columns": "auto minmax(0, 1fr)",
+          "counter-reset": "code-block-line var(--code-block-start, 0)"
+        },
+        "@utility code-block-number": {
+          "counter-increment": "code-block-line",
+          "&::before": {
+            "content": "counter(code-block-line)"
+          }
+        },
+        "@utility code-block-added": {
+          "&::after": {
+            "content": "\"+\"",
+            "position": "absolute",
+            "inset-block-start": "0",
+            "inset-inline-start": "--spacing(1)",
+            "color": "var(--color-muted-foreground)"
+          }
+        },
+        "@utility code-block-removed": {
+          "&::after": {
+            "content": "\"−\"",
+            "position": "absolute",
+            "inset-block-start": "0",
+            "inset-inline-start": "--spacing(1)",
+            "color": "var(--color-destructive)"
+          }
+        }
+      }
+    },
+    {
+      "name": "use-highlighted-code",
+      "type": "registry:hook",
+      "title": "useHighlightedCode",
+      "description": "Syntax highlighting for Code Block with Shiki: a hook for the browser that keeps up with streaming code, and highlightCode for the server.",
+      "dependencies": ["shiki@^4.6.1"],
+      "files": [
+        {
+          "path": "src/hooks/use-highlighted-code.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-highlighted-code.ts"
+        },
+        {
+          "path": "src/lib/highlighter.tsx",
+          "type": "registry:lib",
+          "target": "@lib/highlighter.tsx"
+        }
+      ]
     }
   ]
 }
