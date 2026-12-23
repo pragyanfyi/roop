@@ -51,6 +51,7 @@ import { SwitchDemo } from "./demos/switch";
 import { TabsDemo } from "./demos/tabs";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
+import { TimelineDemo } from "./demos/timeline";
 import { ToastDemo } from "./demos/toast";
 import { ToggleDemo } from "./demos/toggle";
 import { TokenInputDemo } from "./demos/token-input";
@@ -188,6 +189,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     pages: [
       { slug: "avatar", Demo: AvatarDemo },
       { slug: "carousel", Demo: CarouselDemo },
+      { slug: "timeline", Demo: TimelineDemo },
     ],
   },
   {

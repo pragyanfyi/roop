@@ -1095,6 +1095,20 @@
       ]
     },
     {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "Dated events in order, like an activity feed or an order's history, with dot, icon or avatar markers, event status, groups by date, vertical or horizontal, and a feed that loads more on scroll.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/timeline.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
