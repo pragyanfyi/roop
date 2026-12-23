@@ -37,6 +37,7 @@ import {
   CommandItemText,
   CommandList,
   cn,
+  createPreference,
   createScrollAreaController,
   DateInput,
   DatePicker,
@@ -101,6 +102,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
+  Preferences,
   Progress,
   ProgressIndicator,
   ProgressLabel,
@@ -1134,6 +1136,57 @@ const label: Preview = {
           <Checkbox checked={checked} />
           Accept the terms
         </Label>
+      </Inert>
+    );
+  },
+};
+
+// Live: a real preference, saved nowhere, that flips between two densities. The rows and the
+// control both follow it: the rows by the attribute, in CSS.
+const densities = ["comfortable", "compact"] as const;
+const previewDensity = createPreference({
+  values: densities,
+  defaultValue: "comfortable",
+  attribute: "data-density",
+});
+
+const preferences: Preview = {
+  Sketch: () => (
+    <div className="flex w-52 flex-col gap-3 rounded-lg border bg-background p-3 shadow-xs">
+      {[true, false, true].map((on, index) => (
+        <div key={index} className="flex items-center justify-between">
+          <Bar className={index === 1 ? "w-24" : "w-16"} />
+          <Toggle on={on} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const density = densities[useTick(active, 1200) % densities.length] ?? "comfortable";
+    useEffect(() => {
+      previewDensity.set(density);
+    }, [density]);
+    return (
+      <Inert>
+        <Preferences preferences={[previewDensity]}>
+          <SegmentedControl aria-label="Density" size="sm" value={density}>
+            <SegmentedControlIndicator />
+            <SegmentedControlItem value="comfortable">Comfortable</SegmentedControlItem>
+            <SegmentedControlItem value="compact">Compact</SegmentedControlItem>
+          </SegmentedControl>
+          <div className="h-24">
+            <ul className="w-52 divide-y rounded-lg border bg-background text-xs">
+              {["Roadmap.pdf", "Checklist.md", "Photos.zip"].map((file) => (
+                <li
+                  key={file}
+                  className="px-3 py-2 transition-all duration-(--duration-normal) in-data-[density=compact]:py-0.5"
+                >
+                  {file}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Preferences>
       </Inert>
     );
   },
@@ -2380,6 +2433,7 @@ export const previews = {
   menubar,
   field,
   label,
+  preferences,
   card,
   collapsible,
   separator,

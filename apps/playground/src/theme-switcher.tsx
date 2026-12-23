@@ -1,6 +1,6 @@
-import { Button, Input, Label } from "@roop/ui";
+import { Button, type ColorSchemeValue, Input, Label, usePreference } from "@roop/ui";
 import { type FormEvent, useEffect, useState } from "react";
-import { type ColorScheme, useColorScheme } from "./color-scheme";
+import { colorScheme } from "./color-scheme";
 import saved from "./themes.json";
 
 // A theme as a shadcn project ends up with it: the variables `shadcn apply --preset` or a tweakcn
@@ -86,7 +86,7 @@ function applyTheme(theme: Theme | undefined) {
 }
 
 // The theme lives in the URL (`?theme=tweakcn-catppuccin`, or `?url=<name or URL>`), so a link
-// reproduces it. Light or dark is the viewer's own choice, saved by useColorScheme.
+// reproduces it. Light or dark is the viewer's own choice, saved by `colorScheme`.
 function readUrl() {
   const params = new URLSearchParams(window.location.search);
   return {
@@ -100,13 +100,15 @@ function writeUrl(id: string, url: string) {
   if (id === "url") params.set("url", url);
   else if (id !== DEFAULT_ID) params.set("theme", id);
   const search = params.toString();
-  window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
+  // Keep the hash, which says what page is open, so a reload stays on it.
+  const path = search ? `?${search}` : window.location.pathname;
+  window.history.replaceState(null, "", path + window.location.hash);
 }
 
 export function ThemeSwitcher() {
   const [initial] = useState(readUrl);
   const [id, setId] = useState(initial.url ? "url" : initial.id);
-  const [colorScheme, setColorScheme] = useColorScheme();
+  const { value: scheme } = usePreference(colorScheme);
   const [url, setUrl] = useState(initial.url);
   const [loaded, setLoaded] = useState<Theme>();
   const [error, setError] = useState<string>();
@@ -183,8 +185,8 @@ export function ThemeSwitcher() {
         <Label htmlFor="playground-color-scheme">Mode</Label>
         <select
           id="playground-color-scheme"
-          value={colorScheme}
-          onChange={(event) => setColorScheme(event.target.value as ColorScheme)}
+          value={scheme}
+          onChange={(event) => colorScheme.set(event.target.value as ColorSchemeValue)}
           className="h-9 rounded-md border border-input bg-background px-2 text-sm"
         >
           <option value="system">System</option>
