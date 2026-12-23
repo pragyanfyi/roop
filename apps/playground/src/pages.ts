@@ -26,6 +26,7 @@ import { ImageCropperDemo } from "./demos/image-cropper";
 import { InputDemo } from "./demos/input";
 import { KbdDemo } from "./demos/kbd";
 import { LabelDemo } from "./demos/label";
+import { ListboxDemo } from "./demos/listbox";
 import { MenuDemo } from "./demos/menu";
 import { MenubarDemo } from "./demos/menubar";
 import { MeterDemo } from "./demos/meter";
@@ -126,6 +127,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       },
       { slug: "color-picker", Demo: ColorPickerDemo },
       { slug: "combobox", Demo: ComboboxDemo },
+      { slug: "listbox", Demo: ListboxDemo },
       { slug: "radio-group", Demo: RadioGroupDemo },
       { slug: "rating", Demo: RatingDemo },
       { slug: "segmented-control", Demo: SegmentedControlDemo },

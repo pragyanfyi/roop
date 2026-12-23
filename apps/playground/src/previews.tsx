@@ -79,6 +79,7 @@ import {
   Kbd,
   KbdGroup,
   Label,
+  Listbox,
   Menu,
   Menubar,
   MenubarTrigger,
@@ -959,6 +960,43 @@ const combobox: Preview = {
             <ComboboxTrigger />
           </ComboboxInputGroup>
         </Combobox>
+      </Inert>
+    );
+  },
+};
+
+// Live: a real Listbox, inert, whose selection steps down the options and starts over.
+const listbox: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col gap-1 rounded-lg border bg-background p-1 shadow-xs">
+      {(["w-20", "w-24", "w-14", "w-16"] as const).map((width, index) => (
+        <div
+          key={width}
+          className={cn("flex h-7 items-center rounded-md px-2", index === 1 && "bg-accent")}
+        >
+          <Bar className={width} />
+          {index === 1 && (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              className="ms-auto size-4 text-muted-foreground/60"
+            >
+              <title>Selected</title>
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          )}
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const fruits = ["Apple", "Banana", "Blueberry", "Grapes"];
+    const value = fruits[useTick(active, 900) % fruits.length];
+    return (
+      <Inert>
+        <Listbox aria-label="Fruit" items={fruits} value={value} className="w-48" />
       </Inert>
     );
   },
@@ -2566,6 +2604,7 @@ export const previews = {
   "choice-card": choiceCard,
   "color-picker": colorPicker,
   combobox,
+  listbox,
   "radio-group": radioGroup,
   rating,
   "segmented-control": segmentedControl,
