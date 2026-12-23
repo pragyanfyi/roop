@@ -154,6 +154,11 @@ import {
   TabsTab,
   Textarea,
   TimeInput,
+  Timeline,
+  TimelineConnector,
+  TimelineItem,
+  TimelineMarker,
+  TimelineTitle,
   ToggleGroup,
   TokenInput,
   TokenInputEditor,
@@ -2636,6 +2641,58 @@ const carousel: Preview = {
   },
 };
 
+// Live: a real Timeline of an order, whose current event moves down the line and starts over.
+const timelineEvents = ["Order placed", "Shipped", "Delivered"] as const;
+
+const timeline: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col gap-4">
+      {["w-20", "w-14", "w-16"].map((width, index) => (
+        <div key={width} className="relative flex gap-3">
+          <div
+            className={cn(
+              "mt-0.5 size-3 rounded-full border-2 bg-background",
+              index === 0 && "border-primary bg-primary",
+              index === 1 && "border-primary",
+            )}
+          />
+          <div className="flex flex-col gap-2 pt-1">
+            <Bar className={cn(width, index < 2 && "bg-muted-foreground/40")} />
+            <Bar className="w-10" />
+          </div>
+          {index < 2 && (
+            <div
+              className={cn(
+                "absolute start-1.25 top-5 -bottom-3 w-0.5 bg-border",
+                index === 0 && "bg-primary",
+              )}
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const current = (useTick(active, 900) + 1) % timelineEvents.length;
+    return (
+      <Inert>
+        <Timeline aria-label="Order status">
+          {timelineEvents.map((event, index) => (
+            <TimelineItem
+              key={event}
+              status={index < current ? "complete" : index === current ? "current" : "upcoming"}
+            >
+              <TimelineMarker />
+              <TimelineConnector />
+              <TimelineTitle>{event}</TimelineTitle>
+            </TimelineItem>
+          ))}
+        </Timeline>
+      </Inert>
+    );
+  },
+};
+
 const progress: Preview = {
   Sketch: () => (
     <div className="flex w-48 flex-col gap-2">
@@ -2751,6 +2808,7 @@ export const previews = {
   resizable,
   avatar,
   carousel,
+  timeline,
   progress,
   meter,
 } satisfies Record<string, Preview>;
