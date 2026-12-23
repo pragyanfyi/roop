@@ -13,7 +13,7 @@ import {
   ImageCropperZoom as ImageCropperZoomPrimitive,
 } from "@ui-sdk/react/image-cropper";
 import type { VariantProps } from "class-variance-authority";
-import type * as React from "react";
+import * as React from "react";
 import { buttonVariants } from "#/components/button";
 import { cn } from "#/lib/utils";
 
@@ -57,9 +57,32 @@ type ImageCropperViewportProps = Omit<
 // ImageCropperHandles. It keeps one size, so turning the image doesn't move the controls below it,
 // and the image fits inside its padding. Size it with `className`; once the image loads,
 // `h-auto aspect-(--image-cropper-aspect-ratio)` makes it follow the image's own shape.
-function ImageCropperViewport({ className, ...props }: ImageCropperViewportProps) {
+function ImageCropperViewport({ className, ref, ...props }: ImageCropperViewportProps) {
+  const viewport = React.useRef<HTMLDivElement>(null);
+
+  // WORKAROUND for a ui-sdk bug (0.1.0-beta.26): https://github.com/vercel-labs/ui/issues/2451
+  // Escape during a pan in `mode="frame"` should only cancel the pan, but ui-sdk doesn't mark the
+  // key as handled, so a Dialog around the cropper closes too. Marking it here, before the Dialog
+  // sees it, keeps the Dialog open. It must not stop the event, because ui-sdk still needs it to
+  // put the crop back.
+  // TODO: once roop is on a ui-sdk release that fixes the issue, delete this effect, the `viewport`
+  // ref and useImperativeHandle, and pass `ref` through with the other props again. Keep the test.
+  React.useEffect(() => {
+    const view = viewport.current?.ownerDocument.defaultView;
+    if (!view) return;
+    const markHandled = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && viewport.current?.hasAttribute("data-dragging")) {
+        event.preventDefault();
+      }
+    };
+    view.addEventListener("keydown", markHandled, true);
+    return () => view.removeEventListener("keydown", markHandled, true);
+  }, []);
+  React.useImperativeHandle(ref, () => viewport.current as HTMLDivElement, []);
+
   return (
     <ImageCropperViewportPrimitive
+      ref={viewport}
       className={cn(
         "h-80 w-full rounded-lg bg-muted p-4",
         "data-loading:animate-pulse",
