@@ -941,6 +941,7 @@ export {
   SliderValue,
   type SliderValueProps,
 } from "./components/slider";
+export { Spinner, type SpinnerProps } from "./components/spinner";
 export {
   createStepperController,
   Stepper,

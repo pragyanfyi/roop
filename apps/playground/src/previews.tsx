@@ -152,6 +152,7 @@ import {
   Separator,
   Skeleton,
   Slider,
+  Spinner,
   Stepper,
   StepperIndicator,
   StepperItem,
@@ -2934,6 +2935,22 @@ const meter: Preview = {
   },
 };
 
+const spinner: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-center gap-3">
+      <div className="size-8 rounded-full border-4 border-muted-foreground/25 border-t-primary" />
+      <Bar className="w-16" />
+    </div>
+  ),
+  // The spinner turns by itself, so there's nothing to step through.
+  Live: () => (
+    <Inert>
+      <Spinner className="size-8" />
+      <span className="text-sm text-muted-foreground">Loading…</span>
+    </Inert>
+  ),
+};
+
 const waterfallSpans: WaterfallData = [
   {
     value: "checkout",
@@ -3069,4 +3086,5 @@ export const previews = {
   waterfall,
   progress,
   meter,
+  spinner,
 } satisfies Record<string, Preview>;

@@ -50,6 +50,7 @@ import { SelectDemo } from "./demos/select";
 import { SeparatorDemo } from "./demos/separator";
 import { SkeletonDemo } from "./demos/skeleton";
 import { SliderDemo } from "./demos/slider";
+import { SpinnerDemo } from "./demos/spinner";
 import { StepperDemo } from "./demos/stepper";
 import { SwitchDemo } from "./demos/switch";
 import { TabsDemo } from "./demos/tabs";
@@ -207,6 +208,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "progress", Demo: ProgressDemo },
       { slug: "skeleton", Demo: SkeletonDemo },
       { slug: "meter", Demo: MeterDemo },
+      { slug: "spinner", Demo: SpinnerDemo },
     ],
   },
 ];
