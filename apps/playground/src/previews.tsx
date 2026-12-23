@@ -60,6 +60,11 @@ import {
   DialogHeader,
   DialogTitle,
   DrawerTrigger,
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
   Field,
   FieldContent,
   FieldDescription,
@@ -1375,6 +1380,46 @@ const card: Preview = {
           <Button size="sm">Invite</Button>
         </CardFooter>
       </Card>
+    </Inert>
+  ),
+};
+
+// The home-page card's preview area is muted, like the icon's tile, so both sit on the background
+// color to keep the tile visible.
+const empty: Preview = {
+  Sketch: () => (
+    <div className="flex w-48 flex-col items-center gap-2 rounded-xl border border-dashed bg-background px-4 py-5">
+      <div className="mb-1 grid size-8 place-items-center rounded-lg bg-muted">
+        <div className="size-3.5 rounded-xs bg-muted-foreground/40" />
+      </div>
+      <div className="h-2 w-16 rounded-full bg-foreground/50" />
+      <Bar className="w-28" />
+      <div className="mt-1 h-6 w-14 rounded-md bg-primary" />
+    </div>
+  ),
+  Live: () => (
+    <Inert>
+      <div className="flex w-56 rounded-xl bg-background">
+        <Empty bordered>
+          <EmptyHeader>
+            <EmptyMedia variant="icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={2}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <title>Folder</title>
+                <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+              </svg>
+            </EmptyMedia>
+            <EmptyTitle>No projects yet</EmptyTitle>
+            <EmptyDescription>Create your first one.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      </div>
     </Inert>
   ),
 };
@@ -2919,6 +2964,7 @@ export const previews = {
   label,
   preferences,
   card,
+  empty,
   collapsible,
   separator,
   kbd,

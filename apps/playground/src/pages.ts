@@ -20,6 +20,7 @@ import { DateInputDemo } from "./demos/date-input";
 import { DatePickerDemo } from "./demos/date-picker";
 import { DialogDemo } from "./demos/dialog";
 import { DrawerDemo } from "./demos/drawer";
+import { EmptyDemo } from "./demos/empty";
 import { FieldDemo } from "./demos/field";
 import { FileInputDemo } from "./demos/file-input";
 import { HoverCardDemo } from "./demos/hover-card";
@@ -168,6 +169,7 @@ const entries: { title: string; pages: Entry[] }[] = [
     title: "Layout",
     pages: [
       { slug: "card", Demo: CardDemo },
+      { slug: "empty", Demo: EmptyDemo },
       { slug: "collapsible", Demo: CollapsibleDemo },
       { slug: "separator", Demo: SeparatorDemo },
       { slug: "kbd", Demo: KbdDemo },
