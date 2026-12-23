@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { settle } from "@ui-sdk/core/testing";
 import * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { Dialog, DialogContent, DialogTitle } from "./dialog";
 import {
   createImageCropperController,
   type ImageCrop,
@@ -235,6 +236,55 @@ describe("ImageCropper", () => {
     expect(button("Flip vertically")).toBeDisabled();
     fireEvent.keyDown(selection(), { key: "ArrowRight" });
     expect(text()).toBe("320 by 160 pixels, at 40, 20");
+  });
+
+  // Guards the workaround in ImageCropperViewport for https://github.com/vercel-labs/ui/issues/2451.
+  // Keep this test when the workaround goes, to prove ui-sdk's own fix.
+  it.each(["frame", "box"] as const)(
+    "cancels a %s drag on Escape without closing the Dialog around it",
+    async (mode) => {
+      const onOpenChange = vi.fn();
+      render(
+        <Dialog defaultOpen onOpenChange={onOpenChange}>
+          <DialogContent>
+            <DialogTitle>Edit photo</DialogTitle>
+            <Photo mode={mode} defaultCrop={{ x: 100, y: 50, width: 200, height: 100 }} />
+          </DialogContent>
+        </Dialog>,
+      );
+      await load();
+      const start = text();
+      const mouse = { pointerId: 1, pointerType: "mouse", isPrimary: true, button: 0, buttons: 1 };
+      await act(async () => {
+        fireEvent.pointerDown(selection(), { ...mouse, clientX: 200, clientY: 100 });
+        fireEvent.pointerMove(selection(), { ...mouse, clientX: 230, clientY: 100 });
+        await settle();
+      });
+      expect(text()).not.toBe(start);
+
+      fireEvent.keyDown(selection(), { key: "Escape" });
+      await act(settle);
+      expect(onOpenChange).not.toHaveBeenCalled();
+      expect(text()).toBe(start);
+
+      // With no drag to cancel, Escape closes the Dialog as usual.
+      fireEvent.keyDown(selection(), { key: "Escape" });
+      await act(settle);
+      expect(onOpenChange).toHaveBeenCalledWith(
+        false,
+        expect.objectContaining({ reason: "escape-key" }),
+      );
+    },
+  );
+
+  it("passes its ref to the viewport", () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(
+      <ImageCropper aria-label="Photo" src="photo.png">
+        <ImageCropperViewport ref={ref} data-testid="viewport" />
+      </ImageCropper>,
+    );
+    expect(ref.current).toBe(screen.getByTestId("viewport"));
   });
 
   it("takes Button's variant and size, and its own labels", async () => {
