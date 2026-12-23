@@ -18,6 +18,11 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  Carousel,
+  CarouselContent,
+  CarouselIndicatorGroup,
+  CarouselItem,
+  CarouselViewport,
   Checkbox,
   Collapsible,
   CollapsiblePanel,
@@ -2283,6 +2288,56 @@ const avatar: Preview = {
   },
 };
 
+// Live: a real looping Carousel, inert, that moves on to its next slide with the dots following.
+const carouselSlides = [
+  { title: "Dunes", tint: "bg-chart-1" },
+  { title: "Forest", tint: "bg-chart-2" },
+  { title: "Glacier", tint: "bg-chart-3" },
+  { title: "Canyon", tint: "bg-chart-4" },
+];
+
+const carousel: Preview = {
+  Sketch: () => (
+    <div className="flex flex-col items-center gap-3">
+      <div className="flex items-center gap-3">
+        <div className="h-20 w-6 rounded-e-lg border border-s-0 bg-background" />
+        <div className="flex h-24 w-36 flex-col justify-end gap-2 rounded-lg border bg-background p-3 shadow-xs">
+          <Bar className="w-16" />
+          <Bar className="w-10" />
+        </div>
+        <div className="h-20 w-6 rounded-s-lg border border-e-0 bg-background" />
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="size-2 rounded-full bg-muted-foreground/25" />
+        <div className="h-2 w-5 rounded-full bg-primary" />
+        <div className="size-2 rounded-full bg-muted-foreground/25" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const page = (useTick(active, 1100) % carouselSlides.length) + 1;
+    return (
+      <Inert>
+        <Carousel aria-label="Photos" loop page={page} className="w-56">
+          <CarouselViewport>
+            <CarouselContent>
+              {carouselSlides.map((slide) => (
+                <CarouselItem key={slide.title}>
+                  <div className="overflow-hidden rounded-lg border bg-card text-card-foreground shadow-xs">
+                    <div className={cn("h-16", slide.tint)} />
+                    <p className="px-3 py-2 text-sm font-medium">{slide.title}</p>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </CarouselViewport>
+          <CarouselIndicatorGroup />
+        </Carousel>
+      </Inert>
+    );
+  },
+};
+
 const progress: Preview = {
   Sketch: () => (
     <div className="flex w-48 flex-col gap-2">
@@ -2391,6 +2446,7 @@ export const previews = {
   accordion,
   "scroll-area": scrollArea,
   avatar,
+  carousel,
   progress,
   meter,
 } satisfies Record<string, Preview>;

@@ -602,6 +602,24 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:ui",
+      "title": "Carousel",
+      "description": "Slides that page with swipes, drags, arrow keys, previous and next buttons and dots, one or several to a view, horizontal or vertical, with looping, rotation with a pause control, controlled or uncontrolled.",
+      "dependencies": ["@ui-sdk/react@0.1.0-beta.26", "class-variance-authority"],
+      "registryDependencies": [
+        "https://roop.dev/r/theme.json",
+        "https://roop.dev/r/utils.json",
+        "https://roop.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/components/carousel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:ui",
       "title": "Combobox",

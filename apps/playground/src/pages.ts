@@ -7,6 +7,7 @@ import { AvatarDemo } from "./demos/avatar";
 import { ButtonDemo } from "./demos/button";
 import { ButtonGroupDemo } from "./demos/button-group";
 import { CardDemo } from "./demos/card";
+import { CarouselDemo } from "./demos/carousel";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
 import { CollapsibleDemo } from "./demos/collapsible";
@@ -172,7 +173,10 @@ const entries: { title: string; pages: Entry[] }[] = [
   },
   {
     title: "Display",
-    pages: [{ slug: "avatar", Demo: AvatarDemo }],
+    pages: [
+      { slug: "avatar", Demo: AvatarDemo },
+      { slug: "carousel", Demo: CarouselDemo },
+    ],
   },
   {
     title: "Feedback",
