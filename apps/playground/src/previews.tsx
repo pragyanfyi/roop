@@ -4,6 +4,9 @@ import {
   AccordionItem,
   AccordionPanel,
   AccordionTrigger,
+  Alert,
+  AlertDescription,
+  AlertTitle,
   Autocomplete,
   AutocompleteContent,
   AutocompleteInput,
@@ -1712,6 +1715,45 @@ const tooltip: Preview = {
   },
 };
 
+// Live: a real Alert that reports a failed upload, then the retry that worked.
+const alert: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 gap-2 rounded-lg border bg-card p-4 shadow-xs">
+      <div className="size-4 shrink-0 rounded-full bg-muted-foreground/40" />
+      <div className="flex flex-col gap-2 pt-1">
+        <div className="h-2 w-20 rounded-full bg-foreground/50" />
+        <Bar className="w-36" />
+        <Bar className="w-28" />
+      </div>
+    </div>
+  ),
+  Live: ({ active }) => {
+    const uploaded = useTick(active, 1500) % 2 === 1;
+    return (
+      <Inert>
+        <Alert variant={uploaded ? "default" : "destructive"} className="w-64">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <title>{uploaded ? "Done" : "Error"}</title>
+            <circle cx="12" cy="12" r="10" />
+            <path d={uploaded ? "m8 12 3 3 5-6" : "M12 8v4M12 16h.01"} />
+          </svg>
+          <AlertTitle>{uploaded ? "Upload complete" : "Upload failed"}</AlertTitle>
+          <AlertDescription>
+            {uploaded ? "Your photo is ready to share." : "Retrying in a moment."}
+          </AlertDescription>
+        </Alert>
+      </Inert>
+    );
+  },
+};
+
 // Live: a dialog asking "Delete this project?" scales in over a dimmed page, Cancel takes focus,
 // then focus moves to Delete, and it starts over. The real dialog is modal and would make the page
 // inert, so the preview draws it with the content's own tokens around real Buttons.
@@ -3052,6 +3094,7 @@ export const previews = {
   slider,
   switch: switch_,
   tooltip,
+  alert,
   "alert-dialog": alertDialog,
   command,
   drawer,

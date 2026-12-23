@@ -797,6 +797,30 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "A message set into the page, with an icon, title, description and action, in default and destructive variants.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["https://roop.dev/r/theme.json", "https://roop.dev/r/utils.json"],
+      "files": [
+        {
+          "path": "src/components/alert.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@utility alert-layout": {
+          "display": "grid",
+          "grid-template-columns": "auto minmax(40%, 1fr) auto",
+          "grid-template-rows": "auto 1fr",
+          ":where(& > *)": {
+            "grid-column-start": "2"
+          }
+        }
+      }
+    },
+    {
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",

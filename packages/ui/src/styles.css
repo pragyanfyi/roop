@@ -311,6 +311,22 @@
   }
 }
 
+/* Alert: three columns, for the icon, the text and the action. A column with nothing in it closes
+   up, since the gaps are margins on the icon and the action. The text keeps at least 40% of the
+   width, so an action with several buttons wraps before it squeezes the text. The second row takes
+   up any extra height, so a tall action or icon doesn't push the title and description apart. Any
+   other child goes with the text; `:where` lets a class on it win. The alert item in registry.json
+   carries a copy of this block; registry.test.ts keeps them in sync. */
+@utility alert-layout {
+  display: grid;
+  grid-template-columns: auto minmax(40%, 1fr) auto;
+  grid-template-rows: auto 1fr;
+
+  :where(& > *) {
+    grid-column-start: 2;
+  }
+}
+
 /* Dialog position: centers a dialog in the visible part of the page and stops it a gutter short of
    its edges, so DialogBody scrolls in a long one. It reads the `--visual-viewport-*` variables
    ui-sdk sets on the content, so on a phone the dialog stays above the on-screen keyboard instead of

@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import registry from "../../../packages/ui/registry.json";
 import { AccordionDemo } from "./demos/accordion";
+import { AlertDemo } from "./demos/alert";
 import { AlertDialogDemo } from "./demos/alert-dialog";
 import { AutocompleteDemo } from "./demos/autocomplete";
 import { AvatarDemo } from "./demos/avatar";
@@ -205,6 +206,7 @@ const entries: { title: string; pages: Entry[] }[] = [
   {
     title: "Feedback",
     pages: [
+      { slug: "alert", Demo: AlertDemo },
       { slug: "progress", Demo: ProgressDemo },
       { slug: "skeleton", Demo: SkeletonDemo },
       { slug: "meter", Demo: MeterDemo },
