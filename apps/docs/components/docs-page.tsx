@@ -1,6 +1,6 @@
 import { Button, cn } from "@roop/ui";
 import { findNeighbour } from "fumadocs-core/page-tree";
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/components/mdx";
@@ -26,6 +26,17 @@ export async function DocsPage({ slug }: { slug?: string[] }) {
             </h1>
             {page.data.description ? (
               <p className="text-lg text-muted-foreground text-pretty">{page.data.description}</p>
+            ) : null}
+            {page.data.primitive ? (
+              <a
+                href={`https://ui-sdk.dev/docs/react/components/${page.data.primitive}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-1 inline-flex items-center gap-1 self-start rounded-sm text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+              >
+                Built on ui-sdk
+                <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
+              </a>
             ) : null}
           </div>
           <div className="flex shrink-0 gap-2">

@@ -2,6 +2,7 @@ import { loader } from "fumadocs-core/source";
 import { metaSchema, pageSchema } from "fumadocs-core/source/schema";
 import { applyMdxPreset } from "fumadocs-mdx/config";
 import { defineDocs } from "fumadocs-mdx/macro";
+import { z } from "zod";
 
 type MdastNode = { type: string; lang?: string | null; value?: string; children?: MdastNode[] };
 
@@ -36,7 +37,8 @@ function remarkInstall() {
 const docs = defineDocs({
   dir: "content/docs",
   docs: {
-    schema: pageSchema,
+    // `primitive` is the ui-sdk component a page's component is built on, for the link to its docs.
+    schema: pageSchema.extend({ primitive: z.string().optional() }),
     mdxOptions: applyMdxPreset({
       rehypeCodeOptions: {
         // No default color: tokens carry both themes as CSS variables, and `Pre` picks one by `.dark`.

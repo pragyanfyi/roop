@@ -1,4 +1,4 @@
-// The docs' public address. Change it here when the domain is settled.
+// The docs' public address. ui.pragyan.fyi redirects here.
 export const siteUrl = "https://roop.pragyan.fyi";
 
 export const siteName = "roop";

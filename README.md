@@ -21,11 +21,12 @@ A React UI library, distributed as a [shadcn](https://ui.shadcn.com) registry.
 ## Planned usage
 
 ```bash
-# once per project: roop's colors, radius and motion tokens
-npx shadcn add https://roop.dev/r/theme.json
+# once per project: where @roop is, then roop's colors, radius and motion tokens
+npx shadcn registry add @roop=https://roop.pragyan.fyi/r/{name}.json
+npx shadcn add @roop/theme
 
 # then any component
-npx shadcn add https://roop.dev/r/button.json
+npx shadcn add @roop/button
 ```
 
 ### Themes
@@ -34,7 +35,7 @@ roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweak
 
 ```bash
 # roop's default: shadcn preset bdvw9IJe (zinc, Geist, 0.625rem radius)
-npx shadcn add https://roop.dev/r/theme.json
+npx shadcn add @roop/theme
 
 # any shadcn preset, from ui.shadcn.com/create
 npx shadcn apply --preset <code>
@@ -45,7 +46,7 @@ npx shadcn add https://tweakcn.com/r/themes/<name>.json
 
 Whichever you apply last wins. Installing a roop component never overwrites your theme. It only adds the tokens your project is missing, such as roop's motion tokens.
 
-The URL is a placeholder and will change once the registry is live.
+The registry isn't live yet, so these commands won't work until it is.
 
 ## Roadmap
 
