@@ -4,13 +4,12 @@ import { Collapsible, CollapsiblePanel, CollapsibleTrigger, cn } from "@roop/ui"
 import type * as PageTree from "fumadocs-core/page-tree";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const groupLabel = "mb-2 px-2 text-xs font-medium text-muted-foreground";
+import { groupLabel } from "@/lib/layout";
 
 const itemClass = cn(
-  "block rounded-md px-2 py-1.5 text-sm text-muted-foreground outline-none transition-colors",
-  "hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring",
-  "aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground",
+  "block rounded-md py-1 text-sm text-muted-foreground outline-none transition-colors max-lg:py-2",
+  "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring",
+  "aria-[current=page]:font-medium aria-[current=page]:text-foreground",
 );
 
 // The docs page tree: pages as links, top-level folders as labelled groups, deeper folders as
@@ -18,7 +17,7 @@ const itemClass = cn(
 export function Sidebar({ tree, onNavigate }: { tree: PageTree.Root; onNavigate?: () => void }) {
   const current = usePathname();
   return (
-    <nav aria-label="Docs" className="flex flex-col gap-6">
+    <nav aria-label="Docs" className="flex flex-col gap-8">
       {group(tree.children).map((nodes, index) => (
         <Nodes key={index} nodes={nodes} current={current} onNavigate={onNavigate} depth={0} />
       ))}
@@ -46,7 +45,7 @@ type NodesProps = {
 
 function Nodes({ nodes, current, onNavigate, depth }: NodesProps) {
   return (
-    <ul className="flex flex-col gap-0.5">
+    <ul className="flex flex-col">
       {nodes.map((node, index) => {
         if (node.type === "separator") {
           return (
