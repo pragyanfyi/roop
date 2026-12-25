@@ -1,0 +1,119 @@
+---
+title: Date Picker
+description: A date field with a calendar, for one date or a range.
+primitive: date-picker
+---
+
+<ComponentPreview name="date-picker-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/date-picker
+```
+
+## Usage
+
+```tsx
+import { DatePicker } from "@/components/ui/date-picker";
+import { Field, FieldLabel } from "@/components/ui/field";
+
+<Field>
+  <FieldLabel>Due date</FieldLabel>
+  <DatePicker />
+</Field>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is an ISO date like `"2026-10-16"`, or `null`. With `mode="range"`, it's a `[start, end]` pair.
+
+People can type a date the way they write it, like `10/16/2026` or `Oct 16 2026`. It's read on Enter, or when focus leaves.
+
+## Composition
+
+On its own, `<DatePicker />` renders the field and the calendar. Write out the parts to add to them:
+
+```text
+DatePicker
+├── DatePickerGroup             draws the border and focus ring
+│   ├── DatePickerInput
+│   ├── DatePickerSeparator     between a range's two inputs
+│   ├── DatePickerClear         shows only while there's a date
+│   └── DatePickerTrigger
+├── DatePickerHint              the format to type
+└── DatePickerContent
+    ├── DatePickerPreset
+    └── DatePickerCalendar      added for you when it's empty
+```
+
+## Examples
+
+### Range
+
+With `mode="range"`, there's an input for each end. Add `end` to the second. `minDays` and `maxDays` limit the length, counting both ends.
+
+<ComponentPreview name="date-picker-range" />
+
+To show two months side by side, set `months={2}`.
+
+### Presets
+
+A preset picks its date and closes the calendar. In a range, its value is a `[start, end]` pair.
+
+<ComponentPreview name="date-picker-presets" />
+
+### Limit the dates
+
+`min` and `max` set the range, and `unavailable` rules out dates, ranges or weekdays. The limits also apply to typed dates.
+
+<ComponentPreview name="date-picker-bounds" />
+
+### Clear button and hint
+
+`DatePickerClear` empties the field, and `DatePickerHint` shows the format to type.
+
+<ComponentPreview name="date-picker-clear" />
+
+### Languages
+
+`locale` sets the date format and the names in the calendar. Translate the button and popup names with `aria-label`.
+
+<ComponentPreview name="date-picker-locale" />
+
+### Required
+
+`required` blocks the form until there's a date. Submit the form to see the error.
+
+<ComponentPreview name="date-picker-required" />
+
+## Accessibility
+
+- Name the input with a `FieldLabel`, or an `aria-label` on `DatePickerInput`. In a range, give each input its own `aria-label`.
+- The button is named "Choose date", followed by the date once there is one.
+- Opening the calendar moves focus to the chosen date, or to today.
+
+| Key | Does |
+| --- | --- |
+| `Enter` | In the input, reads the typed date. |
+| `Alt` `↓` | In the input, opens the calendar. |
+| `←` `→` | Moves a day. |
+| `↑` `↓` | Moves a week. |
+| `Home` `End` | Moves to the start or end of the week. |
+| `Page Up` `Page Down` | Moves a month, or a year with `Shift`. |
+| `Enter` `Space` | In the calendar, picks the date. |
+| `Escape` | Cancels a half-picked range, or closes the calendar. |
+
+## API reference
+
+### DatePickerGroup
+
+The box around the inputs and buttons. It takes a `<div>`'s props.
+
+### DatePickerSeparator
+
+The dash between a range's inputs. To change it, pass your own as its child. It takes a `<span>`'s props.
+
+### DatePickerCalendar
+
+The month's heading, the previous and next buttons, and a grid for each month. It takes a `<div>`'s props.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/date-picker#api-reference).

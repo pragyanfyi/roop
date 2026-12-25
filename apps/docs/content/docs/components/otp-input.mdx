@@ -1,0 +1,76 @@
+---
+title: OTP Input
+description: A field for a one-time code, with a box for each character.
+primitive: otp-input
+---
+
+<ComponentPreview name="otp-input-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/otp-input
+```
+
+## Usage
+
+```tsx
+import { OtpInput, OtpInputGroup, OtpInputSlot } from "@/components/ui/otp-input";
+
+<OtpInput maxLength={4} aria-label="Code">
+  <OtpInputGroup>
+    <OtpInputSlot index={0} />
+    <OtpInputSlot index={1} />
+    <OtpInputSlot index={2} />
+    <OtpInputSlot index={3} />
+  </OtpInputGroup>
+</OtpInput>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is one string. Phones and password managers can fill it from a message.
+
+## Composition
+
+```text
+OtpInput
+├── OtpInputGroup           joins its slots into one box
+│   └── OtpInputSlot        one character
+└── OtpInputSeparator       a dash between groups
+```
+
+Render one slot for each character, and number them from 0 across all the groups.
+
+## Examples
+
+### Length
+
+`maxLength` sets how many characters the code has. The default is 6.
+
+<ComponentPreview name="otp-input-length" />
+
+### Letters and digits
+
+`pattern` is `"digits"` by default. It also takes `"letters"`, `"alphanumeric"` or a regular expression that each character must match. Anything else is dropped, including dashes in a pasted code.
+
+<ComponentPreview name="otp-input-letters" />
+
+### Check when it's full
+
+`onValueCommit` runs once every slot is filled, so people don't have to press a button. Type a wrong code to see the error.
+
+<ComponentPreview name="otp-input-complete" />
+
+## Accessibility
+
+- Name it with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Screen readers find one text field that holds the whole code, not a field for each slot.
+
+| Key | Does |
+| --- | --- |
+| `←` `→` | Moves between characters. |
+| `Home` `End` | Moves to the start or end of the code. |
+| `Backspace` | Deletes a character. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/otp-input#api-reference) for more information.

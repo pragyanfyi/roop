@@ -1,0 +1,97 @@
+---
+title: Number Input
+description: A field for a number, with buttons that step it up and down.
+primitive: number-input
+---
+
+<ComponentPreview name="number-input-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/number-input
+```
+
+## Usage
+
+```tsx
+import {
+  NumberInput,
+  NumberInputControl,
+  NumberInputDecrement,
+  NumberInputGroup,
+  NumberInputIncrement,
+} from "@/components/ui/number-input";
+
+<NumberInput defaultValue={1}>
+  <NumberInputGroup>
+    <NumberInputDecrement />
+    <NumberInputControl aria-label="Quantity" />
+    <NumberInputIncrement />
+  </NumberInputGroup>
+</NumberInput>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is a number, or `null` while it's empty. To save only when someone finishes a change, use `onValueCommit`.
+
+## Composition
+
+```text
+NumberInput
+└── NumberInputGroup            draws the border and focus ring
+    ├── NumberInputDecrement
+    ├── NumberInputControl
+    └── NumberInputIncrement
+```
+
+## Examples
+
+### Min and max
+
+A button turns off at its limit. A typed number outside the limits moves to the nearest one on Enter, or when focus leaves.
+
+<ComponentPreview name="number-input-bounds" />
+
+### Step
+
+`step` sets how far each step goes, and `largeStep` how far it goes with Shift held.
+
+<ComponentPreview name="number-input-step" />
+
+### Format
+
+`format` takes `Intl.NumberFormat` options. Forms still submit the plain number, so $1,250.00 submits `1250`. Percentages are fractions: 15% is `0.15`.
+
+<ComponentPreview name="number-input-format" />
+
+Set `locale` to choose the separators and symbols. Without it, the input follows the page's language.
+
+### Buttons at the end
+
+Put the control first, and its text aligns to the start.
+
+<ComponentPreview name="number-input-end" />
+
+### Required
+
+`required` blocks the form while the input is empty. Submit the form to see the error.
+
+<ComponentPreview name="number-input-required" />
+
+## Accessibility
+
+- Name the control with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- The buttons are named "Decrease" and "Increase". Pass an `aria-label` for another language.
+- `Tab` skips the buttons, because the arrow keys do the same.
+
+| Key | Does |
+| --- | --- |
+| `↑` `↓` | Steps up or down. |
+| `Shift` `↑` `↓`, `Page Up` `Page Down` | Moves by `largeStep`, which is ten steps by default. |
+| `Alt` `↑` `↓` | Moves by `smallStep`, which is a tenth of a step by default. |
+| `Home` `End` | Goes to the minimum or maximum, when there is one. |
+| `Enter` | Applies the typed number. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/number-input#api-reference) for more information.
