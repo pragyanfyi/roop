@@ -67,16 +67,11 @@ To go to another page, `render` a link with the button's looks. It stays a link 
 
 ### Button
 
-Takes every native `<button>` prop, and:
-
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` | How it looks. |
 | `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Its height and padding. |
-| `onClick` | `(event, details) => unknown` | | Runs on press. Return a Promise to make the button pending. |
-| `pendingAnnouncement` | `string` | `"Loading"` | What screen readers hear after a second of pending. |
-| `disabled` | `boolean` | `false` | Stops presses and takes the button out of the tab order. |
-| `focusableWhenDisabled` | `boolean` | `false` | Keeps a disabled button focusable, so a tooltip can say why it's disabled. |
-| `render` | `ReactElement` | | Renders another element, like a link, as the button. |
 
 `buttonVariants({ variant, size })` returns the same classes, to style something else like a button.
+
+For the other props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/button#api-reference).

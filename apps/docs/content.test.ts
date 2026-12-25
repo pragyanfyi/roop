@@ -32,6 +32,17 @@ describe.each(pages)("$name page", ({ name, source }) => {
     );
     for (const part of [...parts, ...headings]) expect(roop).toHaveProperty(part as string);
   });
+
+  it("ends its API reference with the ui-sdk link only when it's built on ui-sdk", () => {
+    const primitive = source.match(/^primitive: (.+)$/m)?.[1];
+    const api = section(source, "API reference").trim();
+    if (primitive) {
+      const url = `https://ui-sdk.dev/docs/react/components/${primitive}#api-reference`;
+      expect(api.split("\n").at(-1)).toContain(`[ui-sdk documentation](${url})`);
+    } else {
+      expect(api).not.toContain("ui-sdk.dev");
+    }
+  });
 });
 
 describe("withInstalledImports", () => {

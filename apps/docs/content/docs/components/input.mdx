@@ -50,7 +50,7 @@ Pressing the text focuses the input.
 
 ### Clear button
 
-Pressing it, or Escape in the input, empties the field.
+Pressing it, or Escape in the input, empties the field. To change the X icon, pass your own as its child.
 
 <ComponentPreview name="input-clear" />
 
@@ -71,25 +71,4 @@ Set `invalid` on the Field to mark the input and show its error. Without a Field
 
 ## API reference
 
-### Input
-
-Takes every native `<input>` prop, and:
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `value` | `string` | | The text, when controlled. |
-| `defaultValue` | `string` | | The text it starts with, when uncontrolled. |
-| `onValueChange` | `(value, details) => void` | | Runs when the user changes the text. `details.reason` says how, and `details.cancel()` keeps the old text. |
-
-### InputGroup
-
-Takes every native `<div>` prop.
-
-### InputClear
-
-Takes every native `<button>` prop.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `aria-label` | `string` | `"Clear"` | The button's accessible name. |
-| `children` | `ReactNode` | An X icon | What the button shows. |
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/input#api-reference) for more information.

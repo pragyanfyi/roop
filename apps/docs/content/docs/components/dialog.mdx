@@ -106,31 +106,6 @@ For a list, render one dialog and connect each row's trigger with a `controller`
 
 ## API reference
 
-The props you'll use most. The [ui-sdk docs](https://ui-sdk.dev/docs/react/components/dialog) list the rest.
-
-### Dialog
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `open` | `boolean` | | Whether it's open, when controlled. |
-| `defaultOpen` | `boolean` | `false` | Whether it starts open, when uncontrolled. |
-| `onOpenChange` | `(open, details) => void` | | Runs when it opens or closes. `details.reason` says why, and `details.cancel()` stops it. |
-| `modal` | `boolean \| "trap-focus"` | `true` | `"trap-focus"` keeps the page usable, and `false` lets Tab leave the dialog too. |
-| `dismissible` | `boolean` | `true` | Whether Escape and outside presses close it. |
-| `onDismissAttempt` | `(details) => void` | | Runs when the dialog refuses to be dismissed. |
-| `controller` | `DialogController` | | Opens and closes it from anywhere. Create one with `createDialogController()`. |
-
-### DialogTrigger
-
-A [Button](/docs/components/button) that opens the dialog. Takes its `size`, and:
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `variant` | Button's variants | `"outline"` | How it looks. |
-| `shortcut` | `string` | | Keys that open the dialog from anywhere, like `"mod+k"`. Show them with a `DialogShortcut` inside. |
-| `controller` | `DialogController` | | Connects a trigger placed outside the dialog. |
-| `payload` | `unknown` | | Data for the dialog to read when this trigger opens it. |
-
 ### DialogContent
 
 | Prop | Type | Default | Description |
@@ -139,8 +114,6 @@ A [Button](/docs/components/button) that opens the dialog. Takes its `size`, and
 | `backdrop` | `boolean` | `true` | Shows a backdrop. To customize it, turn this off and render `DialogBackdrop`. |
 | `showCloseButton` | `boolean` | `true` | Shows the X button. |
 | `closeLabel` | `string` | `"Close"` | The X button's accessible name. |
-| `initialFocus` | `string \| HTMLElement \| () => HTMLElement` | `"auto"` | What gets focus on open: a selector, an element, or `"content"` for the dialog itself. |
-| `finalFocus` | `string \| HTMLElement \| () => HTMLElement` | `"trigger"` | What gets focus on close. |
 
 ### DialogHeader and DialogFooter
 
@@ -148,12 +121,13 @@ A [Button](/docs/components/button) that opens the dialog. Takes its `size`, and
 | --- | --- | --- | --- |
 | `bordered` | `boolean` | `false` | Draws a line between it and the body. |
 
-### DialogClose
+### DialogTrigger and DialogClose
 
-A [Button](/docs/components/button) that closes the dialog. Takes its `size`, and:
+Both look like a [Button](/docs/components/button#api-reference) and take its variants and sizes.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | Button's variants | `"outline"` | How it looks. |
-| `action` | `(event, details) => unknown` | | Runs before closing. A Promise keeps the dialog open until it resolves. |
-| `value` | `string` | | Reported as `details.returnValue` in `onOpenChange`. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/dialog#api-reference).
