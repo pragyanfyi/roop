@@ -1,0 +1,106 @@
+---
+title: Select
+description: A button that opens a list to pick one value, or several.
+primitive: select
+---
+
+<ComponentPreview name="select-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/select
+```
+
+## Usage
+
+```tsx
+import { Select, SelectContent, SelectItem, SelectTrigger } from "@/components/ui/select";
+
+<Select placeholder="Pick a fruit">
+  <SelectTrigger aria-label="Fruit" />
+  <SelectContent>
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+  </SelectContent>
+</Select>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is `null` while nothing is picked. For two to five options, a [Radio Group](/docs/components/radio-group) shows them all at once.
+
+## Composition
+
+```text
+Select
+├── SelectTrigger
+│   └── SelectValue         added for you
+└── SelectContent
+    ├── SelectItem
+    ├── SelectSeparator
+    └── SelectGroup
+        ├── SelectGroupLabel
+        └── SelectItem
+```
+
+To add a search field, put the items in a list below it:
+
+```text
+SelectContent
+├── SelectInput
+├── SelectEmpty             shows when nothing matches
+└── SelectList
+    └── SelectItem
+```
+
+## Examples
+
+### From data
+
+Pass `items` and leave out the parts. An item is a string, or an object with a `value` and `label`.
+
+<ComponentPreview name="select-items" />
+
+If you write the parts yourself and start with a value, pass `items` as well. Until the list opens, that's how the trigger knows to show "System" rather than `system`, including in server-rendered HTML.
+
+### Groups
+
+`disabled` on an item keeps it in the list but out of reach.
+
+<ComponentPreview name="select-groups" />
+
+### Multiple
+
+With `multiple`, the value is an array, and the list stays open while people pick. `maxLabels` on `SelectValue` limits how many labels show before the rest are counted.
+
+<ComponentPreview name="select-multiple" />
+
+### Search
+
+`SelectInput` filters the list as people type.
+
+<ComponentPreview name="select-search" />
+
+### Required
+
+`required` blocks the form until something is picked. Submit the form to see the error.
+
+<ComponentPreview name="select-required" />
+
+## Accessibility
+
+- Name the trigger with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Name `SelectInput` with an `aria-label`.
+- If an item holds more than text, set its `label`. The trigger shows it, and typing finds it.
+
+| Key | Does |
+| --- | --- |
+| `Enter` `Space` | Opens the list, or picks the highlighted item. |
+| `↓` | Opens the list, or moves to the next item. |
+| `↑` | Moves to the previous item. |
+| `Home` `End` | Moves to the first or last item. |
+| Letters | Moves to the next item that starts with them. While the list is closed, picks it. |
+| `Escape` | Closes the list and returns to the trigger. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/select#api-reference) for more information.

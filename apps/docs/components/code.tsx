@@ -14,7 +14,7 @@ export function BareCode({ children }: { children: React.ReactNode }) {
 // Shiki gives every token both themes' colors as variables; these pick the one for the theme.
 const codeClass = cn(
   "overflow-x-auto py-4 font-mono text-sm leading-relaxed outline-none",
-  "focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset",
+  "focus-visible:-outline-offset-1 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
   "[&_.line]:px-4 [&_span]:text-(--shiki-light) dark:[&_span]:text-(--shiki-dark)",
   // MDX styles every `code` as inline code; the one inside a block shouldn't look like it.
   "[&>code]:rounded-none [&>code]:bg-transparent [&>code]:p-0",

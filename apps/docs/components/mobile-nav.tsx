@@ -43,7 +43,7 @@ export function MobileNav({ className }: { className?: string }) {
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={isCurrentSection(pathname, item.href) ? "page" : undefined}
-                    className="flex h-10 items-center rounded-md px-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                    className="flex h-10 items-center rounded-md px-3 text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-accent aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                   >
                     {item.title}
                   </Link>

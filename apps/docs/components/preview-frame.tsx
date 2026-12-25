@@ -74,7 +74,7 @@ export function PreviewFrame({ file, source, code, children }: PreviewFrameProps
             </div>
           </TabsPanel>
           <TabsPanel value="code" keepMounted>
-            <div className="rounded-b-lg has-[pre:focus-visible]:inset-ring-3 has-[pre:focus-visible]:inset-ring-ring">
+            <div className="rounded-b-lg has-[pre:focus-visible]:-outline-offset-1 has-[pre:focus-visible]:outline-1 has-[pre:focus-visible]:outline-ring has-[pre:focus-visible]:inset-ring-3 has-[pre:focus-visible]:inset-ring-ring/50">
               {code}
             </div>
           </TabsPanel>

@@ -8,7 +8,7 @@ import { groupLabel } from "@/lib/layout";
 
 const itemClass = cn(
   "block rounded-md py-1 text-sm text-muted-foreground outline-none transition-colors max-lg:py-2",
-  "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring",
+  "hover:text-foreground focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
   "aria-[current=page]:font-medium aria-[current=page]:text-foreground",
 );
 

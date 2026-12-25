@@ -36,7 +36,7 @@ function Items({ items }: { items: TableOfContents }) {
               aria-current={current ? "location" : undefined}
               className={cn(
                 "-ms-px block border-s py-1 text-sm outline-none transition-colors",
-                "focus-visible:ring-3 focus-visible:ring-ring",
+                "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
                 item.depth > 2 ? "ps-9" : "ps-6",
                 current
                   ? "border-foreground text-foreground"

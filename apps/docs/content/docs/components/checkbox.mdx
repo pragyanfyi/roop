@@ -1,0 +1,80 @@
+---
+title: Checkbox
+description: Turns one option on or off, or picks several from a group.
+primitive: checkbox
+---
+
+<ComponentPreview name="checkbox-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/checkbox
+```
+
+## Usage
+
+```tsx
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+
+<Label>
+  <Checkbox name="terms" />
+  Accept the terms
+</Label>
+```
+
+It's uncontrolled with `defaultChecked`, or controlled with `checked` and `onCheckedChange`. For a setting that applies right away, use a [Switch](/docs/components/switch).
+
+## Composition
+
+A checkbox works on its own. Put several in a group to keep their values in one list:
+
+```text
+CheckboxGroup
+├── Checkbox            one for each value
+└── Checkbox
+```
+
+## Examples
+
+### With a description
+
+In a horizontal [Field](/docs/components/field), the label and description connect to the checkbox by themselves.
+
+<ComponentPreview name="checkbox-field" />
+
+### Group
+
+Give each checkbox a `value`. The group's value is the list of checked ones, and its `name` submits them all. In a `FieldSet`, the legend names the group.
+
+<ComponentPreview name="checkbox-group" />
+
+### Select all
+
+A checkbox with `parent` checks or unchecks the whole group, and shows a dash while only some are checked. Pass every value in `allValues` so it's right from the first render.
+
+<ComponentPreview name="checkbox-select-all" />
+
+### Required
+
+`required` blocks the form until it's checked. Submit the form to see the error.
+
+<ComponentPreview name="checkbox-required" />
+
+To make each option a card, see [choice cards](/docs/components/field#choice-cards).
+
+## Accessibility
+
+- Every checkbox needs a name: a `Label`, a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Name a group with a `FieldLegend`, a `FieldLabel` or an `aria-label`.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the next checkbox. |
+| `Space` | Checks or unchecks it. |
+| `Enter` | Submits the form it's in, without changing the checkbox. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/checkbox#api-reference) for more information.
