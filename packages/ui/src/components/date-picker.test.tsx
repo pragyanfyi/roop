@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { settle } from "@ui-sdk/core/testing";
+import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import {
   DatePicker,
@@ -74,6 +75,23 @@ describe("DatePicker", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens lined up with the group, not the input inside its padding", async () => {
+    const ref = createRef<HTMLDivElement>();
+    render(
+      <DatePicker>
+        <DatePickerGroup ref={ref}>
+          <DatePickerInput aria-label="Due date" />
+          <DatePickerTrigger />
+        </DatePickerGroup>
+        <DatePickerContent />
+      </DatePicker>,
+    );
+    const group = ref.current as HTMLDivElement;
+    vi.spyOn(group, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 10, 321, 36));
+    const dialog = await open();
+    expect(dialog.style.getPropertyValue("--anchor-width")).toBe("321px");
   });
 
   it("picks a day, closes and returns focus to the trigger", async () => {

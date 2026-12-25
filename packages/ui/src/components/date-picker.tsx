@@ -17,6 +17,15 @@ import { cn } from "#/lib/utils";
 // How many months the calendar shows, so DatePickerCalendar can draw a grid for each.
 const MonthsContext = React.createContext(1);
 
+// The popup lines up with the bordered group, not just the input inside its padding. The group
+// registers itself here and the content reads it.
+type DatePickerAnchorContextValue = {
+  anchor: HTMLElement | null;
+  setAnchor: (element: HTMLElement | null) => void;
+};
+
+const DatePickerAnchorContext = React.createContext<DatePickerAnchorContextValue | null>(null);
+
 type DatePickerProps = Omit<React.ComponentProps<typeof DatePickerPrimitive>, "className"> & {
   className?: string;
 };
@@ -26,31 +35,35 @@ type DatePickerProps = Omit<React.ComponentProps<typeof DatePickerPrimitive>, "c
 // range mode) and the trigger, and the popup with its calendar. Inside a Field it takes the
 // field's name and disabled state, and its input gets the label, description and `aria-invalid`.
 function DatePicker({ className, months = 1, mode, children, ...props }: DatePickerProps) {
+  const [anchor, setAnchor] = React.useState<HTMLElement | null>(null);
+  const context = React.useMemo(() => ({ anchor, setAnchor }), [anchor]);
   return (
-    <MonthsContext.Provider value={months}>
-      <DatePickerPrimitive
-        className={cn("flex w-full min-w-0 flex-col gap-2", className)}
-        months={months}
-        mode={mode}
-        {...props}
-      >
-        {children ?? (
-          <>
-            <DatePickerGroup>
-              <DatePickerInput />
-              {mode === "range" && (
-                <>
-                  <DatePickerSeparator />
-                  <DatePickerInput end />
-                </>
-              )}
-              <DatePickerTrigger />
-            </DatePickerGroup>
-            <DatePickerContent />
-          </>
-        )}
-      </DatePickerPrimitive>
-    </MonthsContext.Provider>
+    <DatePickerAnchorContext.Provider value={context}>
+      <MonthsContext.Provider value={months}>
+        <DatePickerPrimitive
+          className={cn("flex w-full min-w-0 flex-col gap-2", className)}
+          months={months}
+          mode={mode}
+          {...props}
+        >
+          {children ?? (
+            <>
+              <DatePickerGroup>
+                <DatePickerInput />
+                {mode === "range" && (
+                  <>
+                    <DatePickerSeparator />
+                    <DatePickerInput end />
+                  </>
+                )}
+                <DatePickerTrigger />
+              </DatePickerGroup>
+              <DatePickerContent />
+            </>
+          )}
+        </DatePickerPrimitive>
+      </MonthsContext.Provider>
+    </DatePickerAnchorContext.Provider>
   );
 }
 
@@ -59,9 +72,19 @@ type DatePickerGroupProps = React.ComponentProps<"div">;
 // The bordered box, like NumberInputGroup: it draws the border and the focus ring for the input(s)
 // inside, and anchors the popup. Disabled, it fades its border; the inputs and buttons fade
 // themselves, so nothing fades twice.
-function DatePickerGroup({ className, ...props }: DatePickerGroupProps) {
+function DatePickerGroup({ className, ref, ...props }: DatePickerGroupProps) {
+  const setAnchor = React.useContext(DatePickerAnchorContext)?.setAnchor;
+  const groupRef = React.useCallback(
+    (element: HTMLDivElement | null) => {
+      setAnchor?.(element);
+      if (typeof ref === "function") ref(element);
+      else if (ref) ref.current = element;
+    },
+    [setAnchor, ref],
+  );
   return (
     <div
+      ref={groupRef}
       data-slot="date-picker-group"
       className={cn(
         "flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-clip-padding ps-3 pe-1",
@@ -195,11 +218,14 @@ type DatePickerContentProps = Omit<
 function DatePickerContent({
   className,
   sideOffset = 4,
+  anchor,
   children,
   ...props
 }: DatePickerContentProps) {
+  const groupAnchor = React.useContext(DatePickerAnchorContext)?.anchor;
   return (
     <DatePickerContentPrimitive
+      anchor={anchor ?? groupAnchor ?? undefined}
       sideOffset={sideOffset}
       className={cn(
         "z-50 flex w-max gap-3 rounded-xl border bg-popover p-3 text-popover-foreground shadow-edge-md outline-none",
