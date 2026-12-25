@@ -1,0 +1,86 @@
+---
+title: Rating
+description: A score picked from a row of stars.
+primitive: rating
+---
+
+<ComponentPreview name="rating-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/rating
+```
+
+## Usage
+
+```tsx
+import { Rating } from "@/components/ui/rating";
+
+<Rating aria-label="Rating" />
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is a number, or `null` before there's a score. There are five stars, unless you set `max`.
+
+## Composition
+
+On its own, `<Rating />` renders the stars. Add an item only to change the icon:
+
+```text
+Rating
+└── RatingItem      drawn once for each star
+```
+
+## Examples
+
+### Half stars
+
+Set `step={0.5}` to split each star in two.
+
+<ComponentPreview name="rating-half" />
+
+### Show an average
+
+With `readOnly`, it shows any score, like 4.2. Name it with `getValueLabel`, so screen readers hear the score.
+
+<ComponentPreview name="rating-average" />
+
+### Another icon
+
+Pass one `RatingItem` with your icon, and it's drawn for every star. `size` makes them bigger or smaller.
+
+<ComponentPreview name="rating-icon" />
+
+### Required
+
+`required` blocks the form until there's a score. With `deselectable`, pressing the picked star clears it.
+
+<ComponentPreview name="rating-required" />
+
+## Accessibility
+
+- Name it with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Each star is named by its score, like "3 stars". Use `getValueLabel` for other words or another language.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the picked star, then out of the rating. |
+| `→` `↑` | Raises the score. |
+| `←` `↓` | Lowers the score. |
+| `Space` | Picks the focused star, or clears it with `deselectable`. |
+
+## API reference
+
+### Rating
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | How big each star is. |
+
+### RatingItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode \| (state) => ReactNode` | A star | The icon. It fills with color as far as the score goes. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/rating#api-reference).

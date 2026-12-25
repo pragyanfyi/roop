@@ -1,0 +1,134 @@
+---
+title: Combobox
+description: A text field that filters a list to pick one value, or several.
+primitive: combobox
+---
+
+<ComponentPreview name="combobox-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/combobox
+```
+
+## Usage
+
+```tsx
+import { Combobox } from "@/components/ui/combobox";
+import { Field, FieldLabel } from "@/components/ui/field";
+
+<Field>
+  <FieldLabel>Fruit</FieldLabel>
+  <Combobox items={["Apple", "Banana", "Cherry"]} placeholder="Search fruit" />
+</Field>
+```
+
+An item is a string, or an object with a `value` and `label`. It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is `null` while nothing is picked.
+
+For a short list that doesn't need searching, use a [Select](/docs/components/select).
+
+## Composition
+
+With `items`, `<Combobox />` renders everything for you. Write out the parts to change them:
+
+```text
+Combobox
+├── ComboboxInputGroup          draws the border and focus ring
+│   ├── ComboboxValueIcon       the picked item's icon
+│   ├── ComboboxInput
+│   ├── ComboboxClear           shows only while there's something to clear
+│   └── ComboboxTrigger
+└── ComboboxContent
+    ├── ComboboxStatus          loading and result counts
+    ├── ComboboxEmpty           shows when nothing matches
+    └── ComboboxList
+        ├── ComboboxItem
+        │   ├── ComboboxItemIcon
+        │   └── ComboboxItemText
+        ├── ComboboxSeparator
+        ├── ComboboxGroup
+        │   ├── ComboboxGroupLabel
+        │   └── ComboboxItem
+        └── ComboboxCreate
+```
+
+With `multiple`, put the input inside `ComboboxChips`:
+
+```text
+ComboboxInputGroup
+├── ComboboxChips
+│   ├── ComboboxValueChips      a ComboboxChip for each value
+│   ├── ComboboxChipsOverflow   counts the chips that don't fit
+│   └── ComboboxInput
+└── ComboboxTrigger
+```
+
+## Examples
+
+### Search by other words
+
+`keywords` finds an item by words that aren't in its label. `ComboboxItemText` marks the letters that match, and `autoHighlight` lets Enter pick the first match.
+
+<ComponentPreview name="combobox-keywords" />
+
+If you write the items yourself and start with a value, pass `items` as well, so the input can show its label before the list opens.
+
+### Groups
+
+Give a group a `type`, `label` and `items`. A group hides when none of its items match.
+
+<ComponentPreview name="combobox-groups" />
+
+### Multiple
+
+With `multiple`, the value is an array, and each pick becomes a chip. `maxSelected` limits how many.
+
+<ComponentPreview name="combobox-multiple" />
+
+### Create an item
+
+`ComboboxCreate` offers what was typed when nothing has that name. Add the item and select it in `onCreate`.
+
+<ComponentPreview name="combobox-create" />
+
+### Required
+
+`required` blocks the form until something is picked. Submit the form to see the error.
+
+<ComponentPreview name="combobox-required" />
+
+## Accessibility
+
+- Name the input with a `FieldLabel`, or an `aria-label` on `ComboboxInput`.
+- `ComboboxTrigger` is named "Show options" and `ComboboxClear` is named "Clear". Pass an `aria-label` to say what they do more exactly, or for another language.
+- If an item holds more than text, set its `label`. The input shows it, and typing finds it.
+
+| Key | Does |
+| --- | --- |
+| Letters | Filters the list and opens it. |
+| `↓` `↑` | Opens the list, then moves through it. |
+| `Enter` | Picks the highlighted item. |
+| `Escape` | Closes the list and puts back the picked item's label. |
+| `Backspace` | In an empty input, removes the last chip. |
+| `←` `→` | Moves between chips. |
+
+## API reference
+
+### Combobox
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `string` | | The input's placeholder, when you don't write out the parts. |
+
+### ComboboxInputGroup
+
+The box around the input and its buttons. The list opens at its width. It takes a `<div>`'s props.
+
+### ComboboxValueChips
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `(value, label, index) => ReactNode` | | Draws each value. By default, it's a `ComboboxChip` with a remove button. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/combobox#api-reference).
