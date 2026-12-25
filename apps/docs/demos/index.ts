@@ -10,6 +10,18 @@ import CheckboxField from "./checkbox-field";
 import CheckboxGroup from "./checkbox-group";
 import CheckboxRequired from "./checkbox-required";
 import CheckboxSelectAll from "./checkbox-select-all";
+import DateInputBounds from "./date-input-bounds";
+import DateInputDemo from "./date-input-demo";
+import DateInputLocale from "./date-input-locale";
+import DateInputRequired from "./date-input-required";
+import DateInputTime from "./date-input-time";
+import DatePickerBounds from "./date-picker-bounds";
+import DatePickerClear from "./date-picker-clear";
+import DatePickerDemo from "./date-picker-demo";
+import DatePickerLocale from "./date-picker-locale";
+import DatePickerPresets from "./date-picker-presets";
+import DatePickerRange from "./date-picker-range";
+import DatePickerRequired from "./date-picker-required";
 import DialogAction from "./dialog-action";
 import DialogController from "./dialog-controller";
 import DialogDemo from "./dialog-demo";
@@ -30,6 +42,20 @@ import InputInvalid from "./input-invalid";
 import LabelDemo from "./label-demo";
 import LabelDisabled from "./label-disabled";
 import LabelWrapping from "./label-wrapping";
+import NumberInputBounds from "./number-input-bounds";
+import NumberInputDemo from "./number-input-demo";
+import NumberInputEnd from "./number-input-end";
+import NumberInputFormat from "./number-input-format";
+import NumberInputRequired from "./number-input-required";
+import NumberInputStep from "./number-input-step";
+import OtpInputComplete from "./otp-input-complete";
+import OtpInputDemo from "./otp-input-demo";
+import OtpInputLength from "./otp-input-length";
+import OtpInputLetters from "./otp-input-letters";
+import PasswordInputDemo from "./password-input-demo";
+import PasswordInputInvalid from "./password-input-invalid";
+import PasswordInputNew from "./password-input-new";
+import PasswordInputVisible from "./password-input-visible";
 import RadioGroupCards from "./radio-group-cards";
 import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDescriptions from "./radio-group-descriptions";
@@ -58,6 +84,11 @@ import TextareaDemo from "./textarea-demo";
 import TextareaField from "./textarea-field";
 import TextareaInvalid from "./textarea-invalid";
 import TextareaShortcut from "./textarea-shortcut";
+import TimeInputBounds from "./time-input-bounds";
+import TimeInputClock from "./time-input-clock";
+import TimeInputDemo from "./time-input-demo";
+import TimeInputRequired from "./time-input-required";
+import TimeInputSeconds from "./time-input-seconds";
 
 // Every demo a `<ComponentPreview name="…" />` can show, keyed by its file name in this folder.
 export const demos: Record<string, ComponentType> = {
@@ -72,6 +103,18 @@ export const demos: Record<string, ComponentType> = {
   "checkbox-group": CheckboxGroup,
   "checkbox-required": CheckboxRequired,
   "checkbox-select-all": CheckboxSelectAll,
+  "date-input-bounds": DateInputBounds,
+  "date-input-demo": DateInputDemo,
+  "date-input-locale": DateInputLocale,
+  "date-input-required": DateInputRequired,
+  "date-input-time": DateInputTime,
+  "date-picker-bounds": DatePickerBounds,
+  "date-picker-clear": DatePickerClear,
+  "date-picker-demo": DatePickerDemo,
+  "date-picker-locale": DatePickerLocale,
+  "date-picker-presets": DatePickerPresets,
+  "date-picker-range": DatePickerRange,
+  "date-picker-required": DatePickerRequired,
   "dialog-action": DialogAction,
   "dialog-controller": DialogController,
   "dialog-demo": DialogDemo,
@@ -92,6 +135,20 @@ export const demos: Record<string, ComponentType> = {
   "label-demo": LabelDemo,
   "label-disabled": LabelDisabled,
   "label-wrapping": LabelWrapping,
+  "number-input-bounds": NumberInputBounds,
+  "number-input-demo": NumberInputDemo,
+  "number-input-end": NumberInputEnd,
+  "number-input-format": NumberInputFormat,
+  "number-input-required": NumberInputRequired,
+  "number-input-step": NumberInputStep,
+  "otp-input-complete": OtpInputComplete,
+  "otp-input-demo": OtpInputDemo,
+  "otp-input-length": OtpInputLength,
+  "otp-input-letters": OtpInputLetters,
+  "password-input-demo": PasswordInputDemo,
+  "password-input-invalid": PasswordInputInvalid,
+  "password-input-new": PasswordInputNew,
+  "password-input-visible": PasswordInputVisible,
   "radio-group-cards": RadioGroupCards,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-descriptions": RadioGroupDescriptions,
@@ -120,4 +177,9 @@ export const demos: Record<string, ComponentType> = {
   "textarea-field": TextareaField,
   "textarea-invalid": TextareaInvalid,
   "textarea-shortcut": TextareaShortcut,
+  "time-input-bounds": TimeInputBounds,
+  "time-input-clock": TimeInputClock,
+  "time-input-demo": TimeInputDemo,
+  "time-input-required": TimeInputRequired,
+  "time-input-seconds": TimeInputSeconds,
 };

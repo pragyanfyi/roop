@@ -1,0 +1,82 @@
+---
+title: Date Input
+description: A field for typing a date, one part at a time.
+primitive: date-input
+---
+
+<ComponentPreview name="date-input-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/date-input
+```
+
+## Usage
+
+```tsx
+import { DateInput } from "@/components/ui/date-input";
+
+<DateInput aria-label="Start date" />
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is an ISO date like `"2026-11-02"`, or `null` until every part is filled.
+
+Use it for dates people know, like a birthday. To let them choose from a calendar, use a [Date Picker](/docs/components/date-picker).
+
+## Composition
+
+```text
+DateInput
+└── DateInputSegment        added for you, one for each part
+```
+
+To lay out the parts yourself, pass a function as its child. It gets a `state` whose `segments` are in the locale's order.
+
+## Examples
+
+### Date and time
+
+Set `granularity` to `"hour"`, `"minute"` or `"second"` to add the time. The value becomes `"2026-11-02T14:30"`.
+
+<ComponentPreview name="date-input-time" />
+
+For a time without a date, use a [Time Input](/docs/components/time-input).
+
+### Limit the dates
+
+`min` and `max` set the range, and `unavailable` rules out dates, ranges or weekdays. Any other date turns the input invalid, and its form won't submit.
+
+<ComponentPreview name="date-input-bounds" />
+
+### Languages
+
+The order and separators follow `locale`, or the page's language without it. The value is an ISO date in every language.
+
+<ComponentPreview name="date-input-locale" />
+
+### Required
+
+`required` blocks the form until the date is complete. Submit the form to see the error.
+
+<ComponentPreview name="date-input-required" />
+
+## Accessibility
+
+- Name it with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Each part is named by its unit, like "month", and says its value.
+
+| Key | Does |
+| --- | --- |
+| `0`–`9` | Fills the part, then moves to the next. |
+| `↑` `↓` | Steps the part up or down. |
+| `Page Up` `Page Down` | Takes a bigger step: 5 years, 3 months or 7 days. |
+| `Home` `End` | Goes to the part's first or last value. |
+| `←` `→` | Moves to the part before or after. |
+| `Backspace` | Deletes a digit, then moves back once the part is empty. |
+| `Delete` | Empties the part. |
+| `Enter` | Submits the form. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/date-input#api-reference) for more information.
