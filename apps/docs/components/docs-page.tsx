@@ -34,7 +34,7 @@ export async function DocsPage({ slug }: { slug?: string[] }) {
                   href={`https://ui-sdk.dev/docs/react/components/${page.data.primitive}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 self-start rounded-sm text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring"
+                  className="mt-1 inline-flex items-center gap-1 self-start rounded-sm text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50"
                 >
                   Built on ui-sdk
                   <ArrowUpRightIcon aria-hidden="true" className="size-3.5" />
@@ -96,4 +96,4 @@ export async function DocsPage({ slug }: { slug?: string[] }) {
 }
 
 const neighbourClass =
-  "flex flex-col gap-1 rounded-lg border border-border p-4 outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring";
+  "flex flex-col gap-1 rounded-lg border border-border p-4 outline-none transition-colors hover:bg-accent focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";

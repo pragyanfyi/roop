@@ -258,7 +258,7 @@ export function ScrollAreaDemo() {
                           key={link}
                           href="#/scroll-area"
                           aria-current={link === "Scroll Area" ? "page" : undefined}
-                          className="rounded-md px-2 py-1 text-sm outline-none hover:bg-sidebar-accent focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium"
+                          className="rounded-md px-2 py-1 text-sm outline-none hover:bg-sidebar-accent focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium"
                         >
                           {link}
                         </a>

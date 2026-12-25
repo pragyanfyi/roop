@@ -1,0 +1,83 @@
+---
+title: Radio Group
+description: Picks one option from a short list that's always visible.
+primitive: radio
+---
+
+<ComponentPreview name="radio-group-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/radio-group
+```
+
+## Usage
+
+```tsx
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+
+<RadioGroup aria-label="Shipping speed" defaultValue="standard">
+  <Label>
+    <RadioGroupItem value="standard" />
+    Standard
+  </Label>
+  <Label>
+    <RadioGroupItem value="express" />
+    Express
+  </Label>
+</RadioGroup>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. Give it a `name` and it submits with its form. For a long list, use a [Select](/docs/components/select).
+
+## Composition
+
+```text
+RadioGroup
+├── RadioGroupItem      one for each option
+└── RadioGroupItem
+```
+
+## Examples
+
+### With descriptions
+
+Put each radio in its own horizontal [Field](/docs/components/field). In a `FieldSet`, the legend names the group.
+
+<ComponentPreview name="radio-group-descriptions" />
+
+### Cards
+
+Wrap each Field in a `FieldLabel` to make a card that can be pressed anywhere.
+
+<ComponentPreview name="radio-group-cards" />
+
+### In a row
+
+Add `flex-row` to lay the radios side by side. Set `disabled` on one radio, or on the group.
+
+<ComponentPreview name="radio-group-row" />
+
+### Required
+
+`required` blocks the form until something is picked. Submit the form to see the error.
+
+<ComponentPreview name="radio-group-required" />
+
+## Accessibility
+
+- Name the group with a `FieldLegend`, a `FieldLabel` or an `aria-label`, and give each radio its own label.
+- The group is one tab stop, so people don't have to tab through every option.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the picked radio, or the first one when nothing is picked. |
+| `Arrow keys` | Move to the next or previous radio and pick it. |
+| `Space` | Picks the focused radio. |
+| `Enter` | Submits the form it's in. |
+
+## API reference
+
+`RadioGroupItem` is called `Radio` in ui-sdk. See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/radio#api-reference) for more information.

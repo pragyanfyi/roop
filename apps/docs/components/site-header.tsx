@@ -30,7 +30,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="roop home"
-          className="rounded-md text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-md text-foreground outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <Logo className="h-5 w-auto" aria-hidden="true" />
         </Link>
@@ -41,7 +41,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isCurrentSection(pathname, item.href) ? "page" : undefined}
-                  className="rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                  className="rounded-md text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                 >
                   {item.title}
                 </Link>

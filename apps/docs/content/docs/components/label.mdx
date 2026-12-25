@@ -1,0 +1,54 @@
+---
+title: Label
+description: Names a form control, and passes a press on to it.
+primitive: label
+---
+
+<ComponentPreview name="label-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/label
+```
+
+## Usage
+
+```tsx
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+<Label htmlFor="email">Email</Label>
+<Input id="email" type="email" />
+```
+
+In a form, use a [Field](/docs/components/field) with a `FieldLabel` instead. It looks the same, needs no `id`, and connects a description and error too.
+
+## Examples
+
+### Around a control
+
+With the control inside the label, you don't need an `id`.
+
+<ComponentPreview name="label-wrapping" />
+
+### Disabled
+
+A label dims by itself when the disabled control is inside it or just before it. When the label comes first, set `disabled` on it.
+
+<ComponentPreview name="label-disabled" />
+
+## Accessibility
+
+- It also names controls a plain `<label>` can't, like a radio group or slider.
+- Pressing it focuses a text field, and toggles a checkbox or switch.
+
+## API reference
+
+### Label
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | Dims the label. It doesn't disable the control. |
+
+For the other props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/label#api-reference).

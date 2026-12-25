@@ -38,11 +38,13 @@ roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweak
 npx shadcn add @roop/theme
 
 # any shadcn preset, from ui.shadcn.com/create
-npx shadcn apply --preset <code>
+npx shadcn apply --preset <code> --only theme,font
 
 # any tweakcn theme
 npx shadcn add https://tweakcn.com/r/themes/<name>.json
 ```
+
+Keep `--only theme,font` on the preset command. Without it, shadcn also reinstalls the components it knows, like Button, and replaces roop's with its own.
 
 Whichever you apply last wins. Installing a roop component never overwrites your theme. It only adds the tokens your project is missing, such as roop's motion tokens.
 

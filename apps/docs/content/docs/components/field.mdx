@@ -1,0 +1,114 @@
+---
+title: Field
+description: Connects a form control to its label, description and error.
+primitive: field
+---
+
+<ComponentPreview name="field-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/field
+```
+
+## Usage
+
+```tsx
+import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+
+<Field name="username">
+  <FieldLabel>Username</FieldLabel>
+  <Input required />
+  <FieldDescription>This is your public name.</FieldDescription>
+  <FieldError />
+</Field>
+```
+
+You don't need an `id` or `htmlFor`: roop's controls join the field around them. Set `name`, `disabled` and `invalid` on the field, and the control takes them.
+
+## Composition
+
+```text
+Field
+├── FieldLabel
+├── Input               or any other roop control
+├── FieldDescription
+└── FieldError          shows only while the field is invalid
+```
+
+To group fields under a title:
+
+```text
+FieldSet
+├── FieldLegend
+├── FieldDescription
+└── FieldGroup          stacks the fields
+    ├── Field
+    └── Field
+```
+
+A choice card uses `FieldContent` and `FieldTitle` too, as in [the example below](#choice-cards).
+
+## Examples
+
+### Checkboxes and switches
+
+`orientation="horizontal"` puts a small control beside its label. The control goes on the side you write it: before the label, or after it at the end of the row.
+
+<ComponentPreview name="field-horizontal" />
+
+### Validation
+
+Errors show after someone tries to submit, and clear as they fix them. Use `match` to write a message for each problem, or leave `FieldError` empty for the browser's own.
+
+<ComponentPreview name="field-validation" />
+
+### Errors from your server
+
+Set `invalid` to show an error the browser can't find, like a taken username. Give that `FieldError` a bare `match` so it shows whenever the field is invalid.
+
+<ComponentPreview name="field-server-error" />
+
+### Field set
+
+Groups related fields under a legend. Set `disabled` on it to disable every field inside.
+
+<ComponentPreview name="field-set" />
+
+### Choice cards
+
+Wrap a whole Field in a `FieldLabel` to make a card that can be pressed anywhere. Inside it, name the control with a `FieldTitle`. This works with a [Checkbox](/docs/components/checkbox) or a [Radio Group](/docs/components/radio-group#cards).
+
+<ComponentPreview name="field-cards" />
+
+## Accessibility
+
+- The label names the control, and the description and error describe it, so screen readers read all three.
+- After a failed submit, focus moves to the first invalid control.
+- `FieldSet` and `FieldLegend` are a native `<fieldset>` and `<legend>`. Keep the legend first. It also names a checkbox group or radio group inside the set.
+
+## API reference
+
+### Field
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"vertical" \| "horizontal"` | `"vertical"` | Puts the label above the control or beside it. |
+
+### FieldLegend
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"legend" \| "label"` | `"legend"` | Its text size. `label` matches a field's label, for a group of options. |
+
+### FieldContent
+
+A `<div>` that stacks a `FieldTitle` and `FieldDescription` beside the control. It takes a `<div>`'s props.
+
+### FieldTitle
+
+A `FieldLabel` for a field that's already inside a label, like a choice card. It takes the same props.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/field#api-reference).
