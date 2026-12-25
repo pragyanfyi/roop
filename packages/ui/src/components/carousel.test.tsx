@@ -323,7 +323,7 @@ describe("Carousel", () => {
         </CarouselPrevious>
       </Places>,
     );
-    expect(next()).toHaveClass("size-10", "rounded-full", "border");
+    expect(next()).toHaveClass("size-9", "rounded-full", "border-input");
     const back = screen.getByRole("button", { name: "Back" });
     expect(back).toHaveClass("bg-secondary", "h-8", "rounded-lg");
     expect(back).not.toHaveClass("rounded-full");

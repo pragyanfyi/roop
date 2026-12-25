@@ -10,7 +10,7 @@ const badgeVariants = cva(
     "inline-flex h-5 w-fit max-w-full shrink-0 items-center justify-center-safe gap-1 px-2",
     "overflow-hidden rounded-4xl border border-transparent text-xs font-medium whitespace-nowrap",
     "outline-none transition duration-(--duration-normal) ease-out",
-    "focus-visible:ring-3 focus-visible:ring-ring",
+    "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "has-data-[icon=inline-start]:ps-1.5 has-data-[icon=inline-end]:pe-1.5",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
   ],

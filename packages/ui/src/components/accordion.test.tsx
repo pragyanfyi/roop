@@ -67,8 +67,7 @@ describe("Accordion", () => {
     await press("Shipping");
     const region = screen.getByRole("region", { name: "Shipping" });
     expect(accordionPanelAnimation).toContain("h-(--accordion-panel-height)");
-    expect(region).toHaveClass("h-(--accordion-panel-height)", "overflow-hidden", "text-sm");
-    expect(region).toHaveClass("data-starting-style:h-0", "data-ending-style:h-0");
+    expect(region).toHaveClass("h-(--accordion-panel-height)", "panel-clip", "text-sm");
     expect(region).not.toHaveClass("pb-4");
     const content = region.querySelector("[data-slot=accordion-panel-content]");
     expect(content).toHaveClass("pb-4");

@@ -50,12 +50,13 @@ function OtpInputSlot({ className, ...props }: OtpInputSlotProps) {
   return (
     <OtpInputSlotPrimitive
       className={cn(
-        "pointer-events-none relative flex size-10 items-center justify-center",
-        "border-y border-r border-input text-sm text-foreground",
+        "pointer-events-none relative flex size-9 items-center justify-center",
+        "border-y border-r border-input text-sm text-foreground shadow-xs dark:bg-input/30",
         "first:rounded-l-lg first:border-l last:rounded-r-lg",
         "transition duration-(--duration-normal) ease-out",
-        "data-active:z-10 data-active:ring-3 data-active:ring-ring",
+        "data-active:z-10 data-active:border-ring data-active:ring-3 data-active:ring-ring/50",
         "group-has-[input[aria-invalid=true]]/otp-input:border-destructive",
+        "group-has-[input[aria-invalid=true]]/otp-input:data-active:border-destructive",
         "group-has-[input[aria-invalid=true]]/otp-input:data-active:ring-destructive/30",
         "data-fake-caret:after:h-4 data-fake-caret:after:w-px data-fake-caret:after:bg-foreground",
         "motion-safe:data-fake-caret:after:animate-pulse",

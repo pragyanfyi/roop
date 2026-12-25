@@ -72,6 +72,8 @@
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
   --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  /* a hairline along surfaces like cards, not controls, on top of their shadow; `0 0 transparent` turns it off */
+  --edge: 0 1px 0 0 color-mix(in oklab, var(--foreground) 5%, transparent);
 
   /* motion */
   --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -127,6 +129,9 @@
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.552 0.016 285.938);
+
+  /* light comes from above, so in the dark the hairline is a highlight on top */
+  --edge: 0 -1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent);
 }
 
 /* ------------------------------------------------------------------ */
@@ -197,6 +202,11 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+  --shadow-edge: var(--edge), var(--shadow-xs);
+  --shadow-edge-md: var(--edge), var(--shadow-md);
+  --shadow-edge-lg: var(--edge), var(--shadow-lg);
+  --shadow-raised: 0 1px 2px 0 color-mix(in oklab, var(--primary) 24%, transparent);
+  --shadow-raised-destructive: 0 1px 2px 0 color-mix(in oklab, var(--destructive) 24%, transparent);
 
   --ease-out: var(--motion-ease-out);
   --ease-in-out: var(--motion-ease-in-out);
@@ -338,6 +348,26 @@
   top: calc(var(--visual-viewport-top, 0px) + var(--visual-viewport-height, 100dvh) / 2);
   translate: 0 -50%;
   max-height: calc(var(--visual-viewport-height, 100dvh) - --spacing(8));
+}
+
+/* Panel clip: a Collapsible or Accordion panel hides its overflow only while its height animates. Once
+   open it shows it, so focus rings and shadows at the content's edges aren't cut off. `overflow`
+   can't animate, so on open it waits out the height's duration, then switches; on close it switches
+   at once. The collapsible and accordion items in registry.json carry copies of this block;
+   registry.test.ts keeps them in sync. */
+@utility panel-clip {
+  overflow: visible;
+  transition-property: height, overflow;
+  transition-duration: var(--duration-normal), 0s;
+  transition-delay: 0s, var(--duration-normal);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+
+  &:is([data-starting-style], [data-ending-style]) {
+    height: 0;
+    overflow: hidden;
+    transition-delay: 0s;
+  }
 }
 
 /* Menu icon inset: while a menu's items have icons, the items, submenu triggers and group labels

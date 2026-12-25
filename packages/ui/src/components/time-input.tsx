@@ -21,11 +21,14 @@ function TimeInput({ className, children, ...props }: TimeInputProps) {
   return (
     <TimeInputPrimitive
       className={cn(
-        "flex h-10 w-fit min-w-0 items-center rounded-lg border border-input bg-transparent px-3",
-        "text-sm text-foreground tabular-nums",
+        "flex h-9 w-fit min-w-0 items-center rounded-lg border border-input bg-transparent bg-clip-padding px-3",
+        "text-foreground tabular-nums",
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "transition duration-(--duration-normal) ease-out",
-        "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
         "aria-invalid:border-destructive data-invalid:border-destructive",
+        "aria-invalid:has-[input:focus-visible]:border-destructive",
+        "data-invalid:has-[input:focus-visible]:border-destructive",
         "aria-invalid:has-[input:focus-visible]:ring-destructive/30",
         "data-invalid:has-[input:focus-visible]:ring-destructive/30",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",

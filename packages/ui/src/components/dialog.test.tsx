@@ -237,6 +237,8 @@ describe("Dialog", () => {
     const footer = dialog.querySelector('[data-slot="dialog-footer"]');
     expect(header).toHaveClass("px-6");
     expect(body).toHaveClass("overflow-y-auto", "min-h-0");
+    // Room for a field's focus ring, which the scrolling body would clip.
+    expect(body).toHaveClass("-my-1", "py-1");
     expect(footer).toHaveClass("flex-col-reverse", "sm:justify-end");
   });
 });

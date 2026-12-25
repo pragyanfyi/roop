@@ -47,7 +47,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "gap-1 rounded-lg bg-muted p-1 text-muted-foreground",
+        default: "rounded-lg bg-muted p-0.75 text-muted-foreground",
         line: [
           "gap-2 border-border text-muted-foreground",
           "data-[orientation=horizontal]:border-b data-[orientation=vertical]:border-s",
@@ -73,7 +73,7 @@ const tabsIndicatorVariants = cva(
         default: [
           "-z-10 top-(--active-tab-top) left-(--active-tab-left)",
           "h-(--active-tab-height) w-(--active-tab-width)",
-          "rounded-md bg-background shadow-xs",
+          "rounded-md border border-transparent bg-background shadow-sm dark:border-input dark:bg-input/30",
         ],
         line: [
           "rounded-full bg-foreground",
@@ -122,11 +122,11 @@ function TabsList({ className, variant, children, ...props }: TabsListProps) {
 
 const tabsTabVariants = cva(
   [
-    "relative inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap",
-    "rounded-md px-3 text-sm font-medium text-muted-foreground outline-none select-none",
+    "relative inline-flex h-7.5 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap",
+    "rounded-md border border-transparent px-2.5 text-sm font-medium text-muted-foreground outline-none select-none",
     "transition-colors duration-(--duration-fast) ease-out",
     "hover:text-foreground data-selected:text-foreground",
-    "focus-visible:ring-3 focus-visible:ring-ring",
+    "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
     "data-disabled:hover:text-muted-foreground",
     "data-[orientation=vertical]:justify-start",
@@ -184,7 +184,7 @@ function TabsPanel({ className, ...props }: TabsPanelProps) {
   return (
     <TabsPanelPrimitive
       className={cn(
-        "min-w-0 flex-1 rounded-md text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring",
+        "min-w-0 flex-1 rounded-md text-sm outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "transition-opacity duration-(--duration-fast) ease-out",
         "data-starting-style:opacity-0 data-ending-style:hidden motion-reduce:transition-none",
         className,

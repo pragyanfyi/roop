@@ -100,7 +100,7 @@ function DialogBackdrop({ className, ...props }: DialogBackdropProps) {
 const dialogContentVariants = cva(
   [
     "group/dialog dialog-position fixed inset-x-4 z-50 mx-auto flex flex-col gap-4 overflow-hidden",
-    "rounded-xl border bg-popover py-6 text-popover-foreground shadow-lg outline-none",
+    "rounded-xl border bg-popover py-6 text-popover-foreground shadow-edge-lg outline-none",
     "transition duration-(--duration-normal) ease-out",
     "data-starting-style:scale-95 data-starting-style:opacity-0",
     "data-ending-style:scale-95 data-ending-style:opacity-0",
@@ -166,8 +166,8 @@ function DialogContent<Payload = unknown>({
               <DialogClose
                 aria-label={closeLabel}
                 variant="ghost"
-                size="icon"
-                className="absolute end-3 top-3 size-8 rounded-md text-muted-foreground hover:text-foreground"
+                size="icon-sm"
+                className="absolute end-3 top-3 rounded-md text-muted-foreground hover:text-foreground"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -215,7 +215,7 @@ type DialogTitleProps = Omit<React.ComponentProps<typeof DialogTitlePrimitive>, 
 function DialogTitle({ className, ...props }: DialogTitleProps) {
   return (
     <DialogTitlePrimitive
-      className={cn("text-lg leading-snug font-semibold tracking-tight", className)}
+      className={cn("text-base leading-snug font-medium", className)}
       {...props}
     />
   );
@@ -241,13 +241,14 @@ function DialogDescription({ className, ...props }: DialogDescriptionProps) {
 type DialogBodyProps = React.ComponentProps<"div">;
 
 // The dialog's main content. When the dialog reaches the screen's edge it scrolls on its own, so the
-// header and footer stay put.
+// header and footer stay put. Scrolling clips at its edges, so it reaches 4px past its content above
+// and below, room for the focus ring of a field sitting there.
 function DialogBody({ className, ...props }: DialogBodyProps) {
   return (
     <div
       data-slot="dialog-body"
       className={cn(
-        "min-h-0 flex-auto overflow-y-auto overscroll-contain px-6 text-sm",
+        "-my-1 min-h-0 flex-auto overflow-y-auto overscroll-contain px-6 py-1 text-sm",
         "group-data-closable/dialog:first:pe-12",
         className,
       )}
@@ -257,18 +258,19 @@ function DialogBody({ className, ...props }: DialogBodyProps) {
 }
 
 type DialogFooterProps = React.ComponentProps<"div"> & {
-  /** Draws a border above the footer, separating it from a scrolling body. */
+  /** Sets the footer apart from the body as a muted band with a border above it. */
   bordered?: boolean;
 };
 
 // The actions, at the end of the row; on narrow screens they stack with the first action at the
-// bottom, so put the main action last.
+// bottom, so put the main action last. `bordered` fills it with
+// a muted band down to the dialog's bottom edge.
 function DialogFooter({ className, bordered, ...props }: DialogFooterProps) {
   return (
     <div
       data-slot="dialog-footer"
       className={cn(
-        bordered && "border-t pt-4",
+        bordered && "-mb-6 border-t bg-muted/50 py-4",
         "flex shrink-0 flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end",
         className,
       )}

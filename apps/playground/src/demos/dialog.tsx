@@ -86,7 +86,7 @@ export function DialogDemo() {
                   </Field>
                 </FieldGroup>
               </DialogBody>
-              <DialogFooter>
+              <DialogFooter bordered>
                 <DialogClose>Cancel</DialogClose>
                 <Button type="submit" value="profile">
                   Save changes

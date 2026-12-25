@@ -17,7 +17,7 @@ const segmentedControlItemVariants = cva(
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium",
     "text-muted-foreground outline-none select-none",
     "transition duration-(--duration-fast) ease-out",
-    "hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring",
+    "hover:text-foreground focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
     "data-checked:text-foreground",
     "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:text-muted-foreground",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -26,8 +26,8 @@ const segmentedControlItemVariants = cva(
     variants: {
       size: {
         sm: "h-7 min-w-7 px-2.5 text-sm",
-        md: "h-9 min-w-9 px-3 text-sm",
-        lg: "h-11 min-w-11 px-4 text-base",
+        md: "h-8 min-w-8 px-3 text-sm",
+        lg: "h-9 min-w-9 px-4 text-sm",
       },
     },
     defaultVariants: {

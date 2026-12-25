@@ -59,11 +59,13 @@ function TokenInputEditor({ className, ...props }: TokenInputEditorProps) {
   return (
     <TokenInputEditorPrimitive
       className={cn(
-        "min-h-16 w-full min-w-0 cursor-text overflow-y-auto rounded-lg border border-input bg-transparent px-3 py-2 text-sm text-foreground",
+        "min-h-16 w-full min-w-0 cursor-text overflow-y-auto rounded-lg border border-input bg-transparent bg-clip-padding px-3 py-2 text-foreground",
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "outline-none transition duration-(--duration-normal) ease-out",
         "token-input-placeholder",
-        "focus-visible:ring-3 focus-visible:ring-ring",
-        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+        "aria-invalid:focus-visible:ring-destructive/30",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
@@ -91,7 +93,7 @@ function TokenInputToken({ className, ...props }: TokenInputTokenProps) {
         "transition duration-(--duration-fast) ease-out",
         "[&_svg]:size-3 [&_svg]:shrink-0",
         "has-data-[slot=token-input-token-remove]:pe-0.5",
-        "data-selected:ring-2 data-selected:ring-ring selection:bg-transparent",
+        "data-selected:border-ring data-selected:ring-2 data-selected:ring-ring/50 selection:bg-transparent",
         "data-pending:animate-pulse data-pending:text-muted-foreground motion-reduce:data-pending:animate-none",
         "data-unresolved:border-dashed data-unresolved:border-muted-foreground data-unresolved:bg-transparent",
         className,

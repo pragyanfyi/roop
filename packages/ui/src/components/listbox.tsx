@@ -51,13 +51,16 @@ function Listbox<T = string, Multiple extends boolean | undefined = false>({
   return (
     <ListboxPrimitive<T, Multiple>
       className={cn(
-        "group/listbox flex max-h-72 w-full min-w-0 flex-col overflow-y-auto overscroll-contain rounded-lg border border-input p-1 text-sm text-foreground",
+        "group/listbox flex max-h-72 w-full min-w-0 flex-col overflow-y-auto overscroll-contain rounded-lg border border-input bg-clip-padding p-1 text-sm text-foreground",
+        "shadow-xs dark:bg-input/30",
         "scroll-py-1 outline-none transition duration-(--duration-normal) ease-out",
         "data-[orientation=horizontal]:flex-row data-[orientation=horizontal]:flex-wrap data-[orientation=horizontal]:gap-1",
         // Focus sits on an option, or on the list itself with `virtualFocus`.
-        "focus-visible:ring-3 focus-visible:ring-ring",
-        "has-[[role=option]:focus-visible]:ring-3 has-[[role=option]:focus-visible]:ring-ring",
-        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "has-[[role=option]:focus-visible]:border-ring has-[[role=option]:focus-visible]:ring-3 has-[[role=option]:focus-visible]:ring-ring/50",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+        "aria-invalid:focus-visible:ring-destructive/30",
+        "aria-invalid:has-[[role=option]:focus-visible]:border-destructive",
         "aria-invalid:has-[[role=option]:focus-visible]:ring-destructive/30",
         // A disabled list dims as a whole, so its options, disabled with it, don't dim again.
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",

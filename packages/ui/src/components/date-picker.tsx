@@ -64,10 +64,12 @@ function DatePickerGroup({ className, ...props }: DatePickerGroupProps) {
     <div
       data-slot="date-picker-group"
       className={cn(
-        "flex h-10 w-full min-w-0 items-center gap-1 rounded-lg border border-input ps-3 pe-1",
+        "flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-clip-padding ps-3 pe-1",
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "transition duration-(--duration-normal) ease-out",
-        "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
         "has-[input[aria-invalid=true]]:border-destructive",
+        "has-[input[aria-invalid=true]:focus-visible]:border-destructive",
         "has-[input[aria-invalid=true]:focus-visible]:ring-destructive/30",
         "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-input/50",
         className,
@@ -91,7 +93,7 @@ function DatePickerInput({ className, ...props }: DatePickerInputProps) {
   return (
     <DatePickerInputPrimitive
       className={cn(
-        "h-full w-full min-w-0 flex-1 bg-transparent text-sm text-foreground tabular-nums",
+        "h-full w-full min-w-0 flex-1 bg-transparent text-foreground tabular-nums",
         "outline-none placeholder:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,
@@ -109,7 +111,7 @@ function DatePickerSeparator({ className, children, ...props }: DatePickerSepara
     <span
       aria-hidden="true"
       data-slot="date-picker-separator"
-      className={cn("shrink-0 px-1 text-sm text-muted-foreground", className)}
+      className={cn("shrink-0 px-1 text-muted-foreground", className)}
       {...props}
     >
       {children ?? "–"}
@@ -119,7 +121,7 @@ function DatePickerSeparator({ className, children, ...props }: DatePickerSepara
 
 const iconButtonClasses = cn(
   buttonVariants({ variant: "ghost", size: "icon" }),
-  "size-8 rounded-md text-muted-foreground hover:text-foreground",
+  "size-7 rounded-md text-muted-foreground hover:text-foreground",
 );
 
 type DatePickerTriggerProps = Omit<
@@ -200,7 +202,7 @@ function DatePickerContent({
     <DatePickerContentPrimitive
       sideOffset={sideOffset}
       className={cn(
-        "z-50 flex w-max gap-3 rounded-xl border bg-popover p-3 text-popover-foreground shadow-md outline-none",
+        "z-50 flex w-max gap-3 rounded-xl border bg-popover p-3 text-popover-foreground shadow-edge-md outline-none",
         "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
         "data-starting-style:scale-95 data-starting-style:opacity-0",
         "data-ending-style:scale-95 data-ending-style:opacity-0",

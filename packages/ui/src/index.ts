@@ -164,6 +164,8 @@ export {
   type CardDescriptionProps,
   CardFooter,
   type CardFooterProps,
+  CardFrame,
+  type CardFrameProps,
   CardHeader,
   type CardHeaderProps,
   type CardProps,

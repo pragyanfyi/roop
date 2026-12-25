@@ -68,7 +68,7 @@ describe("AlertDialog", () => {
   it("draws the trigger like a Button", () => {
     render(<DeleteProject />);
     const trigger = screen.getByRole("button", { name: "Delete project" });
-    expect(trigger).toHaveClass("bg-destructive", "text-destructive-foreground", "h-10");
+    expect(trigger).toHaveClass("bg-destructive", "text-destructive-foreground", "h-9");
     expect(trigger).toHaveAttribute("data-slot", "alert-dialog-trigger");
   });
 
@@ -85,7 +85,7 @@ describe("AlertDialog", () => {
     expect(dialog).toHaveAccessibleDescription("Its files and history are removed for good.");
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(dialog).toHaveClass("bg-card", "text-card-foreground", "rounded-xl", "max-w-md");
-    expect(within(dialog).getByRole("heading", { level: 2 })).toHaveClass("font-semibold");
+    expect(within(dialog).getByRole("heading", { level: 2 })).toHaveClass("font-medium");
     const backdrop = document.querySelector("[data-slot=alert-dialog-backdrop]");
     expect(backdrop).toHaveClass("bg-background/80");
     expect(backdrop).toHaveAttribute("data-open");

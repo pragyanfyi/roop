@@ -76,7 +76,7 @@ describe("TriggerMenu", () => {
       "min-h-16",
       "rounded-lg",
       "border-input",
-      "focus-visible:ring-ring",
+      "focus-visible:ring-ring/50",
     );
   });
 
@@ -89,7 +89,7 @@ describe("TriggerMenu", () => {
       "bg-popover",
       "text-popover-foreground",
       "rounded-xl",
-      "shadow-md",
+      "shadow-edge-md",
     );
     expect(options()).toEqual(["Hollis Grant", "Inès Moreau", "Kofi Mensah", "Wren Takahashi"]);
     await type("in");
@@ -126,7 +126,7 @@ describe("TriggerMenu", () => {
     );
     const input = screen.getByRole("combobox", { name: "Task" });
     expect(input.tagName).toBe("INPUT");
-    expect(input).toHaveClass("h-10");
+    expect(input).toHaveClass("h-9");
     expect(input).not.toHaveClass("min-h-16");
     await type("@", input);
     expect(input).toHaveAttribute("aria-expanded", "true");

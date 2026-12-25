@@ -44,7 +44,14 @@ describe("TokenInput", () => {
     const editor = screen.getByRole("textbox", { name: "Message" });
     expect(editor).toHaveAttribute("aria-multiline", "true");
     expect(editor).toHaveAttribute("contenteditable", "true");
-    expect(editor).toHaveClass("min-h-16", "rounded-lg", "border-input", "px-3", "py-2", "text-sm");
+    expect(editor).toHaveClass(
+      "min-h-16",
+      "rounded-lg",
+      "border-input",
+      "px-3",
+      "py-2",
+      "text-base",
+    );
   });
 
   it("shows its placeholder while empty", async () => {

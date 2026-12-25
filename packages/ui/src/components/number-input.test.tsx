@@ -195,7 +195,7 @@ describe("NumberInput", () => {
       "tabular-nums",
       "order-first",
     );
-    expect(screen.getByRole("button", { name: "Increase" })).toHaveClass("size-8", "order-last");
+    expect(screen.getByRole("button", { name: "Increase" })).toHaveClass("size-7", "order-last");
   });
 });
 

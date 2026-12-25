@@ -104,7 +104,7 @@ describe("Toolbar", () => {
     const link = button("Link");
     expect(link).toHaveAttribute("data-slot", "toolbar-button");
     expect(link).toHaveClass("h-8", "min-w-8", "bg-transparent", "hover:bg-muted");
-    expect(link).not.toHaveClass("border");
+    expect(link).not.toHaveClass("border-input");
     const separators = toolbar.querySelectorAll("[data-slot=toolbar-separator]");
     expect(separators).toHaveLength(2);
     for (const separator of separators) {

@@ -101,7 +101,7 @@ function CommandInput({ className, ...props }: CommandInputProps) {
       </svg>
       <CommandInputPrimitive
         className={cn(
-          "flex h-10 w-full min-w-0 bg-transparent py-3 text-sm outline-none",
+          "flex h-full w-full min-w-0 bg-transparent text-base outline-none md:text-sm",
           "placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
           className,
         )}

@@ -22,14 +22,16 @@ function Checkbox({ className, children, ...props }: CheckboxProps) {
   return (
     <CheckboxPrimitive
       className={cn(
-        "peer inline-flex size-4 shrink-0 items-center justify-center rounded-xs border border-input bg-transparent text-primary-foreground",
+        "peer inline-flex size-4 shrink-0 items-center justify-center rounded-xs border border-input bg-transparent text-primary-foreground shadow-xs dark:bg-input/30",
         "outline-none transition duration-(--duration-fast) ease-out",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-checked:border-primary data-checked:bg-primary",
         "data-indeterminate:border-primary data-indeterminate:bg-primary",
-        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+        "aria-invalid:focus-visible:ring-destructive/30",
         "aria-invalid:data-checked:border-destructive aria-invalid:data-indeterminate:border-destructive",
-        "in-aria-invalid:border-destructive in-aria-invalid:focus-visible:ring-destructive/30",
+        "in-aria-invalid:border-destructive in-aria-invalid:focus-visible:border-destructive",
+        "in-aria-invalid:focus-visible:ring-destructive/30",
         "in-aria-invalid:data-checked:border-destructive in-aria-invalid:data-indeterminate:border-destructive",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,

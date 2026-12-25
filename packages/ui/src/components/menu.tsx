@@ -74,7 +74,7 @@ function MenuContextTrigger({ className, ...props }: MenuContextTriggerProps) {
   return (
     <MenuContextTriggerPrimitive
       className={cn(
-        "outline-none select-none focus-visible:ring-3 focus-visible:ring-ring",
+        "outline-none select-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}
@@ -84,7 +84,7 @@ function MenuContextTrigger({ className, ...props }: MenuContextTriggerProps) {
 
 const contentClasses = cn(
   "z-50 flex max-h-(--available-height) min-w-40 max-w-(--available-width) flex-col overflow-y-auto overscroll-contain",
-  "rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+  "rounded-xl border bg-popover p-1 text-popover-foreground shadow-edge-md outline-none",
   "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
   "data-starting-style:opacity-0 data-ending-style:opacity-0",
   "data-[presentation=popover]:data-starting-style:scale-95",

@@ -14,11 +14,10 @@ import { cn } from "#/lib/utils";
 // it too). The panel measures its content into `--collapsible-panel-height` and grows from 0 to it
 // on open (`data-starting-style`), then back to 0 on close (`data-ending-style`). It reads the
 // motion tokens, which drop to 0ms under reduced motion. Put padding on a child, not on the panel,
-// so a closed panel collapses fully.
+// so a closed panel collapses fully. `panel-clip` (in styles.css) hides overflow only while the
+// height moves, so focus rings at the content's edges show in full once it's open.
 const collapsiblePanelAnimation = cn(
-  "h-(--collapsible-panel-height) overflow-hidden",
-  "transition-all duration-(--duration-normal) ease-out motion-reduce:transition-none",
-  "data-starting-style:h-0 data-ending-style:h-0",
+  "h-(--collapsible-panel-height) panel-clip motion-reduce:transition-none",
 );
 
 type CollapsibleProps = Omit<React.ComponentProps<typeof CollapsiblePrimitive>, "className"> & {

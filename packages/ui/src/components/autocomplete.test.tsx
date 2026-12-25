@@ -56,10 +56,10 @@ describe("Autocomplete", () => {
   it("looks like Input", () => {
     render(<Fruit />);
     expect(screen.getByRole("combobox", { name: "Fruit" })).toHaveClass(
-      "h-10",
+      "h-9",
       "rounded-lg",
       "border-input",
-      "focus-visible:ring-ring",
+      "focus-visible:ring-ring/50",
     );
   });
 
@@ -70,7 +70,7 @@ describe("Autocomplete", () => {
     expect(listbox.closest("[data-slot=autocomplete-content]")).toHaveClass(
       "bg-popover",
       "text-popover-foreground",
-      "shadow-md",
+      "shadow-edge-md",
       "rounded-xl",
     );
     expect(

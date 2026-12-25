@@ -151,11 +151,13 @@ function ComboboxInputGroup({ className, ref, ...props }: ComboboxInputGroupProp
         ref={groupRef}
         data-slot="combobox-input-group"
         className={cn(
-          "flex min-h-10 w-full min-w-0 items-center gap-1 rounded-lg border border-input ps-3 pe-1",
+          "flex min-h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-clip-padding ps-3 pe-1",
+          "text-base shadow-xs md:text-sm dark:bg-input/30",
           "transition duration-(--duration-normal) ease-out",
           "has-data-[slot=combobox-chips]:ps-1",
-          "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+          "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
           "has-[input[aria-invalid=true]]:border-destructive",
+          "has-[input[aria-invalid=true]:focus-visible]:border-destructive",
           "has-[input[aria-invalid=true]:focus-visible]:ring-destructive/30",
           "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-input/50",
           className,
@@ -179,7 +181,7 @@ function ComboboxInput({ className, ...props }: ComboboxInputProps) {
   return (
     <ComboboxInputPrimitive
       className={cn(
-        "w-full min-w-0 bg-transparent text-sm text-foreground outline-none",
+        "w-full min-w-0 bg-transparent text-foreground outline-none",
         "placeholder:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
         inChips
@@ -187,10 +189,12 @@ function ComboboxInput({ className, ...props }: ComboboxInputProps) {
           : inGroup
             ? "h-8 flex-1"
             : cn(
-                "h-10 rounded-lg border border-input px-3",
+                "h-9 rounded-lg border border-input bg-clip-padding px-3",
+                "text-base shadow-xs md:text-sm dark:bg-input/30",
                 "transition duration-(--duration-normal) ease-out",
-                "focus-visible:ring-3 focus-visible:ring-ring",
-                "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+                "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+                "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+                "aria-invalid:focus-visible:ring-destructive/30",
               ),
         className,
       )}
@@ -201,7 +205,7 @@ function ComboboxInput({ className, ...props }: ComboboxInputProps) {
 
 const iconButtonClasses = cn(
   buttonVariants({ variant: "ghost", size: "icon" }),
-  "size-8 shrink-0 rounded-md text-muted-foreground hover:text-foreground",
+  "size-7 shrink-0 rounded-md text-muted-foreground hover:text-foreground",
 );
 
 type ComboboxTriggerProps = Omit<
@@ -287,7 +291,7 @@ function ComboboxChips({ className, ...props }: ComboboxChipsProps) {
   return (
     <InChipsContext.Provider value={true}>
       <ComboboxChipsPrimitive
-        className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1.5", className)}
+        className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-1 py-1", className)}
         {...props}
       />
     </InChipsContext.Provider>
@@ -309,7 +313,7 @@ function ComboboxChip<T = string>({ className, children, ...props }: ComboboxChi
       className={cn(
         "inline-flex h-6 max-w-full min-w-0 items-center gap-1 rounded-md bg-secondary px-2 text-xs font-medium text-secondary-foreground",
         "has-data-[slot=combobox-chip-remove]:pe-0.5",
-        "outline-none focus-visible:ring-3 focus-visible:ring-ring",
+        "outline-none focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}
@@ -341,7 +345,7 @@ function ComboboxChipRemove({ className, children, ...props }: ComboboxChipRemov
         "inline-flex size-5 shrink-0 items-center justify-center rounded-sm text-muted-foreground",
         "outline-none transition duration-(--duration-fast) ease-out",
         "hover:bg-foreground/10 hover:text-foreground",
-        "focus-visible:ring-2 focus-visible:ring-ring",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-2 focus-visible:ring-ring/50",
         "data-disabled:hidden [&_svg]:size-3",
         className,
       )}
@@ -413,7 +417,7 @@ function ComboboxContent({ className, sideOffset = 4, anchor, ...props }: Combob
       anchor={anchor ?? groupAnchor ?? undefined}
       className={cn(
         "z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-48 flex-col overflow-hidden",
-        "rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        "rounded-xl border bg-popover p-1 text-popover-foreground shadow-edge-md outline-none",
         "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
         "data-starting-style:scale-95 data-starting-style:opacity-0",
         "data-ending-style:scale-95 data-ending-style:opacity-0",

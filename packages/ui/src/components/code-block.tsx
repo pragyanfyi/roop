@@ -14,8 +14,8 @@ import { cn } from "#/lib/utils";
 const codeBlockVariants = cva(
   [
     "group/code-block relative flex w-full min-w-0 flex-col overflow-hidden rounded-lg border bg-card",
-    "transition-shadow duration-(--duration-normal) ease-out",
-    "has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring",
+    "transition duration-(--duration-normal) ease-out",
+    "has-[>[data-slot=code-block-content]:focus-visible]:border-ring has-[>[data-slot=code-block-content]:focus-visible]:ring-3 has-[>[data-slot=code-block-content]:focus-visible]:ring-ring/50",
   ],
   {
     variants: {

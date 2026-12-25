@@ -139,9 +139,9 @@ function FileInputDropzone({
               variant === "composer"
                 ? cn(
                     "items-stretch gap-2 p-2",
-                    "has-[textarea:focus-visible]:ring-3 has-[textarea:focus-visible]:ring-ring",
-                    "[&_textarea]:min-h-10 [&_textarea]:border-0 [&_textarea]:px-1 [&_textarea]:py-1",
-                    "[&_textarea]:focus-visible:ring-0",
+                    "has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-3 has-[textarea:focus-visible]:ring-ring/50",
+                    "[&_textarea]:min-h-9 [&_textarea]:border-0 [&_textarea]:px-1 [&_textarea]:py-1",
+                    "[&_textarea]:bg-transparent [&_textarea]:shadow-none [&_textarea]:focus-visible:ring-0",
                   )
                 : cn(
                     "items-center justify-center border-dashed text-center",
@@ -282,7 +282,7 @@ function FileInputItem({ className, children, ...props }: FileInputItemProps) {
       className={cn(
         "relative flex min-w-0 rounded-lg border bg-card text-sm text-card-foreground",
         "outline-none transition duration-(--duration-fast) ease-out",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-disabled:opacity-50",
         variant === "grid" && "flex-col gap-1.5 p-1.5",
         variant === "inline" && "max-w-48 items-center gap-2 p-1.5 pe-1",

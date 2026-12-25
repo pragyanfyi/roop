@@ -46,7 +46,7 @@ function HoverCardTrigger({ className, ...props }: HoverCardTriggerProps) {
       className={cn(
         "w-fit rounded-xs font-medium text-foreground underline-offset-4 outline-none",
         "hover:underline data-open:underline",
-        "focus-visible:ring-3 focus-visible:ring-ring/50",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}
@@ -75,7 +75,7 @@ function HoverCardContent<Payload = unknown>({
     <HoverCardContentPrimitive<Payload>
       className={cn(
         "relative z-50 flex w-64 max-w-(--available-width) flex-col gap-4 rounded-xl border",
-        "bg-popover p-4 text-sm text-popover-foreground shadow-md outline-none",
+        "bg-popover p-4 text-sm text-popover-foreground shadow-edge-md outline-none",
         "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
         "data-starting-style:scale-95 data-starting-style:opacity-0",
         "data-ending-style:scale-95 data-ending-style:opacity-0",

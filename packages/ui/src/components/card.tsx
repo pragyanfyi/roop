@@ -10,10 +10,11 @@ import { cn } from "#/lib/utils";
 // Spacing comes from the card: it sets the vertical padding and the gap between parts, and each
 // part pads itself horizontally. `size="sm"` tightens both, read by the parts through
 // `group/card`. Pass `bordered` to a CardHeader or CardFooter to rule it off from the content; it
-// adds `border-b` or `border-t`, and the part then pads that side so the border sits midway
-// between it and the content. Adding the border class yourself, shadcn-style, works the same way.
+// adds `border-b` or `border-t`. A bordered header pads that side so the border sits midway between
+// it and the content; a bordered footer fills with a muted band down to the card's bottom edge.
+// Adding the border class yourself, shadcn-style, works the same way.
 const cardVariants = cva(
-  "group/card flex flex-col rounded-xl border bg-card text-card-foreground shadow-xs",
+  "group/card flex flex-col rounded-xl border bg-card text-card-foreground shadow-edge",
   {
     variants: {
       size: {
@@ -35,6 +36,25 @@ function Card({ className, size, ...props }: CardProps) {
       data-slot="card"
       data-size={size ?? "md"}
       className={cn(cardVariants({ size }), className)}
+      {...props}
+    />
+  );
+}
+
+type CardFrameProps = React.ComponentProps<"div">;
+
+// An optional muted tray around a Card, or a few stacked ones. A CardHeader or CardFooter placed
+// straight inside it sits on the tray, outside the card. Its corners are the card's plus the
+// tray's padding, so the two curves run parallel.
+function CardFrame({ className, ...props }: CardFrameProps) {
+  return (
+    <div
+      data-slot="card-frame"
+      className={cn(
+        "flex flex-col gap-1 rounded-2xl border bg-muted/50 p-1 text-card-foreground",
+        "*:data-[slot=card-footer]:py-3 *:data-[slot=card-header]:py-4",
+        className,
+      )}
       {...props}
     />
   );
@@ -73,7 +93,7 @@ function CardTitle({ className, ...props }: CardTitleProps) {
     <div
       data-slot="card-title"
       className={cn(
-        "text-base leading-snug font-semibold",
+        "text-base leading-snug font-medium",
         "group-data-[size=sm]/card:text-sm",
         className,
       )}
@@ -120,7 +140,7 @@ function CardContent({ className, ...props }: CardContentProps) {
 }
 
 type CardFooterProps = React.ComponentProps<"div"> & {
-  /** Draws a border above the footer, separating it from the content. */
+  /** Sets the footer apart from the content as a muted band with a border above it. */
   bordered?: boolean;
 };
 
@@ -134,7 +154,8 @@ function CardFooter({ className, bordered, ...props }: CardFooterProps) {
         bordered && "border-t",
         "flex items-center gap-2 px-6",
         "group-data-[size=sm]/card:px-4",
-        "[.border-t]:pt-6 group-data-[size=sm]/card:[.border-t]:pt-4",
+        "[.border-t]:-mb-6 [.border-t]:rounded-b-xl [.border-t]:bg-muted/50 [.border-t]:py-4",
+        "group-data-[size=sm]/card:[.border-t]:-mb-4 group-data-[size=sm]/card:[.border-t]:py-3",
         className,
       )}
       {...props}
@@ -147,6 +168,7 @@ export type {
   CardContentProps,
   CardDescriptionProps,
   CardFooterProps,
+  CardFrameProps,
   CardHeaderProps,
   CardProps,
   CardTitleProps,
@@ -157,6 +179,7 @@ export {
   CardContent,
   CardDescription,
   CardFooter,
+  CardFrame,
   CardHeader,
   CardTitle,
   cardVariants,

@@ -124,7 +124,7 @@ function NavigationMenuTrigger({ className, children, ...props }: NavigationMenu
         "group/navigation-menu-trigger",
         children == null && "px-2",
         "not-data-disabled:hover:bg-accent not-data-disabled:hover:text-accent-foreground",
-        "focus-visible:ring-3 focus-visible:ring-ring/50",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-open:bg-accent/50 data-open:text-accent-foreground",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -182,7 +182,7 @@ function NavigationMenuContent({ className, ...props }: NavigationMenuContentPro
         "rtl:data-[motion=to-start]:data-ending-style:translate-x-12",
         // On its own: a popup like Popover's, scaling from its trigger.
         "[&[popover]]:z-50 [&[popover]]:rounded-xl [&[popover]]:border [&[popover]]:bg-popover",
-        "[&[popover]]:p-1 [&[popover]]:shadow-md [&[popover]]:duration-(--duration-fast)",
+        "[&[popover]]:p-1 [&[popover]]:shadow-edge-md [&[popover]]:duration-(--duration-fast)",
         "[&[popover]]:origin-(--transform-origin)",
         "[&[popover]]:data-starting-style:scale-95 [&[popover]]:data-starting-style:opacity-0",
         "[&[popover]]:data-ending-style:scale-95 [&[popover]]:data-ending-style:opacity-0",
@@ -214,7 +214,7 @@ function NavigationMenuLink({ className, ...props }: NavigationMenuLinkProps) {
         "outline-none select-none",
         "transition-colors duration-(--duration-fast) ease-out",
         "hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent",
-        "focus-visible:text-accent-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+        "focus-visible:text-accent-foreground focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-current:bg-accent/50",
         "data-has-icon:flex-row data-has-icon:items-center data-has-icon:gap-2",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -301,7 +301,7 @@ function NavigationMenuViewport({
       sideOffset={sideOffset}
       className={cn(
         "z-50 h-(--viewport-height) w-(--viewport-width) max-w-(--available-width) overflow-hidden",
-        "rounded-xl border bg-popover text-popover-foreground shadow-md",
+        "rounded-xl border bg-popover text-popover-foreground shadow-edge-md",
         "origin-(--transform-origin) transition-all duration-(--duration-normal) ease-out",
         "data-starting-style:scale-95 data-starting-style:opacity-0",
         "data-ending-style:scale-95 data-ending-style:opacity-0",

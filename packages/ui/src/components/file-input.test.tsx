@@ -63,7 +63,7 @@ describe("FileInput", () => {
   it("draws the trigger as an outline Button that opens the picker", async () => {
     const { container } = render(<Upload />);
     const trigger = screen.getByRole("button", { name: "Browse files" });
-    expect(trigger).toHaveClass("border-input", "rounded-lg", "h-10", "focus-visible:ring-ring");
+    expect(trigger).toHaveClass("border-input", "rounded-lg", "h-9", "focus-visible:border-ring");
     const click = vi.spyOn(hiddenInput(container), "click").mockImplementation(() => {});
     await userEvent.click(trigger);
     expect(click).toHaveBeenCalled();
@@ -81,7 +81,7 @@ describe("FileInput", () => {
     expect(container.querySelector("[data-slot=file-input-list]")).toHaveClass("empty:hidden");
     await choose(container, [file("notes.txt", "text/plain", 1536)]);
     const item = screen.getByRole("listitem");
-    expect(item).toHaveClass("rounded-lg", "border", "bg-card", "focus-visible:ring-ring");
+    expect(item).toHaveClass("rounded-lg", "border", "bg-card", "focus-visible:ring-ring/50");
     expect(within(item).getByText("notes.txt")).toHaveClass("truncate");
     expect(within(item).getByText("1.5 kB")).toBeInTheDocument();
     expect(item.querySelector("[data-slot=file-input-item-preview]")).toHaveClass("bg-muted");
@@ -182,7 +182,7 @@ describe("FileInput", () => {
     expect(chips).toHaveClass("flex-row", "flex-wrap");
     expect(within(chips).getAllByRole("listitem")[0]).toHaveClass("max-w-48");
     const composer = screen.getByTestId("composer");
-    expect(composer).toHaveClass("items-stretch", "has-[textarea:focus-visible]:ring-ring");
+    expect(composer).toHaveClass("items-stretch", "has-[textarea:focus-visible]:ring-ring/50");
     expect(composer).not.toHaveClass("border-dashed");
   });
 

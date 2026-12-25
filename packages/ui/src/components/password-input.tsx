@@ -77,10 +77,12 @@ function PasswordInput({
       readOnly={readOnly}
       controller={controller}
       className={cn(
-        "flex h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-input px-3 text-sm text-muted-foreground",
+        "flex h-9 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-clip-padding px-3 text-muted-foreground",
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "transition duration-(--duration-normal) ease-out",
-        "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
         "has-[input[aria-invalid=true]]:border-destructive",
+        "has-[input[aria-invalid=true]:focus-visible]:border-destructive",
         "has-[input[aria-invalid=true]:focus-visible]:ring-destructive/30",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
@@ -88,7 +90,7 @@ function PasswordInput({
     >
       <PasswordInputControlPrimitive
         className={cn(
-          "h-full min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none",
+          "h-full min-w-0 flex-1 bg-transparent text-foreground outline-none",
           "placeholder:text-muted-foreground",
           "disabled:cursor-not-allowed",
         )}
@@ -100,7 +102,7 @@ function PasswordInput({
           "-mr-1.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground",
           "outline-none transition duration-(--duration-fast) ease-out",
           "hover:bg-accent hover:text-accent-foreground",
-          "focus-visible:ring-3 focus-visible:ring-ring",
+          "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
           "disabled:pointer-events-none",
           "[&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
         )}

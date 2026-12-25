@@ -17,15 +17,16 @@ import { cn } from "#/lib/utils";
 // styles.css: icon, text and action, where a missing icon or action takes no room.
 const alertVariants = cva(
   [
-    "group/alert alert-layout w-full rounded-lg border bg-card px-4 py-3 text-start text-sm wrap-break-word",
+    "group/alert alert-layout w-full rounded-lg border px-4 py-3 text-start text-sm wrap-break-word",
     "*:[svg]:col-start-1 *:[svg]:row-span-2 *:[svg]:row-start-1 *:[svg]:me-2 *:[svg]:mt-0.5",
     "*:[svg]:pointer-events-none *:[svg:not([class*='size-'])]:size-4",
   ],
   {
     variants: {
       variant: {
-        default: "text-card-foreground",
-        destructive: "text-destructive",
+        default: "bg-card text-card-foreground",
+        destructive:
+          "border-destructive/30 bg-destructive/5 text-foreground *:[svg]:text-destructive",
       },
     },
     defaultVariants: {
@@ -76,7 +77,6 @@ function AlertDescription({ className, ...props }: AlertDescriptionProps) {
       data-slot="alert-description"
       className={cn(
         "col-start-2 text-pretty text-muted-foreground",
-        "group-data-[variant=destructive]/alert:text-destructive",
         "[[data-slot=alert-title]~&]:mt-0.5",
         "[&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-foreground",
         "[&_p:not(:last-child)]:mb-4",

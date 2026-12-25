@@ -90,7 +90,7 @@ describe("SegmentedControl", () => {
       </>,
     );
     expect(item("A")).toHaveClass("h-7", "min-w-7");
-    expect(item("Grid")).toHaveClass("h-11", "min-w-11");
+    expect(item("Grid")).toHaveClass("h-9", "min-w-9");
     expect(item("Grid")).toHaveAccessibleName("Grid");
   });
 

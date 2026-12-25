@@ -14,8 +14,8 @@ const ratingItemVariants = cva(
   [
     "relative inline-flex shrink-0 rounded-xs outline-none [&_[role=radio]]:outline-none",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:fill-current",
-    "has-focus-visible:ring-3 has-focus-visible:ring-ring",
-    "in-aria-invalid:has-focus-visible:ring-destructive/30",
+    "has-focus-visible:outline-1 has-focus-visible:outline-solid has-focus-visible:outline-ring has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
+    "in-aria-invalid:has-focus-visible:outline-destructive in-aria-invalid:has-focus-visible:ring-destructive/30",
   ],
   {
     variants: {

@@ -16,11 +16,14 @@ function Input({ className, ...props }: InputProps) {
   return (
     <InputPrimitive
       className={cn(
-        "h-10 w-full min-w-0 rounded-lg border border-input bg-transparent px-3 text-sm text-foreground",
+        "h-9 w-full min-w-0 rounded-lg border border-input bg-transparent bg-clip-padding px-3 text-foreground",
+        // 16px on phones: iOS Safari zooms the page in on a field with smaller text.
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "outline-none transition duration-(--duration-normal) ease-out",
         "placeholder:text-muted-foreground",
-        "focus-visible:ring-3 focus-visible:ring-ring",
-        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+        "aria-invalid:focus-visible:ring-destructive/30",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
         className,
@@ -40,14 +43,18 @@ function InputGroup({ className, ...props }: InputGroupProps) {
   return (
     <InputGroupPrimitive
       className={cn(
-        "flex h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-input px-3 text-sm text-muted-foreground",
+        "flex h-9 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-clip-padding px-3 text-muted-foreground",
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "transition duration-(--duration-normal) ease-out",
-        "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
         "has-[input[aria-invalid=true]]:border-destructive",
+        "has-[input[aria-invalid=true]:focus-visible]:border-destructive",
+        "has-[input[aria-invalid=true]:focus-visible]:ring-destructive/30",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         "**:data-[slot=input]:h-full **:data-[slot=input]:flex-1 **:data-[slot=input]:rounded-none",
         "**:data-[slot=input]:border-0 **:data-[slot=input]:px-0 **:data-[slot=input]:ring-0",
+        "**:data-[slot=input]:bg-transparent **:data-[slot=input]:shadow-none",
         className,
       )}
       {...props}
@@ -68,7 +75,7 @@ function InputClear({ className, children, ...props }: InputClearProps) {
         "-mr-1.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground",
         "outline-none transition duration-(--duration-fast) ease-out",
         "hover:bg-accent hover:text-accent-foreground",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

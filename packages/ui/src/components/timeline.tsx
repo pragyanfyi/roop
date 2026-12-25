@@ -84,7 +84,7 @@ function TimelineItem({ className, ...props }: TimelineItemProps) {
       className={cn(
         "group/timeline-item relative flex min-w-0 flex-col gap-1 outline-none",
         "after:pointer-events-none after:absolute after:-inset-1.5 after:rounded-lg",
-        "focus-visible:after:ring-3 focus-visible:after:ring-ring",
+        "focus-visible:after:outline-1 focus-visible:after:outline-solid focus-visible:after:outline-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50",
         "data-[orientation=vertical]:min-h-8 data-[orientation=vertical]:items-start data-[orientation=vertical]:ps-12 data-[orientation=vertical]:pt-1.5",
         "data-[orientation=horizontal]:flex-1 data-[orientation=horizontal]:items-center data-[orientation=horizontal]:px-2 data-[orientation=horizontal]:text-center",
         className,

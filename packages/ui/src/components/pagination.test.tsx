@@ -45,8 +45,8 @@ describe("Pagination", () => {
 
   it("draws pages as ghost buttons and the current page as an outline button", () => {
     render(<Pages />);
-    expect(page("2")).toHaveClass("bg-transparent", "hover:bg-accent", "size-10");
-    expect(page("2")).not.toHaveClass("border");
+    expect(page("2")).toHaveClass("bg-transparent", "hover:bg-accent", "size-9");
+    expect(page("2")).not.toHaveClass("border-input");
     expect(page("1")).toHaveClass("border", "border-input");
   });
 
@@ -197,7 +197,7 @@ describe("Pagination", () => {
         </PaginationList>
       </Pagination>,
     );
-    expect(page("Previous page")).toHaveClass("size-10");
+    expect(page("Previous page")).toHaveClass("size-9");
     expect(page("1")).toHaveClass("h-8");
   });
 });

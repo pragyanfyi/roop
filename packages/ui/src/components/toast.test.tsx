@@ -47,7 +47,7 @@ describe("Toast", () => {
     expect(region()).toHaveAttribute("aria-keyshortcuts", "F6");
     const item = within(region()).getByRole("listitem");
     expect(item).toHaveClass("bg-popover", "text-popover-foreground", "border", "rounded-xl");
-    expect(item).toHaveClass("select-none", "focus-visible:ring-ring");
+    expect(item).toHaveClass("select-none", "focus-visible:ring-ring/50");
     expect(item).toHaveAttribute("data-type", "default");
     expect(item).toHaveAttribute("data-front");
     expect(item).toHaveAccessibleName("Event created");
