@@ -68,7 +68,7 @@ export function PreviewFrame({ file, source, code, children }: PreviewFrameProps
           </div>
           <TabsPanel value="preview" keepMounted>
             <div className="h-96 overflow-auto rounded-b-lg">
-              <div key={run} className="flex min-h-full items-center justify-center p-6 sm:p-10">
+              <div key={run} className="flex min-h-full items-center justify-center p-6">
                 {children}
               </div>
             </div>

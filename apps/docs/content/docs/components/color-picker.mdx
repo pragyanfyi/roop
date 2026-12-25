@@ -1,0 +1,89 @@
+---
+title: Color Picker
+description: A color area with a hue slider and a text input.
+primitive: color-picker
+---
+
+<ComponentPreview name="color-picker-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/color-picker
+```
+
+## Usage
+
+```tsx
+import { ColorPicker } from "@/components/ui/color-picker";
+
+<ColorPicker aria-label="Brand color" defaultValue="#0ea5e9" />
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`, which runs at every step of a drag. To save only when someone lets go, use `onValueCommit`. The value is a CSS color, and it's black unless you set one.
+
+## Composition
+
+On its own, `<ColorPicker />` renders an area, a hue slider, a swatch and an input. Write out the parts to choose your own. Each one is optional:
+
+```text
+ColorPicker
+├── ColorPickerArea
+│   ├── ColorPickerAreaCanvas   draws the area for OKLCH
+│   └── ColorPickerAreaThumb
+├── ColorPickerSlider           one for each channel, like hue
+│   └── ColorPickerSliderThumb
+├── ColorPickerSwatch           shows the color
+├── ColorPickerInput            takes any CSS color
+├── ColorPickerChannelInput     a number for one channel
+├── ColorPickerEyeDropper       picks from the screen
+└── ColorPickerSwatches
+    └── ColorPickerSwatchItem
+```
+
+## Examples
+
+### In a popover
+
+Put a Popover inside the picker. The swatch in its button shows the color.
+
+<ComponentPreview name="color-picker-popover" />
+
+### Presets and numbers
+
+`ColorPickerSwatches` lists colors to pick from, and `ColorPickerChannelInput` edits one channel as a number. The eye dropper hides in browsers that can't pick from the screen.
+
+<ComponentPreview name="color-picker-presets" />
+
+### Transparency
+
+Add a slider with `channel="alpha"`.
+
+<ComponentPreview name="color-picker-alpha" />
+
+### Color spaces
+
+`space` sets what people edit and how the value is written: `"hsv"` by default, `"hsl"`, `"srgb"` or `"oklch"`. To write it another way, set `format`, like `format="hex"`.
+
+<ComponentPreview name="color-picker-oklch" />
+
+In OKLCH, the area is clear where a screen can't show the color.
+
+## Accessibility
+
+- Name the picker with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Name `ColorPickerInput` and `ColorPickerSwatches` with an `aria-label`.
+- The thumbs and presets are named in English. Pass an `aria-label` for another language.
+
+| Key | Does |
+| --- | --- |
+| `←` `→` `↑` `↓` | Moves a thumb one step, or moves between presets. |
+| `Shift` with an arrow | Moves a thumb ten steps. |
+| `Page Up` `Page Down` | Moves a thumb a tenth of the way. |
+| `Home` `End` | Moves a thumb to the start or end. |
+| `Enter` | Reads the typed color, or picks the focused preset. |
+| `Escape` | In the input, puts back the color. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/color-picker#api-reference) for more information.

@@ -1,0 +1,85 @@
+---
+title: Slider
+description: A control for picking a number, or a range, by dragging.
+primitive: slider
+---
+
+<ComponentPreview name="slider-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/slider
+```
+
+## Usage
+
+```tsx
+import { Slider } from "@/components/ui/slider";
+
+<Slider defaultValue={50} thumbLabels={["Volume"]} />
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`, which runs at every step of a drag. To save only when someone lets go, use `onValueCommit`.
+
+## Composition
+
+On its own, `<Slider />` renders the track and a thumb for each value. Write out the parts to add a `SliderValue` or change the layout:
+
+```text
+Slider
+├── SliderValue             the value as text
+└── SliderControl           takes presses and drags
+    └── SliderTrack
+        ├── SliderIndicator the filled part
+        └── SliderThumb     one for each value
+```
+
+## Examples
+
+### Show the value
+
+`SliderValue` shows the number. `format` takes `Intl.NumberFormat` options and also sets what screen readers say.
+
+<ComponentPreview name="slider-value" />
+
+### Range
+
+Pass an array for a range, and give each thumb its `index`. `minStepsBetweenThumbs` keeps them apart. A form gets both ends, like `200/800`.
+
+<ComponentPreview name="slider-range" />
+
+### Limits and steps
+
+`min` and `max` are 0 and 100 by default. `step` sets how far each step goes, and `largeStep` how far Page Up and Page Down go.
+
+<ComponentPreview name="slider-step" />
+
+### Vertical
+
+With `orientation="vertical"`, the slider fills its container's height and grows upward.
+
+<ComponentPreview name="slider-vertical" />
+
+## Accessibility
+
+- Name a slider with a `FieldLabel`, or with `thumbLabels`.
+- In a range, name each thumb too: with `thumbLabels`, or an `aria-label` on each `SliderThumb`.
+
+| Key | Does |
+| --- | --- |
+| `→` `↑` | Moves up one step. |
+| `←` `↓` | Moves down one step. |
+| `Page Up` `Page Down` | Moves by `largeStep`, which is ten steps by default. |
+| `Home` `End` | Moves to the minimum or maximum, or as far as the next thumb allows. |
+| `Tab` | Moves to the next thumb. |
+
+## API reference
+
+### Slider
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `thumbLabels` | `string[]` | | A name for each thumb, when you don't write out the parts. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/slider#api-reference).

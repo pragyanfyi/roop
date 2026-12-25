@@ -10,6 +10,17 @@ import CheckboxField from "./checkbox-field";
 import CheckboxGroup from "./checkbox-group";
 import CheckboxRequired from "./checkbox-required";
 import CheckboxSelectAll from "./checkbox-select-all";
+import ColorPickerAlpha from "./color-picker-alpha";
+import ColorPickerDemo from "./color-picker-demo";
+import ColorPickerOklch from "./color-picker-oklch";
+import ColorPickerPopover from "./color-picker-popover";
+import ColorPickerPresets from "./color-picker-presets";
+import ComboboxCreate from "./combobox-create";
+import ComboboxDemo from "./combobox-demo";
+import ComboboxGroups from "./combobox-groups";
+import ComboboxKeywords from "./combobox-keywords";
+import ComboboxMultiple from "./combobox-multiple";
+import ComboboxRequired from "./combobox-required";
 import DateInputBounds from "./date-input-bounds";
 import DateInputDemo from "./date-input-demo";
 import DateInputLocale from "./date-input-locale";
@@ -61,12 +72,27 @@ import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDescriptions from "./radio-group-descriptions";
 import RadioGroupRequired from "./radio-group-required";
 import RadioGroupRow from "./radio-group-row";
+import RatingAverage from "./rating-average";
+import RatingDemo from "./rating-demo";
+import RatingHalf from "./rating-half";
+import RatingIcon from "./rating-icon";
+import RatingRequired from "./rating-required";
+import SegmentedControlDemo from "./segmented-control-demo";
+import SegmentedControlField from "./segmented-control-field";
+import SegmentedControlIcons from "./segmented-control-icons";
+import SegmentedControlSizes from "./segmented-control-sizes";
+import SegmentedControlVertical from "./segmented-control-vertical";
 import SelectDemo from "./select-demo";
 import SelectGroups from "./select-groups";
 import SelectItems from "./select-items";
 import SelectMultiple from "./select-multiple";
 import SelectRequired from "./select-required";
 import SelectSearch from "./select-search";
+import SliderDemo from "./slider-demo";
+import SliderRange from "./slider-range";
+import SliderStep from "./slider-step";
+import SliderValue from "./slider-value";
+import SliderVertical from "./slider-vertical";
 import SwitchDemo from "./switch-demo";
 import SwitchDisabled from "./switch-disabled";
 import SwitchField from "./switch-field";
@@ -103,6 +129,17 @@ export const demos: Record<string, ComponentType> = {
   "checkbox-group": CheckboxGroup,
   "checkbox-required": CheckboxRequired,
   "checkbox-select-all": CheckboxSelectAll,
+  "color-picker-alpha": ColorPickerAlpha,
+  "color-picker-demo": ColorPickerDemo,
+  "color-picker-oklch": ColorPickerOklch,
+  "color-picker-popover": ColorPickerPopover,
+  "color-picker-presets": ColorPickerPresets,
+  "combobox-create": ComboboxCreate,
+  "combobox-demo": ComboboxDemo,
+  "combobox-groups": ComboboxGroups,
+  "combobox-keywords": ComboboxKeywords,
+  "combobox-multiple": ComboboxMultiple,
+  "combobox-required": ComboboxRequired,
   "date-input-bounds": DateInputBounds,
   "date-input-demo": DateInputDemo,
   "date-input-locale": DateInputLocale,
@@ -154,12 +191,27 @@ export const demos: Record<string, ComponentType> = {
   "radio-group-descriptions": RadioGroupDescriptions,
   "radio-group-required": RadioGroupRequired,
   "radio-group-row": RadioGroupRow,
+  "rating-average": RatingAverage,
+  "rating-demo": RatingDemo,
+  "rating-half": RatingHalf,
+  "rating-icon": RatingIcon,
+  "rating-required": RatingRequired,
+  "segmented-control-demo": SegmentedControlDemo,
+  "segmented-control-field": SegmentedControlField,
+  "segmented-control-icons": SegmentedControlIcons,
+  "segmented-control-sizes": SegmentedControlSizes,
+  "segmented-control-vertical": SegmentedControlVertical,
   "select-demo": SelectDemo,
   "select-groups": SelectGroups,
   "select-items": SelectItems,
   "select-multiple": SelectMultiple,
   "select-required": SelectRequired,
   "select-search": SelectSearch,
+  "slider-demo": SliderDemo,
+  "slider-range": SliderRange,
+  "slider-step": SliderStep,
+  "slider-value": SliderValue,
+  "slider-vertical": SliderVertical,
   "switch-demo": SwitchDemo,
   "switch-disabled": SwitchDisabled,
   "switch-field": SwitchField,

@@ -1,0 +1,88 @@
+---
+title: Segmented Control
+description: A row of options to pick one from, with a background that slides to it.
+primitive: segmented-control
+---
+
+<ComponentPreview name="segmented-control-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/segmented-control
+```
+
+## Usage
+
+```tsx
+import {
+  SegmentedControl,
+  SegmentedControlIndicator,
+  SegmentedControlItem,
+} from "@/components/ui/segmented-control";
+
+<SegmentedControl aria-label="View" defaultValue="list">
+  <SegmentedControlIndicator />
+  <SegmentedControlItem value="list">List</SegmentedControlItem>
+  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
+</SegmentedControl>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. Give it a value to start with, or nothing is picked until someone chooses.
+
+It picks a value, like a [Radio Group](/docs/components/radio-group). To switch between panels, use [Tabs](/docs/components/tabs).
+
+## Composition
+
+```text
+SegmentedControl
+├── SegmentedControlIndicator   the background that slides
+└── SegmentedControlItem        one for each option
+```
+
+## Examples
+
+### Icons
+
+An item with only an icon comes out square. Give it an `aria-label`.
+
+<ComponentPreview name="segmented-control-icons" />
+
+### Sizes
+
+`size` matches the height of a [Button](/docs/components/button) of the same size.
+
+<ComponentPreview name="segmented-control-sizes" />
+
+### Vertical
+
+`orientation="vertical"` stacks the items.
+
+<ComponentPreview name="segmented-control-vertical" />
+
+### In a field
+
+The `FieldLabel` names the control, and the form gets the picked item's `value`. Set `disabled` on an item to keep it out of reach.
+
+<ComponentPreview name="segmented-control-field" />
+
+## Accessibility
+
+- Name the control with a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Screen readers hear a group of radio buttons.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the picked item, then out of the control. |
+| `←` `→` `↑` `↓` | Picks the previous or next item. |
+| `Space` | Picks the focused item, if nothing is picked yet. |
+
+## API reference
+
+### SegmentedControl and SegmentedControlItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height. Items take it from the control. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/segmented-control#api-reference).
