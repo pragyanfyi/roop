@@ -1,2 +1,14 @@
 @import "@roop/ui/styles.css";
 @source "../../../packages/ui/src";
+
+/* Scrolling past the top or bottom doesn't bounce the page, so the sticky header stays put. */
+html {
+  overscroll-behavior-y: none;
+}
+
+:root {
+  /* The window below the site header, which is 4rem tall from lg. */
+  --below-header: calc(100dvh - 4rem);
+  /* The sidebar also stops at the end of a short page instead of covering the footer. */
+  --sidebar-height: min(100%, var(--below-header));
+}

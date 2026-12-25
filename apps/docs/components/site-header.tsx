@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@roop/ui";
+import { Button, cn } from "@roop/ui";
 import { SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,6 +10,7 @@ import { MobileNav } from "@/components/mobile-nav";
 import { SearchTrigger } from "@/components/search";
 import { useSearch } from "@/components/search-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { siteWidth } from "@/lib/layout";
 import { isCurrentSection, mainNav } from "@/lib/nav";
 
 function MobileSearchButton() {
@@ -24,8 +25,8 @@ function MobileSearchButton() {
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center gap-8 px-4 lg:px-6">
+    <header className="sticky top-0 z-40 border-border bg-background max-lg:border-b">
+      <div className={cn(siteWidth, "flex h-14 items-center gap-10 lg:h-16")}>
         <Link
           href="/"
           aria-label="roop home"
@@ -57,6 +58,10 @@ export function SiteHeader() {
           <MobileSearchButton />
           <MobileNav />
         </div>
+      </div>
+      {/* From lg the line stops at the sidebar's and contents' edges. */}
+      <div aria-hidden="true" className={cn(siteWidth, "-mt-px hidden lg:block")}>
+        <div className="h-px bg-border" />
       </div>
     </header>
   );

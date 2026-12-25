@@ -1,9 +1,10 @@
+import { siteWidth } from "@/lib/layout";
 import { githubUrl } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <p className="mx-auto w-full max-w-7xl px-4 py-6 text-sm text-muted-foreground lg:px-6">
+    <footer className={siteWidth}>
+      <p className="border-t border-border py-8 text-sm text-muted-foreground">
         roop is MIT licensed. The source is on{" "}
         <a
           href={githubUrl}
