@@ -155,8 +155,8 @@ export function SelectDemo() {
             <SelectTrigger />
             <SelectContent>
               <SelectInput aria-label="Search countries" placeholder="Search…" />
-              <SelectList />
               <SelectEmpty>No country found.</SelectEmpty>
+              <SelectList />
             </SelectContent>
           </Select>
         </Field>

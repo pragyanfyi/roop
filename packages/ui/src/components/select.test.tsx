@@ -188,6 +188,10 @@ describe("Select", () => {
     );
     await open();
     const search = screen.getByRole("combobox", { name: "Search fruit" });
+    // The message waits in the page as an empty live region, which mustn't leave a gap.
+    const message = document.querySelector("[data-slot=select-empty]");
+    expect(message).toBeEmptyDOMElement();
+    expect(message).toHaveClass("empty:p-0");
     await userEvent.type(search, "an");
     const listbox = screen.getByRole("listbox");
     expect(within(listbox).getAllByRole("option")).toHaveLength(1);
@@ -195,7 +199,7 @@ describe("Select", () => {
       within(listbox).getByRole("option", { name: "Banana" }).querySelector("mark"),
     ).toHaveTextContent("an");
     await userEvent.type(search, "zz");
-    expect(screen.getByText("No fruit found.")).toBeInTheDocument();
+    expect(message).toHaveTextContent("No fruit found.");
   });
 
   it("submits the value under its name", () => {
