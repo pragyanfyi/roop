@@ -11,7 +11,7 @@ import { useFieldSetGroup } from "#/components/field";
 import { cn } from "#/lib/utils";
 
 // The items' heights leave room for the track's padding, so the whole control is Button's height
-// at each size. A minimum width the same as the height makes an icon-only item square.
+// at each size.
 const segmentedControlItemVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium",
@@ -116,16 +116,28 @@ type SegmentedControlItemProps = Omit<
   };
 
 // A button with role="radio" and a hidden native radio beside it, so the control submits with its
-// form. Give each one a `value`. Its text is muted until it's checked; an icon-only item comes out
-// square and needs an `aria-label`. It takes the control's size unless it sets its own.
+// form. Give each one a `value`. Its text is muted until it's checked. An icon-only item needs an
+// `aria-label`, and comes out square: one element with a label is taken as an icon, so it drops
+// the padding text needs. It takes the control's size unless it sets its own.
 function SegmentedControlItem({ className, size, ...props }: SegmentedControlItemProps) {
   const control = React.useContext(SegmentedControlContext);
+  const iconOnly = Boolean(props["aria-label"]) && isOneElement(props.children);
   return (
     <SegmentedControlItemPrimitive
-      className={cn(segmentedControlItemVariants({ size: size ?? control.size }), className)}
+      className={cn(
+        segmentedControlItemVariants({ size: size ?? control.size }),
+        iconOnly && "px-0",
+        className,
+      )}
       {...props}
     />
   );
+}
+
+function isOneElement(children: SegmentedControlItemProps["children"]) {
+  if (typeof children === "function") return false;
+  const nodes = React.Children.toArray(children);
+  return nodes.length === 1 && React.isValidElement(nodes[0]);
 }
 
 export {

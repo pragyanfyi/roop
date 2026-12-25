@@ -76,7 +76,7 @@ describe("SegmentedControl", () => {
     expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
   });
 
-  it("sizes its items to Button's heights, through the track, and squares icon-only items", () => {
+  it("sizes its items to Button's heights, through the track, and squares only icon-only items", () => {
     render(
       <>
         <SegmentedControl aria-label="Small" size="sm" defaultValue="a">
@@ -86,11 +86,17 @@ describe("SegmentedControl", () => {
           <SegmentedControlItem value="b" aria-label="Grid">
             <svg aria-hidden="true" />
           </SegmentedControlItem>
+          <SegmentedControlItem value="c" aria-label="List view">
+            <svg aria-hidden="true" />
+            List
+          </SegmentedControlItem>
         </SegmentedControl>
       </>,
     );
     expect(item("A")).toHaveClass("h-7", "min-w-7");
-    expect(item("Grid")).toHaveClass("h-9", "min-w-9");
+    expect(item("A")).toHaveClass("px-2.5");
+    expect(item("Grid")).toHaveClass("h-9", "min-w-9", "px-0");
+    expect(item("List view")).toHaveClass("px-4");
     expect(item("Grid")).toHaveAccessibleName("Grid");
   });
 
