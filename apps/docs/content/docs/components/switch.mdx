@@ -1,6 +1,7 @@
 ---
 title: Switch
 description: A switch that turns a setting on or off, in two sizes.
+primitive: switch
 ---
 
 <ComponentPreview name="switch-demo" />
@@ -23,14 +24,48 @@ import { Switch } from "@/components/ui/switch";
 
 It's uncontrolled with `defaultChecked`, or controlled with `checked` and `onCheckedChange`. Give it a `name` and it submits with its form.
 
-## Sizes
+## Examples
 
-`md` suits most forms and settings; `sm` fits dense rows.
+### Sizes
+
+`md` suits most forms and settings, and `sm` fits dense rows.
 
 <ComponentPreview name="switch-sizes" />
 
-## In a field
+### With a description
 
-In a Field, the switch takes the field's label, description, invalid and disabled state.
+In a [Field](/docs/components), the label and description connect to the switch by themselves.
 
 <ComponentPreview name="switch-field" />
+
+### Disabled
+
+Set `disabled` on the Field to dim the label along with the switch. Without a Field, set it on the switch.
+
+<ComponentPreview name="switch-disabled" />
+
+### In a form
+
+The Field's `name` is submitted only while its switch is on. Without a Field, set `name` on the switch.
+
+<ComponentPreview name="switch-form" />
+
+## Accessibility
+
+- Every switch needs a name: a `Label`, a `FieldLabel`, or an `aria-label` when there's no visible label.
+- Keep the label the same in both states. It says what the setting is, and the switch says whether it's on.
+
+| Key | Does |
+| --- | --- |
+| `Space` | Turns the switch on or off. |
+| `Enter` | Submits the form it's in, without changing the switch. |
+
+## API reference
+
+### Switch
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md"` | `"md"` | Its height and width. |
+
+For the other props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/switch#api-reference).

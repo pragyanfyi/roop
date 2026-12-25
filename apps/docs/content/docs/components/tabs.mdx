@@ -1,6 +1,7 @@
 ---
 title: Tabs
 description: Switch between related panels, one at a time, with a sliding indicator.
+primitive: tabs
 ---
 
 <ComponentPreview name="tabs-demo" />
@@ -26,16 +27,71 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 </Tabs>
 ```
 
-Each tab shows the panel with the same `value`. It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The arrow keys move between tabs.
+Each tab shows the panel with the same `value`. It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`.
 
-## Line
+## Composition
+
+```text
+Tabs
+├── TabsList            includes the sliding indicator
+│   └── TabsTab
+│       └── TabsTabIcon
+└── TabsPanel           one for each tab
+```
+
+`TabsTabIcon` is optional.
+
+## Examples
+
+### Line
 
 `variant="line"` on `TabsList` swaps the muted track for an underline.
 
 <ComponentPreview name="tabs-line" />
 
-## Vertical
+### Vertical
 
-With `orientation="vertical"`, the list sits beside the panels and Up and Down Arrow move between the tabs.
+With `orientation="vertical"`, the list sits beside the panels.
 
 <ComponentPreview name="tabs-vertical" />
+
+### With icons
+
+`TabsTabIcon` sizes the icon and hides it from screen readers, so give an icon-only tab an `aria-label`.
+
+<ComponentPreview name="tabs-icons" />
+
+### Keep a panel's state
+
+A panel unmounts when you leave its tab. Add `keepMounted` to keep what's inside: write a comment, switch tabs and come back.
+
+<ComponentPreview name="tabs-keep-mounted" />
+
+### Select with Enter
+
+By default, the arrow keys select each tab they reach. When panels are slow to load, set `activation="manual"` so they only move focus, and Enter or Space selects.
+
+<ComponentPreview name="tabs-manual" />
+
+## Accessibility
+
+- Give `TabsList` an `aria-label` that says what the tabs are for.
+- A `disabled` tab can still be focused with the arrow keys, but not selected.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the selected tab, then out of the list. |
+| `←`, `→` | Moves to the previous or next tab and selects it. |
+| `↑`, `↓` | Does the same in a vertical list, instead of `←` and `→`. |
+| `Home`, `End` | Moves to the first or last tab. |
+| `Enter`, `Space` | Selects the focused tab, with `activation="manual"`. |
+
+## API reference
+
+### TabsList
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "line"` | `"default"` | A muted track with a pill, or a line along the selected tab. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/tabs#api-reference).
