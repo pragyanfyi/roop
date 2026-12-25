@@ -1,6 +1,7 @@
 ---
 title: Button
 description: A button with variants, sizes and a pending state for async actions.
+primitive: button
 ---
 
 <ComponentPreview name="button-demo" />
@@ -8,7 +9,7 @@ description: A button with variants, sizes and a pending state for async actions
 ## Installation
 
 ```bash
-npx shadcn add https://roop.dev/r/button.json
+npx shadcn add @roop/button
 ```
 
 ## Usage
@@ -16,19 +17,61 @@ npx shadcn add https://roop.dev/r/button.json
 ```tsx
 import { Button } from "@/components/ui/button";
 
-<Button variant="outline">Button</Button>
+<Button onClick={() => console.log("Pressed")}>Button</Button>
 ```
 
-`size` takes `sm`, `md` (the default), `lg` or `icon`. An `icon` button needs an `aria-label`.
+In a form, set `type="submit"` on the button that submits it.
 
-## Variants
+## Examples
 
-`default`, `secondary`, `outline`, `ghost`, `destructive` and `link`.
+### Variants
+
+Use `default` for the main action on a page, and quieter variants for the rest.
 
 <ComponentPreview name="button-variants" />
 
-## Pending
+### Sizes
 
-Return a Promise from `onClick` and the button is pending until it settles. It ignores presses meanwhile, so a form can't submit twice, and screen readers hear `pendingAnnouncement` after a second.
+`icon` is a square for a single icon, so give it an `aria-label`.
+
+<ComponentPreview name="button-sizes" />
+
+### With an icon
+
+Put an icon before or after the label. The button sizes and spaces it.
+
+<ComponentPreview name="button-icon" />
+
+### Pending
+
+Return a Promise from `onClick` and the button is pending until it settles. Presses do nothing meanwhile, so an action can't run twice.
 
 <ComponentPreview name="button-pending" />
+
+### As a link
+
+To go to another page, `render` a link with the button's looks. It stays a link to browsers and screen readers.
+
+<ComponentPreview name="button-link" />
+
+## Accessibility
+
+- Give an icon-only button an `aria-label`, and hide the icon with `aria-hidden="true"`.
+- A pending button keeps focus and says it's busy. After a second, screen readers hear `pendingAnnouncement`, so set it in your page's language.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | Presses the button. A link responds to `Enter` only. |
+
+## API reference
+
+### Button
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` | How it looks. |
+| `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Its height and padding. |
+
+`buttonVariants({ variant, size })` returns the same classes, to style something else like a button.
+
+For the other props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/button#api-reference).

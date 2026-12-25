@@ -1,6 +1,7 @@
 ---
 title: Dialog
 description: A window over the page with a title, description, close button, scrolling body and footer actions.
+primitive: dialog
 ---
 
 <ComponentPreview name="dialog-demo" />
@@ -8,7 +9,7 @@ description: A window over the page with a title, description, close button, scr
 ## Installation
 
 ```bash
-npx shadcn add https://roop.dev/r/dialog.json
+npx shadcn add @roop/dialog
 ```
 
 ## Usage
@@ -41,10 +42,92 @@ import {
 </Dialog>
 ```
 
-It's modal by default: the page behind is inert, focus stays inside, and Escape or a press outside closes it. It's uncontrolled, or controlled with `open` and `onOpenChange`. When the dialog reaches the screen's edge, `DialogBody` scrolls and the header and footer stay put.
+It's modal by default: the page behind can't be used, and Escape or a press outside closes the dialog. It keeps its own open state, or you can control it with `open` and `onOpenChange`.
 
-## Sizes
+## Composition
 
-`size` on `DialogContent` takes `sm`, `md`, `lg` (the default), `xl` or `full`.
+```text
+Dialog
+├── DialogTrigger
+└── DialogContent              includes the backdrop and X button
+    ├── DialogHeader
+    │   ├── DialogTitle
+    │   └── DialogDescription
+    ├── DialogBody             scrolls when the content is long
+    └── DialogFooter
+        └── DialogClose
+```
+
+Only `DialogContent` and `DialogTitle` are required. For a question that needs an answer, like confirming a delete, use Alert Dialog instead.
+
+## Examples
+
+### Sizes
+
+Set `size` on `DialogContent`.
 
 <ComponentPreview name="dialog-sizes" />
+
+### Scrolling content
+
+When the dialog reaches the screen's edge, `DialogBody` scrolls and the header and footer stay put. `bordered` separates them from the text moving behind.
+
+<ComponentPreview name="dialog-scrolling" />
+
+### Wait before closing
+
+Give `DialogClose` an `action` that returns a Promise. The dialog stays open until it resolves, and stays open if it rejects.
+
+<ComponentPreview name="dialog-action" />
+
+### Unsaved changes
+
+With `dismissible={false}`, Escape and outside presses call `onDismissAttempt` instead of closing. Type a note, then press Escape.
+
+<ComponentPreview name="dialog-unsaved" />
+
+### One dialog, many triggers
+
+For a list, render one dialog and connect each row's trigger with a `controller`. The trigger's `payload` tells the dialog which row opened it.
+
+<ComponentPreview name="dialog-controller" />
+
+## Accessibility
+
+- Always include a `DialogTitle`: it names the dialog. To hide it visually, add `className="sr-only"`.
+- Focus moves into the dialog when it opens and back to the trigger when it closes. Change either with `initialFocus` and `finalFocus`.
+- The X button is named "Close". Set `closeLabel` for another language.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | On the trigger, opens the dialog. |
+| `Tab`, `Shift+Tab` | Moves through the dialog's controls, staying inside while it's modal. |
+| `Escape` | Closes the topmost dialog. |
+
+## API reference
+
+### DialogContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | Its maximum width. `full` fills the screen. |
+| `backdrop` | `boolean` | `true` | Shows a backdrop. To customize it, turn this off and render `DialogBackdrop`. |
+| `showCloseButton` | `boolean` | `true` | Shows the X button. |
+| `closeLabel` | `string` | `"Close"` | The X button's accessible name. |
+
+### DialogHeader and DialogFooter
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bordered` | `boolean` | `false` | Draws a line between it and the body. |
+
+### DialogTrigger and DialogClose
+
+Both look like a [Button](/docs/components/button#api-reference) and take its variants and sizes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/dialog#api-reference).

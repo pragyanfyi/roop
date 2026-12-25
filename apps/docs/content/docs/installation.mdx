@@ -3,18 +3,26 @@ title: Installation
 description: Add roop's theme once, then install components one at a time.
 ---
 
-The registry URL is a placeholder and will change once the registry is live.
+The registry isn't live yet, so these commands won't work until it is.
 
 ## Prerequisites
 
 A React project with Tailwind CSS v4 and [shadcn](https://ui.shadcn.com/docs/installation) set up.
+
+## Add the registry
+
+Once per project. It tells the shadcn CLI where `@roop` is, in your `components.json`:
+
+```bash
+npx shadcn registry add @roop=https://roop.pragyan.fyi/r/{name}.json
+```
 
 ## Add the theme
 
 Once per project. It adds roop's colors, radius and motion tokens:
 
 ```bash
-npx shadcn add https://roop.dev/r/theme.json
+npx shadcn add @roop/theme
 ```
 
 It also adds `@import "@ui-sdk/core/layer.css"` to your global stylesheet. shadcn writes it below `@import "tailwindcss"`, so move it to the top, above every other import:
@@ -31,7 +39,7 @@ roop's components are built on [ui-sdk](https://ui-sdk.dev), which adds a little
 Each component installs on its own, along with any roop components it uses:
 
 ```bash
-npx shadcn add https://roop.dev/r/button.json
+npx shadcn add @roop/button
 ```
 
 The code lands in your components folder. Import it from there:

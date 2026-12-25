@@ -1,6 +1,7 @@
 ---
 title: Input
 description: A text field, with a group for text, icons and a clear button around it.
+primitive: input
 ---
 
 <ComponentPreview name="input-demo" />
@@ -8,7 +9,7 @@ description: A text field, with a group for text, icons and a clear button aroun
 ## Installation
 
 ```bash
-npx shadcn add https://roop.dev/r/input.json
+npx shadcn add @roop/input
 ```
 
 ## Usage
@@ -19,16 +20,55 @@ import { Input } from "@/components/ui/input";
 <Input type="email" aria-label="Email" placeholder="Email" />
 ```
 
-Set `aria-invalid` to mark it invalid. In a Field, it takes the field's label instead of an `aria-label`.
+It's a native `<input>`: uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`, which gets the new text directly.
 
-## Group
+## Composition
 
-`InputGroup` draws the border and focus ring around an input and the text or icons beside it.
+An input works on its own. Add a group only to put something beside it:
+
+```text
+InputGroup          draws the border and focus ring
+├── Input
+└── InputClear      shows only while there's text
+```
+
+Text and icons go straight into the group, before or after the input.
+
+## Examples
+
+### With a label
+
+In a [Field](/docs/components), the label and description connect to the input by themselves.
+
+<ComponentPreview name="input-field" />
+
+### Text beside the input
+
+Pressing the text focuses the input.
 
 <ComponentPreview name="input-group" />
 
-## Clear button
+### Clear button
 
-`InputClear` shows only while the input has text. Pressing it, or Escape in the input, empties the field.
+Pressing it, or Escape in the input, empties the field. To change the X icon, pass your own as its child.
 
 <ComponentPreview name="input-clear" />
+
+### Invalid
+
+Set `invalid` on the Field to mark the input and show its error. Without a Field, set `aria-invalid` on the input.
+
+<ComponentPreview name="input-invalid" />
+
+## Accessibility
+
+- Every input needs a name: a `FieldLabel`, or an `aria-label` when there's no visible label. A placeholder isn't one.
+- `InputClear` is named "Clear". Pass an `aria-label` to say what it clears, or for another language.
+
+| Key | Does |
+| --- | --- |
+| `Escape` | Empties the input when its group has an `InputClear`. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/input#api-reference) for more information.
