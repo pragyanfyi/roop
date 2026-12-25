@@ -49,7 +49,7 @@ describe("DatePicker", () => {
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     const dialog = await open();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "shadow-md");
+    expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "shadow-edge-md");
     expect(within(dialog).getByRole("grid", { name: "October 2026" })).toBeInTheDocument();
     const day = within(dialog).getByRole("gridcell", { name: /October 16, 2026/ });
     expect(day).toHaveFocus();

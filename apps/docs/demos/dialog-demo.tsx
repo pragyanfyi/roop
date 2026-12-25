@@ -38,7 +38,7 @@ export default function DialogDemo() {
               </Field>
             </FieldGroup>
           </DialogBody>
-          <DialogFooter>
+          <DialogFooter bordered>
             <DialogClose>Cancel</DialogClose>
             <Button type="submit">Save changes</Button>
           </DialogFooter>

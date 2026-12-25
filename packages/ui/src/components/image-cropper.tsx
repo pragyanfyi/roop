@@ -266,8 +266,8 @@ function ImageCropperZoom({ className, ...props }: ImageCropperZoomProps) {
                 "[&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-primary [&::-moz-range-thumb]:bg-background [&::-moz-range-thumb]:shadow-sm",
                 "enabled:hover:[&::-webkit-slider-thumb]:ring-3 enabled:hover:[&::-webkit-slider-thumb]:ring-ring/50",
                 "enabled:hover:[&::-moz-range-thumb]:ring-3 enabled:hover:[&::-moz-range-thumb]:ring-ring/50",
-                "focus-visible:[&::-webkit-slider-thumb]:ring-3 focus-visible:[&::-webkit-slider-thumb]:ring-ring",
-                "focus-visible:[&::-moz-range-thumb]:ring-3 focus-visible:[&::-moz-range-thumb]:ring-ring",
+                "focus-visible:[&::-webkit-slider-thumb]:outline-1 focus-visible:[&::-webkit-slider-thumb]:outline-solid focus-visible:[&::-webkit-slider-thumb]:outline-ring focus-visible:[&::-webkit-slider-thumb]:ring-3 focus-visible:[&::-webkit-slider-thumb]:ring-ring/50",
+                "focus-visible:[&::-moz-range-thumb]:outline-1 focus-visible:[&::-moz-range-thumb]:outline-solid focus-visible:[&::-moz-range-thumb]:outline-ring focus-visible:[&::-moz-range-thumb]:ring-3 focus-visible:[&::-moz-range-thumb]:ring-ring/50",
                 "disabled:cursor-not-allowed",
               )}
             />

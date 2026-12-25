@@ -69,8 +69,8 @@ describe("Alert", () => {
 
     rerender(<Alert variant="destructive" />);
     expect(alert).toHaveAttribute("data-variant", "destructive");
-    expect(alert).toHaveClass("bg-card", "text-destructive");
-    expect(alert).not.toHaveClass("text-card-foreground");
+    expect(alert).toHaveClass("bg-destructive/5", "border-destructive/30");
+    expect(alert).not.toHaveClass("bg-card");
   });
 
   it("lets className override the part's own classes", () => {

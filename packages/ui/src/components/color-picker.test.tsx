@@ -284,10 +284,10 @@ describe("ColorPicker", () => {
       ["color-picker-area-thumb", "size-4", "mt-4"],
       ["color-picker-slider", "h-3", "mt-5"],
       ["color-picker-slider-thumb", "size-4", "mt-6"],
-      ["color-picker-swatch", "size-10", "mt-7"],
+      ["color-picker-swatch", "size-9", "mt-7"],
       ["color-picker-input", "font-mono", "mt-8"],
       ["color-picker-channel-input", "tabular-nums", "mt-9"],
-      ["color-picker-eye-dropper", "size-10", "mt-10"],
+      ["color-picker-eye-dropper", "size-9", "mt-10"],
       ["color-picker-swatches", "flex-wrap", "mt-11"],
       ["color-picker-swatch-item", "size-7", "mt-12"],
     ];

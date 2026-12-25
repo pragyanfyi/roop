@@ -16,9 +16,7 @@ import { cn } from "#/lib/utils";
 // to 0 on close (`data-ending-style`). It reads the motion tokens, which drop to 0ms under reduced
 // motion. Put padding on a child, not on the panel, so a closed panel collapses fully.
 const accordionPanelAnimation = cn(
-  "h-(--accordion-panel-height) overflow-hidden",
-  "transition-all duration-(--duration-normal) ease-out motion-reduce:transition-none",
-  "data-starting-style:h-0 data-ending-style:h-0",
+  "h-(--accordion-panel-height) panel-clip motion-reduce:transition-none",
 );
 
 type AccordionProps<Value extends string = string> = Omit<
@@ -83,7 +81,7 @@ function AccordionTrigger({ className, children, ...props }: AccordionTriggerPro
       className={cn(
         "group/accordion-trigger flex flex-1 items-start justify-between gap-4 rounded-md py-4",
         "text-left text-sm font-medium outline-none hover:underline",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:no-underline",
         className,
       )}

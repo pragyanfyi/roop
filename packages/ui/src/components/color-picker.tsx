@@ -33,10 +33,12 @@ const thumbClasses = [
 
 // The text and channel inputs share Input's look.
 const inputClasses = [
-  "h-10 w-full min-w-0 rounded-lg border border-input bg-transparent px-3 text-sm text-foreground",
+  "h-9 w-full min-w-0 rounded-lg border border-input bg-transparent bg-clip-padding px-3 text-foreground",
+  "text-base shadow-xs md:text-sm dark:bg-input/30",
   "outline-none transition duration-(--duration-normal) ease-out",
-  "focus-visible:ring-3 focus-visible:ring-ring",
+  "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
   "group-aria-invalid/color-picker:border-destructive",
+  "group-aria-invalid/color-picker:focus-visible:border-destructive",
   "group-aria-invalid/color-picker:focus-visible:ring-destructive/30",
   "disabled:cursor-not-allowed disabled:opacity-50",
 ];
@@ -222,7 +224,7 @@ function ColorPickerSwatch({ className, ...props }: ColorPickerSwatchProps) {
   return (
     <ColorPickerSwatchPrimitive
       className={cn(
-        "size-10 shrink-0 rounded-lg bg-(--color-picker-color)",
+        "size-9 shrink-0 rounded-lg bg-(--color-picker-color)",
         "shadow-xs ring-1 ring-foreground/10 ring-inset",
         className,
       )}
@@ -281,10 +283,11 @@ function ColorPickerEyeDropper({ className, children, ...props }: ColorPickerEye
     <ColorPickerEyeDropperPrimitive
       aria-label="Pick a color from the screen"
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center rounded-lg",
-        "border border-input bg-transparent text-foreground hover:bg-accent",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-lg",
+        "border border-input bg-background bg-clip-padding text-foreground shadow-xs hover:bg-accent",
+        "dark:bg-input/30 dark:hover:bg-input/50",
         "outline-none transition duration-(--duration-normal) ease-out",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "disabled:cursor-not-allowed disabled:opacity-50 data-unsupported:hidden",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,

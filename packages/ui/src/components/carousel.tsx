@@ -67,7 +67,7 @@ function CarouselViewport({ className, ...props }: CarouselViewportProps) {
       className={cn(
         "-m-2 min-h-0 min-w-0 scrollbar-none rounded-xl outline-none",
         "data-[orientation=vertical]:flex-1",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-dragging:cursor-grabbing data-dragging:select-none",
         className,
       )}
@@ -228,7 +228,7 @@ function CarouselIndicator({ className, page, ...props }: CarouselIndicatorProps
         "data-selected:before:w-5 data-selected:before:bg-primary",
         "group-data-[orientation=vertical]/carousel:data-selected:before:h-5 group-data-[orientation=vertical]/carousel:data-selected:before:w-2",
         "data-selected:px-0.5 group-data-[orientation=vertical]/carousel:data-selected:px-0 group-data-[orientation=vertical]/carousel:data-selected:py-0.5",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

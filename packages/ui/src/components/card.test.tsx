@@ -9,6 +9,7 @@ import {
   CardContent,
   CardDescription,
   CardFooter,
+  CardFrame,
   CardHeader,
   CardTitle,
 } from "./card";
@@ -18,6 +19,7 @@ import { PasswordInput } from "./password-input";
 
 const parts = [
   ["card", Card],
+  ["card-frame", CardFrame],
   ["card-header", CardHeader],
   ["card-title", CardTitle],
   ["card-description", CardDescription],
@@ -29,15 +31,17 @@ const parts = [
 describe("Card", () => {
   it("renders every part as a plain div with its data-slot", () => {
     render(
-      <Card data-testid="card">
-        <CardHeader data-testid="card-header">
-          <CardTitle data-testid="card-title">Title</CardTitle>
-          <CardDescription data-testid="card-description">Description</CardDescription>
-          <CardAction data-testid="card-action">Action</CardAction>
-        </CardHeader>
-        <CardContent data-testid="card-content">Content</CardContent>
-        <CardFooter data-testid="card-footer">Footer</CardFooter>
-      </Card>,
+      <CardFrame data-testid="card-frame">
+        <Card data-testid="card">
+          <CardHeader data-testid="card-header">
+            <CardTitle data-testid="card-title">Title</CardTitle>
+            <CardDescription data-testid="card-description">Description</CardDescription>
+            <CardAction data-testid="card-action">Action</CardAction>
+          </CardHeader>
+          <CardContent data-testid="card-content">Content</CardContent>
+          <CardFooter data-testid="card-footer">Footer</CardFooter>
+        </Card>
+      </CardFrame>,
     );
     for (const [slot] of parts) {
       const element = screen.getByTestId(slot);
@@ -122,7 +126,7 @@ describe("Card", () => {
       </Card>,
     );
     expect(header).toHaveClass("border-b", "[.border-b]:pb-6");
-    expect(footer).toHaveClass("border-t", "[.border-t]:pt-6");
+    expect(footer).toHaveClass("border-t", "[.border-t]:-mb-6", "[.border-t]:bg-muted/50");
     expect(header).not.toHaveAttribute("bordered");
     expect(footer).not.toHaveAttribute("bordered");
   });

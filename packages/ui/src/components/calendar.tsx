@@ -140,7 +140,7 @@ const selectClasses = cn(
   "h-7 cursor-pointer appearance-none rounded-md bg-transparent ps-1.5 pe-6 text-sm font-medium text-foreground",
   "outline-none transition duration-(--duration-fast) ease-out",
   "hover:bg-accent hover:text-accent-foreground",
-  "focus-visible:ring-3 focus-visible:ring-ring",
+  "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
   "disabled:cursor-not-allowed disabled:opacity-50",
   "*:bg-popover *:text-popover-foreground",
 );
@@ -302,7 +302,7 @@ function CalendarDay({ className, ...props }: CalendarDayProps) {
         "relative size-9 cursor-default rounded-md p-0 text-center text-sm text-foreground tabular-nums",
         "outline-none transition duration-(--duration-fast) ease-out",
         "not-data-disabled:hover:bg-accent not-data-disabled:hover:text-accent-foreground",
-        "focus-visible:z-1 focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:z-1 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-today:not-data-selected:bg-accent data-today:font-medium",
         "data-outside:text-muted-foreground",
         "data-preview:bg-accent data-preview:text-accent-foreground",

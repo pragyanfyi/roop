@@ -26,9 +26,13 @@ The radius scale, `rounded-xs` to `rounded-4xl`, is calculated from `--radius`, 
 
 Dark mode is the `.dark` class on `<html>`.
 
+## Edge
+
+Cards, dialogs and popups have a faint hairline along one edge, which lifts them off the page. It's the `--edge` token, a shadow drawn in your theme's `foreground`: below in light mode, above in dark. To turn it off, set it to `0 0 transparent` in both `:root` and `.dark`.
+
 ## Motion
 
-Motion is the one thing shadcn has no tokens for, so roop adds its own:
+shadcn has no tokens for motion, so roop adds its own:
 
 | Token | Default |
 | --- | --- |

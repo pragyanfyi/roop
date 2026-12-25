@@ -47,7 +47,7 @@ describe("Popover", () => {
   it("draws the trigger as an outline Button that reflects the open state", async () => {
     render(<Share />);
     const trigger = screen.getByRole("button", { name: "Share" });
-    expect(trigger).toHaveClass("border-input", "bg-transparent");
+    expect(trigger).toHaveClass("border-input", "bg-background");
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     const dialog = await open();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -65,7 +65,7 @@ describe("Popover", () => {
     const dialog = await open();
     expect(dialog).toHaveAccessibleName("Share this page");
     expect(dialog).toHaveAccessibleDescription("Anyone with the link can view it.");
-    expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "border", "shadow-md");
+    expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "border", "shadow-edge-md");
     expect(dialog).toHaveClass("rounded-xl", "origin-(--transform-origin)");
     expect(dialog).toHaveAttribute("data-presentation", "popover");
     expect(screen.getByRole("heading", { level: 2, name: "Share this page" })).toHaveClass(

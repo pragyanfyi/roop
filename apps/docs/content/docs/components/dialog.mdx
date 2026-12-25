@@ -70,7 +70,7 @@ Set `size` on `DialogContent`.
 
 ### Scrolling content
 
-When the dialog reaches the screen's edge, `DialogBody` scrolls and the header and footer stay put. `bordered` separates them from the text moving behind.
+When the dialog reaches the screen's edge, `DialogBody` scrolls and the header and footer stay put. `bordered` separates them from the text moving behind, with a line on the header and a muted band for the footer.
 
 <ComponentPreview name="dialog-scrolling" />
 
@@ -119,7 +119,7 @@ For a list, render one dialog and connect each row's trigger with a `controller`
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `bordered` | `boolean` | `false` | Draws a line between it and the body. |
+| `bordered` | `boolean` | `false` | Draws a line between it and the body. The footer also gets a muted background. |
 
 ### DialogTrigger and DialogClose
 

@@ -36,10 +36,12 @@ function NumberInputGroup({ className, ...props }: NumberInputGroupProps) {
   return (
     <NumberInputGroupPrimitive
       className={cn(
-        "flex h-10 w-full min-w-0 items-center gap-1 rounded-lg border border-input px-1",
+        "flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-clip-padding px-1",
+        "text-base shadow-xs md:text-sm dark:bg-input/30",
         "transition duration-(--duration-normal) ease-out",
-        "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+        "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
         "has-[input[aria-invalid=true]]:border-destructive",
+        "has-[input[aria-invalid=true]:focus-visible]:border-destructive",
         "has-[input[aria-invalid=true]:focus-visible]:ring-destructive/30",
         "data-disabled:cursor-not-allowed data-disabled:border-input/50",
         className,
@@ -63,7 +65,7 @@ function NumberInputControl({ className, ...props }: NumberInputControlProps) {
   return (
     <NumberInputControlPrimitive
       className={cn(
-        "h-full w-full min-w-0 flex-1 bg-transparent px-2 text-center text-sm text-foreground tabular-nums",
+        "h-full w-full min-w-0 flex-1 bg-transparent px-2 text-center text-foreground tabular-nums",
         "outline-none first:text-start",
         "placeholder:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
@@ -76,7 +78,7 @@ function NumberInputControl({ className, ...props }: NumberInputControlProps) {
 
 const stepperClasses = cn(
   buttonVariants({ variant: "ghost", size: "icon" }),
-  "size-8 rounded-md text-muted-foreground hover:text-foreground",
+  "size-7 rounded-md text-muted-foreground hover:text-foreground",
 );
 
 type NumberInputDecrementProps = Omit<

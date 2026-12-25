@@ -103,7 +103,7 @@ describe("Drawer", () => {
   it("draws the sheet with theme tokens, from the bottom by default", async () => {
     render(<Sheet />);
     const dialog = await open();
-    expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "shadow-lg");
+    expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "shadow-edge-lg");
     expect(dialog).toHaveAttribute("data-side", "bottom");
     expect(screen.getByTestId("backdrop")).toHaveClass("bg-foreground/20", "dark:bg-background/70");
     expect(screen.getByTestId("grip")).toHaveAttribute("aria-hidden", "true");

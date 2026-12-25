@@ -104,7 +104,7 @@ function AlertDialogContent<Payload = unknown>({
         className={cn(
           "fixed inset-x-4 top-1/2 z-50 mx-auto flex max-w-md -translate-y-1/2 flex-col gap-6",
           "max-h-(--visual-viewport-height) overflow-y-auto overscroll-contain",
-          "rounded-xl border bg-card p-6 text-card-foreground shadow-lg outline-none",
+          "rounded-xl border bg-card p-6 text-card-foreground shadow-edge-lg outline-none",
           "transition duration-(--duration-normal) ease-out",
           "data-starting-style:scale-95 data-starting-style:opacity-0",
           "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-(--duration-fast)",
@@ -169,7 +169,7 @@ type AlertDialogTitleProps = Omit<
 function AlertDialogTitle({ className, ...props }: AlertDialogTitleProps) {
   return (
     <AlertDialogTitlePrimitive
-      className={cn("text-lg leading-snug font-semibold tracking-tight", className)}
+      className={cn("text-base leading-snug font-medium", className)}
       {...props}
     />
   );

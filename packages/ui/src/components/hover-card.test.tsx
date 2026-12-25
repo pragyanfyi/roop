@@ -49,7 +49,7 @@ describe("HoverCard", () => {
     const card = content();
     expect(card).toHaveAttribute("data-open");
     expect(card).toHaveTextContent("Hollis Grant");
-    expect(card).toHaveClass("bg-popover", "text-popover-foreground", "border", "shadow-md");
+    expect(card).toHaveClass("bg-popover", "text-popover-foreground", "border", "shadow-edge-md");
     expect(card).toHaveClass("rounded-xl", "w-64", "origin-(--transform-origin)");
     expect(card).toHaveAttribute("data-side", "bottom");
     expect(link()).toHaveAttribute("data-open");

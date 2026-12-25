@@ -1,8 +1,16 @@
 import { Button } from "@roop/ui";
 
-const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
+const variants = [
+  "default",
+  "secondary",
+  "outline",
+  "ghost",
+  "destructive",
+  "destructive-outline",
+  "link",
+] as const;
 
-const sizes = ["sm", "md", "lg"] as const;
+const sizes = ["xs", "sm", "md", "lg"] as const;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

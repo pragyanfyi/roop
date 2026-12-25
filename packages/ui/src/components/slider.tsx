@@ -142,7 +142,7 @@ function SliderThumb({ className, ...props }: SliderThumbProps) {
         "transition duration-(--duration-fast) ease-out",
         "not-data-disabled:hover:ring-3 not-data-disabled:hover:ring-ring/50",
         "data-dragging:cursor-grabbing data-dragging:ring-3 data-dragging:ring-ring/50",
-        "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+        "has-[input:focus-visible]:outline-1 has-[input:focus-visible]:outline-solid has-[input:focus-visible]:outline-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
         "group-aria-invalid/slider:border-destructive group-aria-invalid/slider:ring-destructive/30",
         "group-has-[input[aria-invalid=true]]/slider:border-destructive",
         "group-has-[input[aria-invalid=true]]/slider:ring-destructive/30",

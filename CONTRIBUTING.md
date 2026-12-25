@@ -40,10 +40,22 @@ CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR an
 roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`) and the tokens [tweakcn](https://tweakcn.com) themes add (`font-*`, `shadow-*`, `tracking-*` and `spacing`), so any shadcn preset or tweakcn theme re-skins roop components. roop's default look is shadcn preset `bdvw9IJe`. It lives in the values in `theme`, not in roop's own token names.
 
 - Use a shadcn token whenever one fits. A Card uses `bg-card`, a Popover uses `bg-popover`.
-- Add a roop token only for something shadcn has no token for (today that's motion: `--duration-*` and `--motion-ease-*`). Give it a value in `styles.css`, and the registry test will check that `theme` stays in sync.
+- Add a roop token only for something shadcn has no token for (today that's motion, `--duration-*` and `--motion-ease-*`, and the hairline on surfaces, `--edge`, used through `shadow-edge`, `shadow-edge-md` and `shadow-edge-lg`). Give it a value in `styles.css`, and the registry test will check that `theme` stays in sync.
+- Only surfaces that hold content, like Card, Dialog, Popover and Menu, take the `--edge` hairline. Controls you click or type in, like Button, Input and Select, get a plain border and `shadow-xs`, so they match when they sit side by side.
 - Style with utilities that read a token, so a theme can change them: `font-sans`, `shadow-xs`, `tracking-tight`, and spacing utilities like `p-4` or `h-9`, which follow `--spacing`. `@shadcn/lint` blocks palette colors and arbitrary values. `registry.test.ts` also blocks `white` and `black`.
 - Check a change against other themes with the playground's theme switcher. It offers roop's default, a few shadcn presets and tweakcn themes, and loads any tweakcn theme by name. `pnpm --filter playground themes:sync` refreshes the saved themes from `apps/playground/scripts/sync-themes.mjs`.
 - Use the radius scale (`rounded-xs` to `rounded-4xl`). It's calculated from `--radius`, so changing one value reshapes every component. `rounded-sm` to `rounded-4xl` are shadcn's scale. roop adds `radius-xs` (`--radius * 0.25`, 3px by default) for small controls like Checkbox, where `rounded-sm` would look round. A component that uses it gets the token on install, through its `theme` dependency, if the project doesn't define it yet.
+
+### Focus rings and clipping
+
+Every focus ring is a thin solid line in `ring` with a soft 3px ring around it. A part with a border turns it to `border-ring`; a part without one draws an `outline-1` in `ring`, which takes no room. Keep the solid line, since the soft ring alone is too faint to see.
+
+A focus ring is drawn 3px outside its control, and any ancestor with `overflow` other than `visible` cuts it off. Never let that happen:
+
+- A part that scrolls or clips and can hold a control needs at least 4px of padding on every side, even where the design wants none. Take the space back with a matching negative margin, like Dialog Body's `-my-1 py-1`.
+- A part that clips only for an animation should stop clipping when it ends, like `panel-clip` on Collapsible and Accordion panels.
+- When a control fills a clipping container edge to edge, draw its ring inside with `ring-inset`, like Tree and Waterfall.
+- Check it by tabbing to the first and last control in the container, with the control touching each edge.
 
 ### Design-system rules
 

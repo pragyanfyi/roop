@@ -101,7 +101,12 @@ describe("Menu", () => {
     expect(trigger).toHaveAttribute("aria-haspopup", "menu");
     const menu = await open();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(menu).toHaveClass("bg-popover", "text-popover-foreground", "rounded-xl", "shadow-md");
+    expect(menu).toHaveClass(
+      "bg-popover",
+      "text-popover-foreground",
+      "rounded-xl",
+      "shadow-edge-md",
+    );
     expect(menu).toHaveClass("data-starting-style:opacity-0", "duration-(--duration-fast)");
     expect(screen.getByText("File")).toHaveClass("text-xs", "text-muted-foreground");
     expect(document.querySelector("[data-slot=menu-separator]")).toHaveClass("h-px", "bg-border");

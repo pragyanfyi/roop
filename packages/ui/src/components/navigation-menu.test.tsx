@@ -110,7 +110,7 @@ describe("NavigationMenu", () => {
     expect(gettingStarted).toHaveAttribute("data-open");
     const link = screen.getByRole("link", { name: /Introduction/ });
     expect(viewport()).toContainElement(link);
-    expect(viewport()).toHaveClass("bg-popover", "border", "rounded-xl", "shadow-md");
+    expect(viewport()).toHaveClass("bg-popover", "border", "rounded-xl", "shadow-edge-md");
     await userEvent.click(gettingStarted);
     await act(settle);
     expect(gettingStarted).toHaveAttribute("aria-expanded", "false");

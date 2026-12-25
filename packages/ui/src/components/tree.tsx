@@ -74,7 +74,7 @@ function TreeItem({ className, branch, children, ...props }: TreeItemProps) {
       branch={branch ?? (grouped || undefined)}
       className={cn(
         "min-w-0 outline-none",
-        "focus-visible:*:data-[slot=tree-label]:ring-2 focus-visible:*:data-[slot=tree-label]:ring-ring",
+        "focus-visible:*:data-[slot=tree-label]:-outline-offset-1 focus-visible:*:data-[slot=tree-label]:outline-1 focus-visible:*:data-[slot=tree-label]:outline-solid focus-visible:*:data-[slot=tree-label]:outline-ring focus-visible:*:data-[slot=tree-label]:ring-2 focus-visible:*:data-[slot=tree-label]:ring-ring/50",
         "focus-visible:*:data-[slot=tree-label]:ring-inset",
         className,
       )}
@@ -232,7 +232,7 @@ function TreeItemCheckbox({ className, children, ...props }: TreeItemCheckboxPro
   return (
     <TreeItemCheckboxPrimitive
       className={cn(
-        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border border-input bg-transparent text-primary-foreground",
+        "relative inline-flex size-4 shrink-0 items-center justify-center rounded-xs border border-input bg-transparent text-primary-foreground shadow-xs dark:bg-input/30",
         "transition duration-(--duration-fast) ease-out",
         "after:absolute after:-inset-1.5",
         "data-checked:border-primary data-checked:bg-primary",

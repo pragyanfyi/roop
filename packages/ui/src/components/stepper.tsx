@@ -114,7 +114,7 @@ function StepperTrigger({ className, ...props }: StepperTriggerProps) {
       className={cn(
         "mb-1 shrink-0 cursor-pointer rounded-full outline-none",
         "after:absolute after:inset-0",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-[orientation=vertical]:absolute data-[orientation=vertical]:start-0 data-[orientation=vertical]:top-0 data-[orientation=vertical]:mb-0",
         "data-disabled:cursor-not-allowed",
         className,

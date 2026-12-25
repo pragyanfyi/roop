@@ -26,7 +26,7 @@ describe("Toggle", () => {
     const toggle = screen.getByRole("button", { name: "Pin" });
     expect(toggle).toHaveAttribute("type", "button");
     expect(toggle).toHaveAttribute("aria-pressed", "false");
-    expect(toggle).toHaveClass("bg-transparent", "h-10", "min-w-10", "data-pressed:bg-accent");
+    expect(toggle).toHaveClass("bg-transparent", "h-9", "min-w-9", "data-pressed:bg-accent");
     expect(toggle).not.toHaveAttribute("data-pressed");
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute("aria-pressed", "true");
@@ -56,8 +56,8 @@ describe("Toggle", () => {
       </>,
     );
     expect(screen.getByRole("button", { name: "Outline" })).toHaveClass("border", "border-input");
-    expect(screen.getByRole("button", { name: "Small" })).toHaveClass("h-8", "min-w-8", "px-2");
-    expect(screen.getByRole("button", { name: "Large" })).toHaveClass("h-12", "min-w-12");
+    expect(screen.getByRole("button", { name: "Small" })).toHaveClass("h-8", "min-w-8", "px-1.5");
+    expect(screen.getByRole("button", { name: "Large" })).toHaveClass("h-10", "min-w-10");
   });
 
   it("hides its icon from screen readers, so an icon-only toggle is named by aria-label", async () => {

@@ -38,7 +38,7 @@ describe("Badge", () => {
       .split(" ")
       .filter((name) => name.includes("hover:"));
     expect(hover).not.toHaveLength(0);
-    for (const name of hover) expect(name).toMatch(/^\[a,button\]:hover:/);
+    for (const name of hover) expect(name).toMatch(/^(dark:)?\[a,button\]:hover:/);
   });
 
   it("merges className and forwards props and ref", () => {

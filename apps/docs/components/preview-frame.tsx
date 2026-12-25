@@ -33,7 +33,7 @@ export function PreviewFrame({ file, source, code, children }: PreviewFrameProps
   const [run, setRun] = React.useState(0);
 
   return (
-    <div className="my-6 overflow-hidden rounded-lg border border-border">
+    <div className="my-6 rounded-lg border border-border">
       <Tabs value={tab} onValueChange={(next: string | null) => next && setTab(next)}>
         <div>
           <div className="flex h-14 items-center justify-between gap-4 border-b border-border px-2">
@@ -67,7 +67,7 @@ export function PreviewFrame({ file, source, code, children }: PreviewFrameProps
             )}
           </div>
           <TabsPanel value="preview" keepMounted>
-            <div className="h-96 overflow-auto">
+            <div className="h-96 overflow-auto rounded-b-lg">
               <div key={run} className="flex min-h-full items-center justify-center p-6 sm:p-10">
                 {children}
               </div>

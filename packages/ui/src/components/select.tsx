@@ -58,10 +58,12 @@ function SelectTrigger({ className, children, ...props }: SelectTriggerProps) {
   return (
     <SelectTriggerPrimitive
       className={cn(
-        "flex h-10 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent ps-3 pe-2.5 text-start text-sm text-foreground",
+        "flex h-9 w-full min-w-0 items-center gap-2 rounded-lg border border-input bg-transparent bg-clip-padding ps-3 pe-2.5 text-start text-sm text-foreground",
+        "shadow-xs dark:bg-input/30",
         "outline-none transition duration-(--duration-normal) ease-out",
-        "focus-visible:ring-3 focus-visible:ring-ring",
-        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+        "aria-invalid:focus-visible:ring-destructive/30",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
@@ -113,7 +115,7 @@ function SelectContent({ className, children, ...props }: SelectContentProps) {
     <SelectContentPrimitive
       className={cn(
         "z-50 flex max-h-(--available-height) min-w-(--anchor-width) flex-col overflow-y-auto overscroll-contain",
-        "rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        "rounded-xl border bg-popover p-1 text-popover-foreground shadow-edge-md outline-none",
         "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
         "data-starting-style:scale-95 data-starting-style:opacity-0",
         "data-ending-style:scale-95 data-ending-style:opacity-0",
@@ -157,10 +159,10 @@ function SelectInput({ className, ...props }: SelectInputProps) {
   return (
     <SelectInputPrimitive
       className={cn(
-        "mb-1 h-8 w-full min-w-0 shrink-0 rounded-md border border-input bg-transparent px-2 text-sm text-foreground",
+        "mb-1 h-8 w-full min-w-0 shrink-0 rounded-md border border-input bg-transparent px-2 text-base md:text-sm text-foreground",
         "outline-none transition duration-(--duration-normal) ease-out",
         "placeholder:text-muted-foreground",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}

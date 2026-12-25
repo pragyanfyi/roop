@@ -85,13 +85,7 @@ describe("Collapsible", () => {
     await act(settle);
     const panel = screen.getByText("2 × Linen shirt").parentElement as HTMLElement;
     expect(panel).toHaveAttribute("data-slot", "collapsible-panel");
-    expect(panel).toHaveClass(
-      "h-(--collapsible-panel-height)",
-      "overflow-hidden",
-      "duration-(--duration-normal)",
-      "data-starting-style:h-0",
-      "data-ending-style:h-0",
-    );
+    expect(panel).toHaveClass("h-(--collapsible-panel-height)", "panel-clip");
     expect(collapsiblePanelAnimation).toContain("h-(--collapsible-panel-height)");
   });
 

@@ -75,7 +75,7 @@ describe("Tabs", () => {
     const list = screen.getByRole("tablist");
     expect(list).toHaveAttribute("data-variant", "default");
     expect(list).toHaveClass("bg-muted", "rounded-lg", "relative");
-    expect(indicator()).toHaveClass("bg-background", "shadow-xs", "duration-(--duration-normal)");
+    expect(indicator()).toHaveClass("bg-background", "shadow-sm", "duration-(--duration-normal)");
     expect(indicator()).toHaveAttribute("role", "presentation");
     expect(screen.getByRole("tab", { name: "Account" })).toHaveClass(
       "text-muted-foreground",

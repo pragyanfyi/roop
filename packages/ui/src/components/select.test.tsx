@@ -75,7 +75,12 @@ describe("Select", () => {
     const listbox = await open();
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(trigger).toHaveAttribute("aria-controls", listbox.id);
-    expect(listbox).toHaveClass("bg-popover", "text-popover-foreground", "shadow-md", "rounded-xl");
+    expect(listbox).toHaveClass(
+      "bg-popover",
+      "text-popover-foreground",
+      "shadow-edge-md",
+      "rounded-xl",
+    );
     expect(within(listbox).getByRole("group", { name: "Fruits" })).toBeInTheDocument();
     expect(listbox.querySelector("[data-slot=select-separator]")).toHaveAttribute(
       "aria-hidden",

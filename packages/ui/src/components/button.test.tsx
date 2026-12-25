@@ -36,7 +36,17 @@ describe("Button", () => {
       </Button>,
     );
     const button = screen.getByRole("button", { name: "Save" });
-    expect(button).toHaveClass("bg-secondary", "h-12", "w-full");
+    expect(button).toHaveClass("bg-secondary", "h-10", "w-full");
+  });
+
+  it("draws destructive-outline as an outline button that turns red on hover", () => {
+    render(<Button variant="destructive-outline">Delete</Button>);
+    expect(screen.getByRole("button", { name: "Delete" })).toHaveClass(
+      "border-input",
+      "text-destructive",
+      "hover:border-destructive/30",
+      "hover:bg-destructive/5",
+    );
   });
 
   it("stays pending while an async onClick runs and ignores presses", async () => {

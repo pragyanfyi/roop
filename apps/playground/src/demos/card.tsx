@@ -5,6 +5,7 @@ import {
   CardContent,
   CardDescription,
   CardFooter,
+  CardFrame,
   CardHeader,
   CardTitle,
   Field,
@@ -163,6 +164,24 @@ export function CardDemo() {
               <Button>Save</Button>
             </CardFooter>
           </Card>
+        </div>
+
+        <div className="flex max-w-md flex-col gap-3">
+          <h2 className="text-sm font-medium text-muted-foreground">framed</h2>
+          <CardFrame>
+            <CardHeader>
+              <CardTitle>Usage</CardTitle>
+              <CardDescription>This billing period.</CardDescription>
+            </CardHeader>
+            <Card>
+              <CardContent>
+                <Slider defaultValue={62} readOnly thumbLabels={["Requests used"]} />
+              </CardContent>
+            </Card>
+            <CardFooter>
+              <p className="text-sm text-muted-foreground">Resets on January 1.</p>
+            </CardFooter>
+          </CardFrame>
         </div>
 
         <div className="flex max-w-xs flex-col gap-3">

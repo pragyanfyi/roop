@@ -102,7 +102,7 @@ function DrawerContent({ className, ...props }: DrawerContentProps) {
   return (
     <DrawerContentPrimitive
       className={cn(
-        "group/drawer relative flex flex-col bg-popover text-popover-foreground shadow-lg outline-none",
+        "group/drawer relative flex flex-col bg-popover text-popover-foreground shadow-edge-lg outline-none",
         "data-[side=bottom]:max-h-5/6 data-[side=bottom]:w-full",
         "data-[side=bottom]:rounded-t-2xl data-[side=bottom]:border-t",
         "data-[side=top]:max-h-5/6 data-[side=top]:w-full",
@@ -164,7 +164,7 @@ function DrawerHandle({ className, children, ...props }: DrawerHandleProps) {
             barClasses,
             "transition duration-(--duration-normal) ease-out",
             "group-hover/handle:bg-muted-foreground/50",
-            "group-focus-visible/handle:ring-3 group-focus-visible/handle:ring-ring",
+            "group-focus-visible/handle:outline-1 group-focus-visible/handle:outline-solid group-focus-visible/handle:outline-ring group-focus-visible/handle:ring-3 group-focus-visible/handle:ring-ring/50",
           )}
         />
       )}
@@ -211,7 +211,7 @@ type DrawerTitleProps = Omit<React.ComponentProps<typeof DrawerTitlePrimitive>, 
 function DrawerTitle({ className, ...props }: DrawerTitleProps) {
   return (
     <DrawerTitlePrimitive
-      className={cn("text-base leading-snug font-semibold text-popover-foreground", className)}
+      className={cn("text-base leading-snug font-medium text-popover-foreground", className)}
       {...props}
     />
   );
@@ -238,12 +238,13 @@ type DrawerBodyProps = React.ComponentProps<"div">;
 
 // The part between header and footer that scrolls when the content is taller than the sheet. A drag
 // on it scrolls to the top before it moves the drawer, and below the largest snap point a push grows
-// the drawer before it scrolls.
+// the drawer before it scrolls. Scrolling clips at its edges, so it reaches 4px past its content
+// above and below, room for the focus ring of a field sitting there.
 function DrawerBody({ className, ...props }: DrawerBodyProps) {
   return (
     <div
       data-slot="drawer-body"
-      className={cn("min-h-0 flex-1 overflow-y-auto px-4", className)}
+      className={cn("-my-1 min-h-0 flex-1 overflow-y-auto px-4 py-1", className)}
       {...props}
     />
   );

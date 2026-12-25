@@ -38,6 +38,11 @@
           "shadow-lg": "var(--shadow-lg)",
           "shadow-xl": "var(--shadow-xl)",
           "shadow-2xl": "var(--shadow-2xl)",
+          "shadow-edge": "var(--edge), var(--shadow-xs)",
+          "shadow-edge-md": "var(--edge), var(--shadow-md)",
+          "shadow-edge-lg": "var(--edge), var(--shadow-lg)",
+          "shadow-raised": "0 1px 2px 0 color-mix(in oklab, var(--primary) 24%, transparent)",
+          "shadow-raised-destructive": "0 1px 2px 0 color-mix(in oklab, var(--destructive) 24%, transparent)",
           "ease-out": "var(--motion-ease-out)",
           "ease-in-out": "var(--motion-ease-in-out)"
         },
@@ -85,6 +90,7 @@
           "shadow-lg": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
           "shadow-xl": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
           "shadow-2xl": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+          "edge": "0 1px 0 0 color-mix(in oklab, var(--foreground) 5%, transparent)",
           "motion-ease-out": "cubic-bezier(0.22, 1, 0.36, 1)",
           "motion-ease-in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
           "duration-fast": "120ms",
@@ -123,7 +129,8 @@
           "sidebar-accent": "oklch(0.274 0.006 286.033)",
           "sidebar-accent-foreground": "oklch(0.985 0 0)",
           "sidebar-border": "oklch(1 0 0 / 10%)",
-          "sidebar-ring": "oklch(0.552 0.016 285.938)"
+          "sidebar-ring": "oklch(0.552 0.016 285.938)",
+          "edge": "0 -1px 0 0 color-mix(in oklab, var(--foreground) 7%, transparent)"
         }
       },
       "css": {
@@ -1032,7 +1039,22 @@
           "path": "src/components/collapsible.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@utility panel-clip": {
+          "overflow": "visible",
+          "transition-property": "height, overflow",
+          "transition-duration": "var(--duration-normal), 0s",
+          "transition-delay": "0s, var(--duration-normal)",
+          "transition-timing-function": "var(--ease-out)",
+          "transition-behavior": "allow-discrete",
+          "&:is([data-starting-style], [data-ending-style])": {
+            "height": "0",
+            "overflow": "hidden",
+            "transition-delay": "0s"
+          }
+        }
+      }
     },
     {
       "name": "tabs",
@@ -1078,7 +1100,22 @@
           "path": "src/components/accordion.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "css": {
+        "@utility panel-clip": {
+          "overflow": "visible",
+          "transition-property": "height, overflow",
+          "transition-duration": "var(--duration-normal), 0s",
+          "transition-delay": "0s, var(--duration-normal)",
+          "transition-timing-function": "var(--ease-out)",
+          "transition-behavior": "allow-discrete",
+          "&:is([data-starting-style], [data-ending-style])": {
+            "height": "0",
+            "overflow": "hidden",
+            "transition-delay": "0s"
+          }
+        }
+      }
     },
     {
       "name": "scroll-area",

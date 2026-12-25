@@ -61,7 +61,7 @@ function PopoverContent<Payload = unknown>({ className, ...props }: PopoverConte
     <PopoverContentPrimitive<Payload>
       className={cn(
         "relative z-50 flex w-72 max-w-(--available-width) flex-col gap-4 rounded-xl border bg-popover p-4",
-        "text-sm text-popover-foreground shadow-md outline-none",
+        "text-sm text-popover-foreground shadow-edge-md outline-none",
         "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
         "data-starting-style:opacity-0 data-ending-style:opacity-0",
         "data-[presentation=popover]:data-starting-style:scale-95",

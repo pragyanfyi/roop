@@ -43,7 +43,7 @@ function ScrollAreaViewport({ className, ...props }: ScrollAreaViewportProps) {
     <ScrollAreaViewportPrimitive
       className={cn(
         "size-full outline-none",
-        "transition-shadow duration-(--duration-fast) focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
+        "transition-shadow duration-(--duration-fast) focus-visible:-outline-offset-1 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className,
       )}
       {...props}

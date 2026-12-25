@@ -104,7 +104,7 @@ describe("OtpInput", () => {
     const [, , third] = slots(container);
     expect(third).toHaveAttribute("data-active");
     expect(third).toHaveAttribute("data-fake-caret");
-    expect(third).toHaveClass("data-active:ring-3", "data-active:ring-ring");
+    expect(third).toHaveClass("data-active:ring-3", "data-active:ring-ring/50");
   });
 
   it("moves the active slot with the arrow keys", async () => {
@@ -166,7 +166,7 @@ describe("OtpInput", () => {
     expect(screen.getByRole("textbox", { name: "Code" })).toHaveAttribute("aria-invalid", "true");
     const [first] = slots(container);
     expect(first).toHaveClass(
-      "size-10",
+      "size-9",
       "border-input",
       "first:rounded-l-lg",
       "group-has-[input[aria-invalid=true]]/otp-input:border-destructive",
@@ -185,7 +185,7 @@ describe("OtpInput", () => {
     expect(container.querySelector("[data-slot=otp-input]")).toHaveClass("flex", "mx-auto");
     expect(container.querySelector("[data-slot=otp-input-group]")).toHaveClass("flex", "gap-1");
     expect(container.querySelector("[data-slot=otp-input-slot]")).toHaveClass(
-      "size-10",
+      "size-9",
       "rounded-md",
     );
     expect(container.querySelector("[data-slot=otp-input-separator]")).toHaveClass(

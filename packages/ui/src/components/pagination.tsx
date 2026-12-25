@@ -204,7 +204,7 @@ function PaginationEllipsis({ className, children, ...props }: PaginationEllipsi
   return (
     <PaginationEllipsisPrimitive
       className={cn(
-        "flex size-10 items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
+        "flex size-9 items-center justify-center text-muted-foreground [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}

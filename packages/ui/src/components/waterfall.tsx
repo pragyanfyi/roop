@@ -282,7 +282,7 @@ function WaterfallRow({ className, invalid, ...props }: WaterfallRowProps) {
         "group/row relative flex h-9 w-full cursor-pointer bg-background outline-none",
         "hover:bg-muted data-selected:bg-accent",
         "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-sm",
-        "focus-visible:after:ring-3 focus-visible:after:ring-ring focus-visible:after:ring-inset",
+        "focus-visible:after:-outline-offset-1 focus-visible:after:outline-1 focus-visible:after:outline-solid focus-visible:after:outline-ring focus-visible:after:ring-3 focus-visible:after:ring-ring/50 focus-visible:after:ring-inset",
         className,
       )}
       {...props}
@@ -309,7 +309,7 @@ function WaterfallRowHeader({ className, ...props }: WaterfallRowHeaderProps) {
         "group-data-nested/waterfall:not-data-branch:before:inline-block group-data-nested/waterfall:not-data-branch:before:w-6",
         "data-selected:font-medium group-data-invalid/row:text-destructive",
         "after:absolute after:inset-y-0 after:start-0 after:w-0.5 data-selected:after:bg-primary",
-        "focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset",
+        "focus-visible:-outline-offset-1 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className,
       )}
       {...props}
@@ -371,7 +371,7 @@ function WaterfallCell({ className, align = "start", ...props }: WaterfallCellPr
       className={cn(
         "w-20 shrink-0 content-center truncate px-3 text-muted-foreground tabular-nums outline-none",
         align === "end" && "text-end",
-        "focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset",
+        "focus-visible:-outline-offset-1 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className,
       )}
       {...props}
@@ -419,7 +419,7 @@ function WaterfallBar({ className, variant, children, ...props }: WaterfallBarPr
     <WaterfallBarPrimitive
       className={cn(
         "min-w-80 flex-1 px-3 outline-none",
-        "focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset",
+        "focus-visible:-outline-offset-1 focus-visible:outline-1 focus-visible:outline-solid focus-visible:outline-ring focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset",
         className,
       )}
       {...props}

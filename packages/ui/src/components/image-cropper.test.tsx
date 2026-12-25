@@ -297,6 +297,6 @@ describe("ImageCropper", () => {
       </ImageCropper>,
     );
     expect(button("Turn")).toHaveClass("h-8", "bg-transparent");
-    expect(button("Spiegeln")).toHaveClass("size-10", "border-input");
+    expect(button("Spiegeln")).toHaveClass("size-9", "border-input");
   });
 });

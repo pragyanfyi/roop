@@ -25,9 +25,10 @@ function Switch({ className, size = "md", children, ...props }: SwitchProps) {
         "peer inline-flex shrink-0 items-center rounded-full border border-transparent bg-input p-px",
         "data-[size=md]:h-5 data-[size=md]:w-9 data-[size=sm]:h-4 data-[size=sm]:w-7",
         "outline-none transition duration-(--duration-normal) ease-out",
-        "focus-visible:ring-3 focus-visible:ring-ring",
+        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         "data-checked:bg-primary",
-        "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+        "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+        "aria-invalid:focus-visible:ring-destructive/30",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}

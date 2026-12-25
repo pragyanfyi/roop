@@ -85,7 +85,12 @@ describe("Combobox", () => {
     const listbox = screen.getByRole("listbox");
     expect(within(listbox).getAllByRole("option")).toHaveLength(5);
     const content = listbox.closest("[data-slot=combobox-content]");
-    expect(content).toHaveClass("bg-popover", "text-popover-foreground", "shadow-md", "rounded-xl");
+    expect(content).toHaveClass(
+      "bg-popover",
+      "text-popover-foreground",
+      "shadow-edge-md",
+      "rounded-xl",
+    );
   });
 
   it("filters as you type, marking the match, and shows the empty message", async () => {

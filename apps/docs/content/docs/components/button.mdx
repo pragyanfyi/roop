@@ -26,13 +26,13 @@ In a form, set `type="submit"` on the button that submits it.
 
 ### Variants
 
-Use `default` for the main action on a page, and quieter variants for the rest.
+Use `default` for the main action on a page, and quieter variants for the rest. `destructive-outline` is a quieter `destructive`: its border turns red on hover.
 
 <ComponentPreview name="button-variants" />
 
 ### Sizes
 
-`icon` is a square for a single icon, so give it an `aria-label`.
+The `icon` sizes are squares for a single icon, so give them an `aria-label`.
 
 <ComponentPreview name="button-sizes" />
 
@@ -69,8 +69,8 @@ To go to another page, `render` a link with the button's looks. It stays a link 
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "link"` | `"default"` | How it looks. |
-| `size` | `"sm" \| "md" \| "lg" \| "icon"` | `"md"` | Its height and padding. |
+| `variant` | `"default" \| "secondary" \| "outline" \| "ghost" \| "destructive" \| "destructive-outline" \| "link"` | `"default"` | How it looks. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "icon-xs" \| "icon-sm" \| "icon" \| "icon-lg"` | `"md"` | Its height and padding. |
 
 `buttonVariants({ variant, size })` returns the same classes, to style something else like a button.
 

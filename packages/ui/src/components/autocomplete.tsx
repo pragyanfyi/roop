@@ -68,12 +68,14 @@ function AutocompleteInput({ className, ...props }: AutocompleteInputProps) {
     <AutocompleteInputPrimitive
       className={cn(
         inGroup
-          ? "h-full w-full min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none"
+          ? "h-full w-full min-w-0 flex-1 bg-transparent text-foreground outline-none"
           : cn(
-              "h-10 w-full min-w-0 rounded-lg border border-input bg-transparent px-3 text-sm text-foreground",
+              "h-9 w-full min-w-0 rounded-lg border border-input bg-transparent bg-clip-padding px-3 text-foreground",
+              "text-base shadow-xs md:text-sm dark:bg-input/30",
               "outline-none transition duration-(--duration-normal) ease-out",
-              "focus-visible:ring-3 focus-visible:ring-ring",
-              "aria-invalid:border-destructive aria-invalid:focus-visible:ring-destructive/30",
+              "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+              "aria-invalid:border-destructive aria-invalid:focus-visible:border-destructive",
+              "aria-invalid:focus-visible:ring-destructive/30",
             ),
         "placeholder:text-muted-foreground",
         "disabled:cursor-not-allowed disabled:opacity-50",
@@ -105,10 +107,12 @@ function AutocompleteInputGroup({ className, ref, ...props }: AutocompleteInputG
         ref={setRef}
         data-slot="autocomplete-input-group"
         className={cn(
-          "flex h-10 w-full min-w-0 items-center gap-1 rounded-lg border border-input ps-3 pe-1",
+          "flex h-9 w-full min-w-0 items-center gap-1 rounded-lg border border-input bg-clip-padding ps-3 pe-1",
+          "text-base shadow-xs md:text-sm dark:bg-input/30",
           "transition duration-(--duration-normal) ease-out",
-          "has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring",
+          "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-3 has-[input:focus-visible]:ring-ring/50",
           "has-[input[aria-invalid=true]]:border-destructive",
+          "has-[input[aria-invalid=true]:focus-visible]:border-destructive",
           "has-[input[aria-invalid=true]:focus-visible]:ring-destructive/30",
           "has-[input:disabled]:cursor-not-allowed has-[input:disabled]:border-input/50",
           "[&>svg]:pointer-events-none [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-muted-foreground",
@@ -122,7 +126,7 @@ function AutocompleteInputGroup({ className, ref, ...props }: AutocompleteInputG
 
 const iconButtonClasses = cn(
   buttonVariants({ variant: "ghost", size: "icon" }),
-  "size-8 shrink-0 rounded-md text-muted-foreground hover:text-foreground",
+  "size-7 shrink-0 rounded-md text-muted-foreground hover:text-foreground",
 );
 
 type AutocompleteTriggerProps = Omit<
@@ -213,7 +217,7 @@ function AutocompleteContent({
       anchor={anchor ?? group}
       className={cn(
         "z-50 flex max-h-(--available-height) w-(--anchor-width) min-w-48 flex-col overflow-hidden",
-        "rounded-xl border bg-popover p-1 text-popover-foreground shadow-md outline-none",
+        "rounded-xl border bg-popover p-1 text-popover-foreground shadow-edge-md outline-none",
         "origin-(--transform-origin) transition duration-(--duration-fast) ease-out",
         "data-starting-style:scale-95 data-starting-style:opacity-0",
         "data-ending-style:scale-95 data-ending-style:opacity-0",

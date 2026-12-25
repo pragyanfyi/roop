@@ -259,7 +259,7 @@ describe("Stepper", () => {
       </Stepper>,
     );
     expect(screen.getByRole("button", { name: "Previous" })).toHaveClass("h-8", "bg-transparent");
-    expect(screen.getByRole("button", { name: "Continue" })).toHaveClass("h-12", "bg-primary");
+    expect(screen.getByRole("button", { name: "Continue" })).toHaveClass("h-10", "bg-primary");
   });
 
   it("keeps a panel mounted and hidden with keepMounted", async () => {

@@ -85,8 +85,8 @@ function Toast({ className, children, ...props }: ToastProps) {
   return (
     <ToastPrimitive
       className={cn(
-        "flex w-full items-center gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-lg",
-        "outline-none select-none focus-visible:ring-3 focus-visible:ring-ring",
+        "flex w-full items-center gap-3 rounded-xl border bg-popover p-4 text-popover-foreground shadow-edge-lg",
+        "outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
         className,
       )}
       {...props}
