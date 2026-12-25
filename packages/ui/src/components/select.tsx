@@ -153,20 +153,37 @@ type SelectInputProps = Omit<React.ComponentProps<typeof SelectInputPrimitive>, 
   className?: string;
 };
 
-// A search field at the top of the popup that filters the list while focus stays in it. Name it
-// with `aria-label`.
+// A search field at the top of the popup that filters the list while focus stays in it. Drawn like
+// CommandInput: a row with a search icon and a border below, edge to edge across the popup, with
+// the caret to show its focus. Name it with `aria-label`.
 function SelectInput({ className, ...props }: SelectInputProps) {
   return (
-    <SelectInputPrimitive
-      className={cn(
-        "mb-1 h-8 w-full min-w-0 shrink-0 rounded-md border border-input bg-transparent px-2 text-base md:text-sm text-foreground",
-        "outline-none transition duration-(--duration-normal) ease-out",
-        "placeholder:text-muted-foreground",
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
-        className,
-      )}
-      {...props}
-    />
+    <div
+      data-slot="select-input-wrapper"
+      className="-mx-1 -mt-1 mb-1 flex h-10 shrink-0 items-center gap-2 border-b px-3"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="size-4 shrink-0 text-muted-foreground"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <SelectInputPrimitive
+        className={cn(
+          "h-full w-full min-w-0 bg-transparent text-base text-foreground outline-none md:text-sm",
+          "placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
+          className,
+        )}
+        {...props}
+      />
+    </div>
   );
 }
 
@@ -258,11 +275,12 @@ type SelectEmptyProps = Omit<React.ComponentProps<typeof SelectEmptyPrimitive>, 
   className?: string;
 };
 
-// Shown while a search matches nothing. Its message is announced when it appears.
+// Shown while a search matches nothing. It stays in the page as a live region, so its message is
+// announced when it appears, and takes up no room until then.
 function SelectEmpty({ className, ...props }: SelectEmptyProps) {
   return (
     <SelectEmptyPrimitive
-      className={cn("px-2 py-6 text-center text-sm text-muted-foreground", className)}
+      className={cn("px-2 py-6 text-center text-sm text-muted-foreground empty:p-0", className)}
       {...props}
     />
   );
