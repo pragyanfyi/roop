@@ -1264,6 +1264,11 @@ export {
   type WaterfallValueChangeReason,
   waterfallBarVariants,
 } from "./components/waterfall";
+export {
+  type UseCopyToClipboardOptions,
+  useCopyToClipboard,
+} from "./hooks/use-copy-to-clipboard";
 export { useHighlightedCode } from "./hooks/use-highlighted-code";
+export { useMediaQuery } from "./hooks/use-media-query";
 export { highlightCode, loadHighlighter } from "./lib/highlighter";
 export { cn } from "./lib/utils";

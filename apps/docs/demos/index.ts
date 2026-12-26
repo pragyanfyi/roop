@@ -317,6 +317,8 @@ import TriggerMenuDemo from "./trigger-menu-demo";
 import TriggerMenuIcons from "./trigger-menu-icons";
 import TriggerMenuLoading from "./trigger-menu-loading";
 import TriggerMenuTriggers from "./trigger-menu-triggers";
+import UseCopyToClipboardDemo from "./use-copy-to-clipboard-demo";
+import UseMediaQueryDemo from "./use-media-query-demo";
 import WaterfallColumns from "./waterfall-columns";
 import WaterfallDemo from "./waterfall-demo";
 import WaterfallSticky from "./waterfall-sticky";
@@ -642,6 +644,8 @@ export const demos: Record<string, ComponentType> = {
   "trigger-menu-icons": TriggerMenuIcons,
   "trigger-menu-loading": TriggerMenuLoading,
   "trigger-menu-triggers": TriggerMenuTriggers,
+  "use-copy-to-clipboard-demo": UseCopyToClipboardDemo,
+  "use-media-query-demo": UseMediaQueryDemo,
   "waterfall-columns": WaterfallColumns,
   "waterfall-demo": WaterfallDemo,
   "waterfall-sticky": WaterfallSticky,

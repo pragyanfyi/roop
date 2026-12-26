@@ -1470,6 +1470,7 @@
         "https://roop.dev/r/theme.json",
         "https://roop.dev/r/utils.json",
         "https://roop.dev/r/button.json",
+        "https://roop.dev/r/use-copy-to-clipboard.json",
         "https://roop.dev/r/use-highlighted-code.json"
       ],
       "files": [
@@ -1525,6 +1526,32 @@
           "path": "src/lib/highlighter.tsx",
           "type": "registry:lib",
           "target": "@lib/highlighter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "use-copy-to-clipboard",
+      "type": "registry:hook",
+      "title": "useCopyToClipboard",
+      "description": "Copies text to the clipboard and tells you for a moment that it worked.",
+      "files": [
+        {
+          "path": "src/hooks/use-copy-to-clipboard.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-copy-to-clipboard.ts"
+        }
+      ]
+    },
+    {
+      "name": "use-media-query",
+      "type": "registry:hook",
+      "title": "useMediaQuery",
+      "description": "Whether a CSS media query matches, kept up to date and safe to render on the server.",
+      "files": [
+        {
+          "path": "src/hooks/use-media-query.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-media-query.ts"
         }
       ]
     }

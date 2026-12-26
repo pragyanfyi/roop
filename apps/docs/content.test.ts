@@ -45,6 +45,20 @@ describe.each(pages)("$name page", ({ name, source }) => {
   });
 });
 
+const hooksFolder = path.join(import.meta.dirname, "content/docs/hooks");
+const hooks = readdirSync(hooksFolder).filter((file) => file !== "index.mdx");
+
+describe.each(hooks)("%s hook page", (file) => {
+  it("documents and installs a hook that exists", () => {
+    const name = path.basename(file, ".mdx");
+    const source = readFileSync(path.join(hooksFolder, file), "utf8");
+    expect(roop).toHaveProperty(source.match(/^title: (.+)$/m)?.[1] ?? "");
+    expect(source).toContain(`npx shadcn add @roop/${name}\n`);
+    const hook = path.join(import.meta.dirname, `../../packages/ui/src/hooks/${name}.ts`);
+    expect(existsSync(hook), hook).toBe(true);
+  });
+});
+
 describe("withInstalledImports", () => {
   const paths = new Map([
     ["Button", "@/components/ui/button"],
