@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
-import { Bar, BarChart, LabelList, Line, LineChart, XAxis } from "recharts";
+import { Area, AreaChart, Bar, BarChart, LabelList, Line, LineChart, XAxis } from "recharts";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   type ChartConfig,
@@ -162,18 +162,25 @@ describe("ChartContainer", () => {
     );
   });
 
-  it("writes value labels in the foreground, not the series color", async () => {
-    await renderChart(
+  it("draws value labels only when asked", async () => {
+    const chart = (labels: boolean) => (
       <ChartContainer config={config}>
-        <BarChart data={data}>
-          <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false}>
-            <LabelList dataKey="desktop" position="top" />
-          </Bar>
-        </BarChart>
-      </ChartContainer>,
+        <AreaChart data={data}>
+          <Area dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false}>
+            {labels && <LabelList dataKey="desktop" position="top" />}
+          </Area>
+        </AreaChart>
+      </ChartContainer>
     );
+    const { unmount } = await renderChart(chart(false));
+    expect(document.querySelector(".recharts-area-curve")).toBeInTheDocument();
+    expect(document.querySelector(".recharts-label-list text")).toBeNull();
+    unmount();
+
+    await renderChart(chart(true));
+    // The container's class turns labels with a series' color to the foreground.
     const label = document.querySelector(".recharts-label-list text");
-    expect(label).toHaveAttribute("fill", "var(--foreground)");
+    expect(label?.getAttribute("fill")).toMatch(/^var\(--c/);
   });
 
   it("throws when a part is used outside a ChartContainer", () => {

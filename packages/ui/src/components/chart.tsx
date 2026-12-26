@@ -94,14 +94,13 @@ function chartColors(config: ChartConfig) {
 
 // Recharts' own colors, all from roop's tokens, so a theme or preset re-skins every chart. Recharts
 // passes the values to the DOM as they are, and explicit props on a part still win.
-// A series' value labels, like a LabelList, are text, so they take the foreground and not the
-// series' color, which can be too pale to read.
+// Leave `label` out of a series: Recharts' Area then draws a value on every point, asked for or not.
+// The container colors value labels instead.
 function series(color: string) {
   return {
     fill: color,
     stroke: color,
     active: { fill: "var(--background)", stroke: color },
-    label: { style: { fill: "var(--foreground)" } },
   };
 }
 
@@ -170,9 +169,15 @@ function ChartContainer({ className, config, children, ref, ...props }: ChartCon
         data-slot="chart"
         className={cn(
           "relative flex aspect-video w-full min-w-0 justify-center rounded-md text-xs tabular-nums",
+          // Text of your own, like a custom label's `<text>`, is black in an SVG unless it inherits
+          // a fill. Recharts writes a value label beside its mark in the series' color, which can be
+          // too pale to read, so it takes the foreground too, on the `<tspan>` because the `<text>`
+          // has an inline fill.
+          "fill-foreground [&_.recharts-label-list_text[fill*='--c']>tspan]:fill-foreground",
           // Recharts focuses the SVG and leaves the browser's outline on it, clipped at its edges.
           // The ring goes around the box instead, outside the axes, like every other control's.
           "[&_.recharts-cartesian-axis-line]:stroke-border [&_.recharts-cartesian-axis-tick-line]:stroke-border",
+          "[&_.recharts-polar-angle-axis-line]:stroke-border [&_.recharts-polar-angle-axis-tick-line]:stroke-border [&_.recharts-polar-radius-axis-line]:stroke-border",
           "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none [&_.recharts-surface]:outline-none",
           "has-[.recharts-surface:focus-visible]:outline-1 has-[.recharts-surface:focus-visible]:outline-solid has-[.recharts-surface:focus-visible]:outline-ring",
           "has-[.recharts-surface:focus-visible]:ring-3 has-[.recharts-surface:focus-visible]:ring-ring/50",
