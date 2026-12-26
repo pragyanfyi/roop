@@ -1,8 +1,19 @@
 import type { ComponentType } from "react";
+import AccordionAlwaysOpen from "./accordion-always-open";
+import AccordionController from "./accordion-controller";
+import AccordionDemo from "./accordion-demo";
+import AccordionDisabled from "./accordion-disabled";
+import AccordionFind from "./accordion-find";
+import AccordionMultiple from "./accordion-multiple";
+import AlertAction from "./alert-action";
+import AlertDemo from "./alert-demo";
+import AlertDestructive from "./alert-destructive";
 import AlertDialogAction from "./alert-dialog-action";
 import AlertDialogConfirm from "./alert-dialog-confirm";
 import AlertDialogDemo from "./alert-dialog-demo";
 import AlertDialogDestructive from "./alert-dialog-destructive";
+import AlertRich from "./alert-rich";
+import AlertStatus from "./alert-status";
 import AutocompleteAsync from "./autocomplete-async";
 import AutocompleteButtons from "./autocomplete-buttons";
 import AutocompleteDemo from "./autocomplete-demo";
@@ -14,6 +25,12 @@ import AvatarFallback from "./avatar-fallback";
 import AvatarGroup from "./avatar-group";
 import AvatarName from "./avatar-name";
 import AvatarSizes from "./avatar-sizes";
+import BadgeCount from "./badge-count";
+import BadgeDemo from "./badge-demo";
+import BadgeIcon from "./badge-icon";
+import BadgeLink from "./badge-link";
+import BadgeTruncate from "./badge-truncate";
+import BadgeVariants from "./badge-variants";
 import ButtonDemo from "./button-demo";
 import ButtonGroupDemo from "./button-group-demo";
 import ButtonGroupInput from "./button-group-input";
@@ -30,6 +47,11 @@ import CalendarDemo from "./calendar-demo";
 import CalendarMultiple from "./calendar-multiple";
 import CalendarRange from "./calendar-range";
 import CalendarSelects from "./calendar-selects";
+import CardBordered from "./card-bordered";
+import CardDemo from "./card-demo";
+import CardForm from "./card-form";
+import CardFrame from "./card-frame";
+import CardSmall from "./card-small";
 import CarouselAutoplay from "./carousel-autoplay";
 import CarouselDemo from "./carousel-demo";
 import CarouselLoop from "./carousel-loop";
@@ -47,6 +69,10 @@ import CodeBlockFloating from "./code-block-floating";
 import CodeBlockHighlight from "./code-block-highlight";
 import CodeBlockStreaming from "./code-block-streaming";
 import CodeBlockTerminal from "./code-block-terminal";
+import CollapsibleControlled from "./collapsible-controlled";
+import CollapsibleDemo from "./collapsible-demo";
+import CollapsibleIcon from "./collapsible-icon";
+import CollapsibleKeepMounted from "./collapsible-keep-mounted";
 import ColorPickerAlpha from "./color-picker-alpha";
 import ColorPickerDemo from "./color-picker-demo";
 import ColorPickerOklch from "./color-picker-oklch";
@@ -88,6 +114,10 @@ import DrawerNonModal from "./drawer-non-modal";
 import DrawerSides from "./drawer-sides";
 import DrawerSnapPoints from "./drawer-snap-points";
 import DrawerUnsaved from "./drawer-unsaved";
+import EmptyAvatars from "./empty-avatars";
+import EmptyBordered from "./empty-bordered";
+import EmptyDemo from "./empty-demo";
+import EmptySearch from "./empty-search";
 import FieldCards from "./field-cards";
 import FieldDemo from "./field-demo";
 import FieldHorizontal from "./field-horizontal";
@@ -116,6 +146,12 @@ import KbdSequence from "./kbd-sequence";
 import LabelDemo from "./label-demo";
 import LabelDisabled from "./label-disabled";
 import LabelWrapping from "./label-wrapping";
+import MeterBattery from "./meter-battery";
+import MeterDemo from "./meter-demo";
+import MeterLabel from "./meter-label";
+import MeterSizes from "./meter-sizes";
+import MeterStatus from "./meter-status";
+import MeterValueLabel from "./meter-value-label";
 import NumberInputBounds from "./number-input-bounds";
 import NumberInputDemo from "./number-input-demo";
 import NumberInputEnd from "./number-input-end";
@@ -139,6 +175,11 @@ import PopoverSides from "./popover-sides";
 import PreferencesCancel from "./preferences-cancel";
 import PreferencesColorScheme from "./preferences-color-scheme";
 import PreferencesDemo from "./preferences-demo";
+import ProgressDemo from "./progress-demo";
+import ProgressIndeterminate from "./progress-indeterminate";
+import ProgressLabel from "./progress-label";
+import ProgressSizes from "./progress-sizes";
+import ProgressUpload from "./progress-upload";
 import RadioGroupCards from "./radio-group-cards";
 import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDescriptions from "./radio-group-descriptions";
@@ -149,6 +190,15 @@ import RatingDemo from "./rating-demo";
 import RatingHalf from "./rating-half";
 import RatingIcon from "./rating-icon";
 import RatingRequired from "./rating-required";
+import ResizableCollapsible from "./resizable-collapsible";
+import ResizableDemo from "./resizable-demo";
+import ResizableNested from "./resizable-nested";
+import ResizableSaved from "./resizable-saved";
+import ResizableVertical from "./resizable-vertical";
+import ScrollAreaDemo from "./scroll-area-demo";
+import ScrollAreaFade from "./scroll-area-fade";
+import ScrollAreaHorizontal from "./scroll-area-horizontal";
+import ScrollAreaLog from "./scroll-area-log";
 import SegmentedControlDemo from "./segmented-control-demo";
 import SegmentedControlField from "./segmented-control-field";
 import SegmentedControlIcons from "./segmented-control-icons";
@@ -160,11 +210,21 @@ import SelectItems from "./select-items";
 import SelectMultiple from "./select-multiple";
 import SelectRequired from "./select-required";
 import SelectSearch from "./select-search";
+import SeparatorDecorative from "./separator-decorative";
+import SeparatorDemo from "./separator-demo";
+import SkeletonDemo from "./skeleton-demo";
+import SkeletonLoading from "./skeleton-loading";
+import SkeletonShapes from "./skeleton-shapes";
 import SliderDemo from "./slider-demo";
 import SliderRange from "./slider-range";
 import SliderStep from "./slider-step";
 import SliderValue from "./slider-value";
 import SliderVertical from "./slider-vertical";
+import SpinnerButton from "./spinner-button";
+import SpinnerDemo from "./spinner-demo";
+import SpinnerInput from "./spinner-input";
+import SpinnerSizes from "./spinner-sizes";
+import SpinnerText from "./spinner-text";
 import SwitchDemo from "./switch-demo";
 import SwitchDisabled from "./switch-disabled";
 import SwitchField from "./switch-field";
@@ -209,6 +269,11 @@ import TokenInputDemo from "./token-input-demo";
 import TokenInputForm from "./token-input-form";
 import TokenInputPrompt from "./token-input-prompt";
 import TokenInputRender from "./token-input-render";
+import ToolbarDemo from "./toolbar-demo";
+import ToolbarDisabled from "./toolbar-disabled";
+import ToolbarInput from "./toolbar-input";
+import ToolbarMenus from "./toolbar-menus";
+import ToolbarVertical from "./toolbar-vertical";
 import TooltipDemo from "./tooltip-demo";
 import TooltipDisabled from "./tooltip-disabled";
 import TooltipIcons from "./tooltip-icons";
@@ -219,13 +284,28 @@ import TriggerMenuDemo from "./trigger-menu-demo";
 import TriggerMenuIcons from "./trigger-menu-icons";
 import TriggerMenuLoading from "./trigger-menu-loading";
 import TriggerMenuTriggers from "./trigger-menu-triggers";
+import WaterfallColumns from "./waterfall-columns";
+import WaterfallDemo from "./waterfall-demo";
+import WaterfallSticky from "./waterfall-sticky";
+import WaterfallZoom from "./waterfall-zoom";
 
 // Every demo a `<ComponentPreview name="…" />` can show, keyed by its file name in this folder.
 export const demos: Record<string, ComponentType> = {
+  "accordion-always-open": AccordionAlwaysOpen,
+  "accordion-controller": AccordionController,
+  "accordion-demo": AccordionDemo,
+  "accordion-disabled": AccordionDisabled,
+  "accordion-find": AccordionFind,
+  "accordion-multiple": AccordionMultiple,
+  "alert-action": AlertAction,
+  "alert-demo": AlertDemo,
+  "alert-destructive": AlertDestructive,
   "alert-dialog-action": AlertDialogAction,
   "alert-dialog-confirm": AlertDialogConfirm,
   "alert-dialog-demo": AlertDialogDemo,
   "alert-dialog-destructive": AlertDialogDestructive,
+  "alert-rich": AlertRich,
+  "alert-status": AlertStatus,
   "autocomplete-async": AutocompleteAsync,
   "autocomplete-buttons": AutocompleteButtons,
   "autocomplete-demo": AutocompleteDemo,
@@ -237,6 +317,12 @@ export const demos: Record<string, ComponentType> = {
   "avatar-group": AvatarGroup,
   "avatar-name": AvatarName,
   "avatar-sizes": AvatarSizes,
+  "badge-count": BadgeCount,
+  "badge-demo": BadgeDemo,
+  "badge-icon": BadgeIcon,
+  "badge-link": BadgeLink,
+  "badge-truncate": BadgeTruncate,
+  "badge-variants": BadgeVariants,
   "button-demo": ButtonDemo,
   "button-group-demo": ButtonGroupDemo,
   "button-group-input": ButtonGroupInput,
@@ -253,6 +339,11 @@ export const demos: Record<string, ComponentType> = {
   "calendar-multiple": CalendarMultiple,
   "calendar-range": CalendarRange,
   "calendar-selects": CalendarSelects,
+  "card-bordered": CardBordered,
+  "card-demo": CardDemo,
+  "card-form": CardForm,
+  "card-frame": CardFrame,
+  "card-small": CardSmall,
   "carousel-autoplay": CarouselAutoplay,
   "carousel-demo": CarouselDemo,
   "carousel-loop": CarouselLoop,
@@ -270,6 +361,10 @@ export const demos: Record<string, ComponentType> = {
   "code-block-highlight": CodeBlockHighlight,
   "code-block-streaming": CodeBlockStreaming,
   "code-block-terminal": CodeBlockTerminal,
+  "collapsible-controlled": CollapsibleControlled,
+  "collapsible-demo": CollapsibleDemo,
+  "collapsible-icon": CollapsibleIcon,
+  "collapsible-keep-mounted": CollapsibleKeepMounted,
   "color-picker-alpha": ColorPickerAlpha,
   "color-picker-demo": ColorPickerDemo,
   "color-picker-oklch": ColorPickerOklch,
@@ -311,6 +406,10 @@ export const demos: Record<string, ComponentType> = {
   "drawer-sides": DrawerSides,
   "drawer-snap-points": DrawerSnapPoints,
   "drawer-unsaved": DrawerUnsaved,
+  "empty-avatars": EmptyAvatars,
+  "empty-bordered": EmptyBordered,
+  "empty-demo": EmptyDemo,
+  "empty-search": EmptySearch,
   "field-cards": FieldCards,
   "field-demo": FieldDemo,
   "field-horizontal": FieldHorizontal,
@@ -339,6 +438,12 @@ export const demos: Record<string, ComponentType> = {
   "label-demo": LabelDemo,
   "label-disabled": LabelDisabled,
   "label-wrapping": LabelWrapping,
+  "meter-battery": MeterBattery,
+  "meter-demo": MeterDemo,
+  "meter-label": MeterLabel,
+  "meter-sizes": MeterSizes,
+  "meter-status": MeterStatus,
+  "meter-value-label": MeterValueLabel,
   "number-input-bounds": NumberInputBounds,
   "number-input-demo": NumberInputDemo,
   "number-input-end": NumberInputEnd,
@@ -362,6 +467,11 @@ export const demos: Record<string, ComponentType> = {
   "preferences-cancel": PreferencesCancel,
   "preferences-color-scheme": PreferencesColorScheme,
   "preferences-demo": PreferencesDemo,
+  "progress-demo": ProgressDemo,
+  "progress-indeterminate": ProgressIndeterminate,
+  "progress-label": ProgressLabel,
+  "progress-sizes": ProgressSizes,
+  "progress-upload": ProgressUpload,
   "radio-group-cards": RadioGroupCards,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-descriptions": RadioGroupDescriptions,
@@ -372,6 +482,15 @@ export const demos: Record<string, ComponentType> = {
   "rating-half": RatingHalf,
   "rating-icon": RatingIcon,
   "rating-required": RatingRequired,
+  "resizable-collapsible": ResizableCollapsible,
+  "resizable-demo": ResizableDemo,
+  "resizable-nested": ResizableNested,
+  "resizable-saved": ResizableSaved,
+  "resizable-vertical": ResizableVertical,
+  "scroll-area-demo": ScrollAreaDemo,
+  "scroll-area-fade": ScrollAreaFade,
+  "scroll-area-horizontal": ScrollAreaHorizontal,
+  "scroll-area-log": ScrollAreaLog,
   "segmented-control-demo": SegmentedControlDemo,
   "segmented-control-field": SegmentedControlField,
   "segmented-control-icons": SegmentedControlIcons,
@@ -383,11 +502,21 @@ export const demos: Record<string, ComponentType> = {
   "select-multiple": SelectMultiple,
   "select-required": SelectRequired,
   "select-search": SelectSearch,
+  "separator-decorative": SeparatorDecorative,
+  "separator-demo": SeparatorDemo,
+  "skeleton-demo": SkeletonDemo,
+  "skeleton-loading": SkeletonLoading,
+  "skeleton-shapes": SkeletonShapes,
   "slider-demo": SliderDemo,
   "slider-range": SliderRange,
   "slider-step": SliderStep,
   "slider-value": SliderValue,
   "slider-vertical": SliderVertical,
+  "spinner-button": SpinnerButton,
+  "spinner-demo": SpinnerDemo,
+  "spinner-input": SpinnerInput,
+  "spinner-sizes": SpinnerSizes,
+  "spinner-text": SpinnerText,
   "switch-demo": SwitchDemo,
   "switch-disabled": SwitchDisabled,
   "switch-field": SwitchField,
@@ -432,6 +561,11 @@ export const demos: Record<string, ComponentType> = {
   "token-input-form": TokenInputForm,
   "token-input-prompt": TokenInputPrompt,
   "token-input-render": TokenInputRender,
+  "toolbar-demo": ToolbarDemo,
+  "toolbar-disabled": ToolbarDisabled,
+  "toolbar-input": ToolbarInput,
+  "toolbar-menus": ToolbarMenus,
+  "toolbar-vertical": ToolbarVertical,
   "tooltip-demo": TooltipDemo,
   "tooltip-disabled": TooltipDisabled,
   "tooltip-icons": TooltipIcons,
@@ -442,4 +576,8 @@ export const demos: Record<string, ComponentType> = {
   "trigger-menu-icons": TriggerMenuIcons,
   "trigger-menu-loading": TriggerMenuLoading,
   "trigger-menu-triggers": TriggerMenuTriggers,
+  "waterfall-columns": WaterfallColumns,
+  "waterfall-demo": WaterfallDemo,
+  "waterfall-sticky": WaterfallSticky,
+  "waterfall-zoom": WaterfallZoom,
 };

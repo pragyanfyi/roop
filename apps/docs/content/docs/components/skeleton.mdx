@@ -1,0 +1,52 @@
+---
+title: Skeleton
+description: A pulsing placeholder for content that's still loading.
+---
+
+<ComponentPreview name="skeleton-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/skeleton
+```
+
+## Usage
+
+```tsx
+import { Skeleton } from "@/components/ui/skeleton";
+
+<Skeleton className="h-4 w-32" />
+```
+
+A skeleton has no size of its own. Give it the size of what it stands for, so nothing moves when the content arrives. With reduced motion it stays still.
+
+When you don't know what the content will look like, use a [Spinner](/docs/components/spinner).
+
+## Examples
+
+### Shapes
+
+`shape="circle"` rounds the ends fully: a circle when it's square, like an avatar, or a pill.
+
+<ComponentPreview name="skeleton-shapes" />
+
+### Swapped for content
+
+Each line is as tall as the text it stands for. `text-sm` has 1.25rem lines, so `h-4` with `my-0.5` takes the same room.
+
+<ComponentPreview name="skeleton-loading" />
+
+## Accessibility
+
+- A skeleton is only visual. Wrap skeletons in an element with `aria-hidden="true"`.
+- Set `aria-busy` on the region the content fills until it's there.
+- Not every screen reader announces `aria-busy`. To have loading read out, keep a visually hidden `role="status"` outside the region and change its text, like "Loading profile" and then "Profile loaded".
+
+## API reference
+
+### Skeleton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shape` | `"rectangle" \| "circle"` | `"rectangle"` | `circle` rounds the ends fully. |

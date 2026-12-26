@@ -1,0 +1,106 @@
+---
+title: Scroll Area
+description: A scrolling region with thin scrollbars, over the browser's own scrolling.
+primitive: scroll-area
+---
+
+<ComponentPreview name="scroll-area-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/scroll-area
+```
+
+## Usage
+
+```tsx
+import {
+  ScrollArea,
+  ScrollAreaContent,
+  ScrollAreaScrollbar,
+  ScrollAreaViewport,
+} from "@/components/ui/scroll-area";
+
+<ScrollArea className="h-72">
+  <ScrollAreaViewport>
+    <ScrollAreaContent>…</ScrollAreaContent>
+  </ScrollAreaViewport>
+  <ScrollAreaScrollbar />
+</ScrollArea>
+```
+
+Give the scroll area a size, like `h-72`. The viewport is the browser's own scroller, so the wheel, touch, keyboard and Find work as usual. The scrollbars are drawn over it.
+
+`type` decides when the scrollbars show: on `"hover"` or while scrolling (the default), only while scrolling with `"scroll"`, whenever the content overflows with `"auto"`, or `"always"`.
+
+## Composition
+
+```text
+ScrollArea
+├── ScrollAreaViewport
+│   └── ScrollAreaContent
+├── ScrollAreaFade            optional, one for each edge
+├── ScrollAreaScrollbar       one for each axis
+│   └── ScrollAreaThumb       rendered for you
+├── ScrollAreaCorner          where two scrollbars meet
+└── ScrollAreaScrollToEnd     optional
+```
+
+With no `ScrollAreaScrollbar` at all, the browser's own scrollbars show.
+
+## Examples
+
+### Horizontal
+
+Add a scrollbar with `orientation="horizontal"`. The content then grows as wide as it needs instead of wrapping. For both axes, add both scrollbars and a `ScrollAreaCorner`.
+
+<ComponentPreview name="scroll-area-horizontal" />
+
+### Edge fades
+
+`ScrollAreaFade` shades an edge while there's more content past it. Set `surface` to the fill behind the scroll area, like `"card"` or `"popover"`, so the fade blends in.
+
+<ComponentPreview name="scroll-area-fade" />
+
+### Follow new content
+
+`stickToEnd` starts at the bottom and follows new lines, like a chat or a log. Scroll up and `ScrollAreaScrollToEnd` appears to jump back down. To scroll from your own buttons, pass a `controller` from `createScrollAreaController()`.
+
+<ComponentPreview name="scroll-area-log" />
+
+## Accessibility
+
+- With nothing focusable inside, the viewport is a tab stop, ringed on focus, so keyboard users can scroll it.
+- Give the viewport `role="region"` and an `aria-label` when it's worth finding as a landmark. For a log, use `role="log"`.
+- Screen readers skip the scrollbars, fades and corner. They scroll the viewport.
+- Name `ScrollAreaScrollToEnd` with its content. While it's hidden, it's inert.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the viewport, when nothing inside it can take focus. |
+| `↑`, `↓`, `←`, `→` | Scrolls a little, as the browser does. |
+| `Page Up`, `Page Down`, `Space` | Scrolls a page. |
+| `Home`, `End` | Scrolls to the start or end. |
+
+## API reference
+
+### ScrollAreaFade
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `edge` | `"top" \| "bottom" \| "start" \| "end"` | `"top"` | Which edge it shades. |
+| `surface` | `"background" \| "card" \| "popover" \| "sidebar"` | `"background"` | The fill behind the scroll area, which the fade starts from. |
+
+It also takes a `<div>`'s props.
+
+### ScrollAreaScrollToEnd
+
+It looks like a [Button](/docs/components/button#api-reference) and takes its variants and sizes. It floats at the bottom center.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"sm"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/scroll-area#api-reference).
