@@ -1,4 +1,10 @@
 import type { ComponentType } from "react";
+import AccordionAlwaysOpen from "./accordion-always-open";
+import AccordionController from "./accordion-controller";
+import AccordionDemo from "./accordion-demo";
+import AccordionDisabled from "./accordion-disabled";
+import AccordionFind from "./accordion-find";
+import AccordionMultiple from "./accordion-multiple";
 import AlertDialogAction from "./alert-dialog-action";
 import AlertDialogConfirm from "./alert-dialog-confirm";
 import AlertDialogDemo from "./alert-dialog-demo";
@@ -19,11 +25,20 @@ import ButtonLink from "./button-link";
 import ButtonPending from "./button-pending";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
+import CardBordered from "./card-bordered";
+import CardDemo from "./card-demo";
+import CardForm from "./card-form";
+import CardFrame from "./card-frame";
+import CardSmall from "./card-small";
 import CheckboxDemo from "./checkbox-demo";
 import CheckboxField from "./checkbox-field";
 import CheckboxGroup from "./checkbox-group";
 import CheckboxRequired from "./checkbox-required";
 import CheckboxSelectAll from "./checkbox-select-all";
+import CollapsibleControlled from "./collapsible-controlled";
+import CollapsibleDemo from "./collapsible-demo";
+import CollapsibleIcon from "./collapsible-icon";
+import CollapsibleKeepMounted from "./collapsible-keep-mounted";
 import ColorPickerAlpha from "./color-picker-alpha";
 import ColorPickerDemo from "./color-picker-demo";
 import ColorPickerOklch from "./color-picker-oklch";
@@ -115,6 +130,15 @@ import RatingDemo from "./rating-demo";
 import RatingHalf from "./rating-half";
 import RatingIcon from "./rating-icon";
 import RatingRequired from "./rating-required";
+import ResizableCollapsible from "./resizable-collapsible";
+import ResizableDemo from "./resizable-demo";
+import ResizableNested from "./resizable-nested";
+import ResizableSaved from "./resizable-saved";
+import ResizableVertical from "./resizable-vertical";
+import ScrollAreaDemo from "./scroll-area-demo";
+import ScrollAreaFade from "./scroll-area-fade";
+import ScrollAreaHorizontal from "./scroll-area-horizontal";
+import ScrollAreaLog from "./scroll-area-log";
 import SegmentedControlDemo from "./segmented-control-demo";
 import SegmentedControlField from "./segmented-control-field";
 import SegmentedControlIcons from "./segmented-control-icons";
@@ -126,6 +150,8 @@ import SelectItems from "./select-items";
 import SelectMultiple from "./select-multiple";
 import SelectRequired from "./select-required";
 import SelectSearch from "./select-search";
+import SeparatorDecorative from "./separator-decorative";
+import SeparatorDemo from "./separator-demo";
 import SliderDemo from "./slider-demo";
 import SliderRange from "./slider-range";
 import SliderStep from "./slider-step";
@@ -170,6 +196,11 @@ import TokenInputDemo from "./token-input-demo";
 import TokenInputForm from "./token-input-form";
 import TokenInputPrompt from "./token-input-prompt";
 import TokenInputRender from "./token-input-render";
+import ToolbarDemo from "./toolbar-demo";
+import ToolbarDisabled from "./toolbar-disabled";
+import ToolbarInput from "./toolbar-input";
+import ToolbarMenus from "./toolbar-menus";
+import ToolbarVertical from "./toolbar-vertical";
 import TooltipDemo from "./tooltip-demo";
 import TooltipDisabled from "./tooltip-disabled";
 import TooltipIcons from "./tooltip-icons";
@@ -180,9 +211,19 @@ import TriggerMenuDemo from "./trigger-menu-demo";
 import TriggerMenuIcons from "./trigger-menu-icons";
 import TriggerMenuLoading from "./trigger-menu-loading";
 import TriggerMenuTriggers from "./trigger-menu-triggers";
+import WaterfallColumns from "./waterfall-columns";
+import WaterfallDemo from "./waterfall-demo";
+import WaterfallSticky from "./waterfall-sticky";
+import WaterfallZoom from "./waterfall-zoom";
 
 // Every demo a `<ComponentPreview name="…" />` can show, keyed by its file name in this folder.
 export const demos: Record<string, ComponentType> = {
+  "accordion-always-open": AccordionAlwaysOpen,
+  "accordion-controller": AccordionController,
+  "accordion-demo": AccordionDemo,
+  "accordion-disabled": AccordionDisabled,
+  "accordion-find": AccordionFind,
+  "accordion-multiple": AccordionMultiple,
   "alert-dialog-action": AlertDialogAction,
   "alert-dialog-confirm": AlertDialogConfirm,
   "alert-dialog-demo": AlertDialogDemo,
@@ -203,11 +244,20 @@ export const demos: Record<string, ComponentType> = {
   "button-pending": ButtonPending,
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,
+  "card-bordered": CardBordered,
+  "card-demo": CardDemo,
+  "card-form": CardForm,
+  "card-frame": CardFrame,
+  "card-small": CardSmall,
   "checkbox-demo": CheckboxDemo,
   "checkbox-field": CheckboxField,
   "checkbox-group": CheckboxGroup,
   "checkbox-required": CheckboxRequired,
   "checkbox-select-all": CheckboxSelectAll,
+  "collapsible-controlled": CollapsibleControlled,
+  "collapsible-demo": CollapsibleDemo,
+  "collapsible-icon": CollapsibleIcon,
+  "collapsible-keep-mounted": CollapsibleKeepMounted,
   "color-picker-alpha": ColorPickerAlpha,
   "color-picker-demo": ColorPickerDemo,
   "color-picker-oklch": ColorPickerOklch,
@@ -299,6 +349,15 @@ export const demos: Record<string, ComponentType> = {
   "rating-half": RatingHalf,
   "rating-icon": RatingIcon,
   "rating-required": RatingRequired,
+  "resizable-collapsible": ResizableCollapsible,
+  "resizable-demo": ResizableDemo,
+  "resizable-nested": ResizableNested,
+  "resizable-saved": ResizableSaved,
+  "resizable-vertical": ResizableVertical,
+  "scroll-area-demo": ScrollAreaDemo,
+  "scroll-area-fade": ScrollAreaFade,
+  "scroll-area-horizontal": ScrollAreaHorizontal,
+  "scroll-area-log": ScrollAreaLog,
   "segmented-control-demo": SegmentedControlDemo,
   "segmented-control-field": SegmentedControlField,
   "segmented-control-icons": SegmentedControlIcons,
@@ -310,6 +369,8 @@ export const demos: Record<string, ComponentType> = {
   "select-multiple": SelectMultiple,
   "select-required": SelectRequired,
   "select-search": SelectSearch,
+  "separator-decorative": SeparatorDecorative,
+  "separator-demo": SeparatorDemo,
   "slider-demo": SliderDemo,
   "slider-range": SliderRange,
   "slider-step": SliderStep,
@@ -354,6 +415,11 @@ export const demos: Record<string, ComponentType> = {
   "token-input-form": TokenInputForm,
   "token-input-prompt": TokenInputPrompt,
   "token-input-render": TokenInputRender,
+  "toolbar-demo": ToolbarDemo,
+  "toolbar-disabled": ToolbarDisabled,
+  "toolbar-input": ToolbarInput,
+  "toolbar-menus": ToolbarMenus,
+  "toolbar-vertical": ToolbarVertical,
   "tooltip-demo": TooltipDemo,
   "tooltip-disabled": TooltipDisabled,
   "tooltip-icons": TooltipIcons,
@@ -364,4 +430,8 @@ export const demos: Record<string, ComponentType> = {
   "trigger-menu-icons": TriggerMenuIcons,
   "trigger-menu-loading": TriggerMenuLoading,
   "trigger-menu-triggers": TriggerMenuTriggers,
+  "waterfall-columns": WaterfallColumns,
+  "waterfall-demo": WaterfallDemo,
+  "waterfall-sticky": WaterfallSticky,
+  "waterfall-zoom": WaterfallZoom,
 };

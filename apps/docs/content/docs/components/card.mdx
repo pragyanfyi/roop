@@ -1,0 +1,109 @@
+---
+title: Card
+description: A container for one subject, with a header, content and footer.
+---
+
+<ComponentPreview name="card-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/card
+```
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+<Card>
+  <CardHeader>
+    <CardTitle>Team members</CardTitle>
+    <CardDescription>Invite people to work on this project.</CardDescription>
+  </CardHeader>
+  <CardContent>…</CardContent>
+  <CardFooter>…</CardFooter>
+</Card>
+```
+
+The card sets the space above, below and between its parts, and each part pads its own sides.
+
+## Composition
+
+```text
+Card
+├── CardHeader
+│   ├── CardTitle
+│   ├── CardDescription
+│   └── CardAction        sits at the top right
+├── CardContent
+└── CardFooter            a row of actions
+```
+
+Add `flex-col` to a footer to stack its buttons, or `justify-end` to push them to the end. To put cards on a muted tray, wrap them in a `CardFrame`, as in [the example below](#frame).
+
+## Examples
+
+### Form
+
+Put the content and footer in a `<form>` to submit from the footer.
+
+<ComponentPreview name="card-form" />
+
+### Bordered header and footer
+
+`bordered` rules a header or footer off from the content. A bordered footer becomes a muted band along the bottom.
+
+<ComponentPreview name="card-bordered" />
+
+### Frame
+
+`CardFrame` is a muted tray around one card or a few. A `CardHeader` or `CardFooter` placed straight inside it sits on the tray, outside the card.
+
+<ComponentPreview name="card-frame" />
+
+### Small
+
+`size="sm"` tightens the spacing and the title.
+
+<ComponentPreview name="card-small" />
+
+For options laid out as cards that can be pressed, see [Field's choice cards](/docs/components/field#choice-cards).
+
+## Accessibility
+
+- A card is a plain `<div>` with no role. To make it a landmark, give it `role="region"` and point `aria-labelledby` at the `CardTitle`'s `id`, as the form above does.
+- `CardTitle` is a `<div>`, so it doesn't pick a heading level for you. For a heading, put one inside: `<CardTitle><h2>Account</h2></CardTitle>`. It takes the title's look.
+
+## API reference
+
+### Card
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"md" \| "sm"` | `"md"` | The spacing. `sm` tightens the padding, the gaps and the title. |
+
+### CardHeader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bordered` | `boolean` | `false` | Draws a border below the header. |
+
+### CardFooter
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bordered` | `boolean` | `false` | Draws a border above the footer and fills it with a muted band. |
+
+### CardFrame
+
+A muted tray around one card or a few stacked ones. Its corners follow the card's.
+
+Every part also takes a `<div>`'s props.
