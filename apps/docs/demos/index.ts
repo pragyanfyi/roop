@@ -147,6 +147,7 @@ import KbdButton from "./kbd-button";
 import KbdDemo from "./kbd-demo";
 import KbdPlatform from "./kbd-platform";
 import KbdSequence from "./kbd-sequence";
+import KbdShortcut from "./kbd-shortcut";
 import LabelDemo from "./label-demo";
 import LabelDisabled from "./label-disabled";
 import LabelWrapping from "./label-wrapping";
@@ -474,6 +475,7 @@ export const demos: Record<string, ComponentType> = {
   "kbd-demo": KbdDemo,
   "kbd-platform": KbdPlatform,
   "kbd-sequence": KbdSequence,
+  "kbd-shortcut": KbdShortcut,
   "label-demo": LabelDemo,
   "label-disabled": LabelDisabled,
   "label-wrapping": LabelWrapping,

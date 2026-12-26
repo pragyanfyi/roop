@@ -70,7 +70,7 @@ Wrap it in `CommandDialog`. The trigger's `shortcut` opens it from anywhere on t
 
 ### Shortcuts and keywords
 
-An item's `shortcut` runs it from anywhere while the list is on the page. `keywords` are extra words the search matches: type "clone" to find Duplicate.
+An item's `shortcut` runs it from anywhere while the list is on the page. `keywords` are extra words the search matches: type "clone" to find Duplicate. For a shortcut outside a Command, see [Kbd](/docs/components/kbd#working-shortcut).
 
 <ComponentPreview name="command-shortcuts" />
 
@@ -88,7 +88,7 @@ Pass `items` instead of writing the parts. An item with its own `items` opens th
 
 ### Search on a server
 
-Set `filter={false}` to show the results as they come, and `status` while they load.
+Set `filter={false}` to show the results as they come, and `status` while they load. [`useAsyncOptions`](https://ui-sdk.dev/docs/react/hooks/async-options) from ui-sdk, which is already installed, gives you both: it waits for typing to pause and drops outdated requests. `immediate` loads the first results before anyone types.
 
 <ComponentPreview name="command-loading" />
 
