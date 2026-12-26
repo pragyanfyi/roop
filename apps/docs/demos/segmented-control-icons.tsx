@@ -1,10 +1,9 @@
-import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@roop/ui";
+import { SegmentedControl, SegmentedControlItem } from "@roop/ui";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 
 export default function SegmentedControlIcons() {
   return (
     <SegmentedControl aria-label="Theme" defaultValue="system">
-      <SegmentedControlIndicator />
       <SegmentedControlItem value="light" aria-label="Light">
         <SunIcon aria-hidden="true" />
       </SegmentedControlItem>

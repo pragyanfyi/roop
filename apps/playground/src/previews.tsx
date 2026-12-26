@@ -149,7 +149,6 @@ import {
   ScrollAreaScrollbar,
   ScrollAreaViewport,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
   Select,
   SelectTrigger,
@@ -1090,7 +1089,6 @@ const segmentedControl: Preview = {
     return (
       <Inert>
         <SegmentedControl aria-label="Package manager" value={value}>
-          <SegmentedControlIndicator />
           {items.map((item) => (
             <SegmentedControlItem key={item} value={item}>
               {item}
@@ -1345,7 +1343,6 @@ const preferences: Preview = {
       <Inert>
         <Preferences preferences={[previewDensity]}>
           <SegmentedControl aria-label="Density" size="sm" value={density}>
-            <SegmentedControlIndicator />
             <SegmentedControlItem value="comfortable">Comfortable</SegmentedControlItem>
             <SegmentedControlItem value="compact">Compact</SegmentedControlItem>
           </SegmentedControl>

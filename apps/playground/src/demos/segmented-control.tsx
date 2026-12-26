@@ -5,7 +5,6 @@ import {
   FieldDescription,
   FieldLabel,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@roop/ui";
 import { type ReactNode, useState } from "react";
@@ -70,7 +69,6 @@ export function SegmentedControlDemo() {
         <h2 className="text-sm font-medium text-muted-foreground">theme switcher</h2>
         <div className="flex flex-wrap items-center gap-3">
           <SegmentedControl aria-label="Theme" defaultValue="system">
-            <SegmentedControlIndicator />
             {themes.map((theme) => (
               <SegmentedControlItem key={theme.value} value={theme.value}>
                 <Icon>{theme.icon}</Icon>
@@ -79,7 +77,6 @@ export function SegmentedControlDemo() {
             ))}
           </SegmentedControl>
           <SegmentedControl aria-label="Theme" size="sm" defaultValue="system">
-            <SegmentedControlIndicator />
             {themes.map((theme) => (
               <SegmentedControlItem key={theme.value} value={theme.value} aria-label={theme.label}>
                 <Icon>{theme.icon}</Icon>
@@ -99,7 +96,6 @@ export function SegmentedControlDemo() {
               value={manager}
               onValueChange={(next) => next && setManager(next)}
             >
-              <SegmentedControlIndicator />
               {managers.map((name) => (
                 <SegmentedControlItem key={name} value={name}>
                   {name}
@@ -118,12 +114,10 @@ export function SegmentedControlDemo() {
         {sizes.map((size) => (
           <div key={size} className="flex flex-wrap items-center gap-3">
             <SegmentedControl aria-label="View" size={size} defaultValue="list">
-              <SegmentedControlIndicator />
               <SegmentedControlItem value="list">List</SegmentedControlItem>
               <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
             </SegmentedControl>
             <SegmentedControl aria-label="View" size={size} defaultValue="grid">
-              <SegmentedControlIndicator />
               <SegmentedControlItem value="list" aria-label="List">
                 <Icon>{icons.list}</Icon>
               </SegmentedControlItem>
@@ -142,13 +136,11 @@ export function SegmentedControlDemo() {
         <h2 className="text-sm font-medium text-muted-foreground">vertical and follow hover</h2>
         <div className="flex flex-wrap items-start gap-6">
           <SegmentedControl aria-label="Position" orientation="vertical" defaultValue="top">
-            <SegmentedControlIndicator />
             <SegmentedControlItem value="top">Top</SegmentedControlItem>
             <SegmentedControlItem value="middle">Middle</SegmentedControlItem>
             <SegmentedControlItem value="bottom">Bottom</SegmentedControlItem>
           </SegmentedControl>
-          <SegmentedControl aria-label="Section" defaultValue="overview">
-            <SegmentedControlIndicator followHover />
+          <SegmentedControl followHover aria-label="Section" defaultValue="overview">
             <SegmentedControlItem value="overview">Overview</SegmentedControlItem>
             <SegmentedControlItem value="activity">Activity</SegmentedControlItem>
             <SegmentedControlItem value="settings">Settings</SegmentedControlItem>
@@ -160,12 +152,10 @@ export function SegmentedControlDemo() {
         <h2 className="text-sm font-medium text-muted-foreground">disabled and read-only</h2>
         <div className="flex flex-wrap items-center gap-3">
           <SegmentedControl aria-label="Theme" defaultValue="light" disabled>
-            <SegmentedControlIndicator />
             <SegmentedControlItem value="light">Light</SegmentedControlItem>
             <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
           </SegmentedControl>
           <SegmentedControl aria-label="Billing period" defaultValue="monthly">
-            <SegmentedControlIndicator />
             <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
             <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
             <SegmentedControlItem value="lifetime" disabled>
@@ -173,7 +163,6 @@ export function SegmentedControlDemo() {
             </SegmentedControlItem>
           </SegmentedControl>
           <SegmentedControl aria-label="Plan" defaultValue="pro" readOnly>
-            <SegmentedControlIndicator />
             <SegmentedControlItem value="free">Free</SegmentedControlItem>
             <SegmentedControlItem value="pro">Pro</SegmentedControlItem>
           </SegmentedControl>
@@ -192,7 +181,6 @@ export function SegmentedControlDemo() {
               setReason(details.reason);
             }}
           >
-            <SegmentedControlIndicator />
             <SegmentedControlItem value="day">Day</SegmentedControlItem>
             <SegmentedControlItem value="week">Week</SegmentedControlItem>
             <SegmentedControlItem value="month">Month</SegmentedControlItem>
@@ -219,7 +207,6 @@ export function SegmentedControlDemo() {
           <Field name="appearance">
             <FieldLabel>Appearance</FieldLabel>
             <SegmentedControl defaultValue="light">
-              <SegmentedControlIndicator />
               <SegmentedControlItem value="light">Light</SegmentedControlItem>
               <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
             </SegmentedControl>
@@ -227,7 +214,6 @@ export function SegmentedControlDemo() {
           <Field name="density" invalid>
             <FieldLabel>Density</FieldLabel>
             <SegmentedControl defaultValue="comfortable">
-              <SegmentedControlIndicator />
               <SegmentedControlItem value="comfortable">Comfortable</SegmentedControlItem>
               <SegmentedControlItem value="compact">Compact</SegmentedControlItem>
             </SegmentedControl>

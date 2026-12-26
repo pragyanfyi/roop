@@ -47,10 +47,13 @@ type SegmentedControlProps<T extends string = string> = Omit<
 > &
   SegmentedControlVariants & {
     className?: string;
+    /** Slides the background to the item under the pointer, and back when the pointer leaves. */
+    followHover?: boolean;
   };
 
 // A muted track of items where exactly one is checked, a radio group drawn as buttons. Put a
-// SegmentedControlIndicator first, then a SegmentedControlItem per option. It's one tab stop, and
+// SegmentedControlItem inside per option. It draws its own indicator, the raised background that
+// slides to the checked item and stays hidden while nothing is checked. It's one tab stop, and
 // arrow keys move and check as they go, wrapping unless `loop` is false. Uncontrolled with
 // `defaultValue`, or controlled with `value` and `onValueChange`; a `controller` from
 // `createSegmentedControlController()` checks an item from anywhere. Name it with `aria-label`, or
@@ -59,6 +62,8 @@ type SegmentedControlProps<T extends string = string> = Omit<
 function SegmentedControl<T extends string = string>({
   className,
   size,
+  followHover,
+  children,
   ...props
 }: SegmentedControlProps<T>) {
   const labelling = useFieldSetGroup(props);
@@ -75,35 +80,25 @@ function SegmentedControl<T extends string = string>({
         )}
         {...props}
         {...labelling}
-      />
+      >
+        {(state) => (
+          <>
+            <SegmentedControlIndicatorPrimitive
+              followHover={followHover}
+              className={cn(
+                "absolute -z-1 rounded-md bg-background shadow-xs",
+                "top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left)",
+                "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
+                "transition-all duration-(--duration-normal) ease-out",
+                "data-[activation-direction=none]:transition-none",
+                "not-data-visible:invisible",
+              )}
+            />
+            {typeof children === "function" ? children(state) : children}
+          </>
+        )}
+      </SegmentedControlPrimitive>
     </SegmentedControlContext.Provider>
-  );
-}
-
-type SegmentedControlIndicatorProps = Omit<
-  React.ComponentProps<typeof SegmentedControlIndicatorPrimitive>,
-  "className"
-> & {
-  className?: string;
-};
-
-// The raised background behind the checked item, which slides to each new choice on the motion
-// tokens. It appears in place on its first placement, and stays hidden while nothing is checked.
-// With `followHover` it follows the pointer and goes back to the checked item when it leaves.
-function SegmentedControlIndicator({ className, ...props }: SegmentedControlIndicatorProps) {
-  return (
-    <SegmentedControlIndicatorPrimitive
-      className={cn(
-        "absolute -z-1 rounded-md bg-background shadow-xs",
-        "top-(--segmented-control-indicator-top) left-(--segmented-control-indicator-left)",
-        "h-(--segmented-control-indicator-height) w-(--segmented-control-indicator-width)",
-        "transition-all duration-(--duration-normal) ease-out",
-        "data-[activation-direction=none]:transition-none",
-        "not-data-visible:invisible",
-        className,
-      )}
-      {...props}
-    />
   );
 }
 
@@ -145,10 +140,5 @@ export {
   type SegmentedControlController,
   type SegmentedControlValueChangeReason,
 } from "@ui-sdk/react/segmented-control";
-export type { SegmentedControlIndicatorProps, SegmentedControlItemProps, SegmentedControlProps };
-export {
-  SegmentedControl,
-  SegmentedControlIndicator,
-  SegmentedControlItem,
-  segmentedControlItemVariants,
-};
+export type { SegmentedControlItemProps, SegmentedControlProps };
+export { SegmentedControl, SegmentedControlItem, segmentedControlItemVariants };

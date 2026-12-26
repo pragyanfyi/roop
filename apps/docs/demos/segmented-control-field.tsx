@@ -3,7 +3,6 @@ import {
   FieldDescription,
   FieldLabel,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@roop/ui";
 
@@ -12,7 +11,6 @@ export default function SegmentedControlField() {
     <Field name="billing" className="w-fit">
       <FieldLabel>Billing period</FieldLabel>
       <SegmentedControl defaultValue="monthly">
-        <SegmentedControlIndicator />
         <SegmentedControlItem value="monthly">Monthly</SegmentedControlItem>
         <SegmentedControlItem value="yearly">Yearly</SegmentedControlItem>
         <SegmentedControlItem value="lifetime" disabled>

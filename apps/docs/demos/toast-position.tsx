@@ -6,7 +6,6 @@ import {
   Field,
   FieldLabel,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
   ToastRegion,
 } from "@roop/ui";
@@ -27,7 +26,6 @@ export default function ToastPosition() {
       <Field>
         <FieldLabel>Side</FieldLabel>
         <SegmentedControl value={side} onValueChange={(value) => value && setSide(value as Side)}>
-          <SegmentedControlIndicator />
           <SegmentedControlItem value="top">Top</SegmentedControlItem>
           <SegmentedControlItem value="bottom">Bottom</SegmentedControlItem>
         </SegmentedControl>
@@ -38,7 +36,6 @@ export default function ToastPosition() {
           value={align}
           onValueChange={(value) => value && setAlign(value as Align)}
         >
-          <SegmentedControlIndicator />
           <SegmentedControlItem value="start">Start</SegmentedControlItem>
           <SegmentedControlItem value="center">Center</SegmentedControlItem>
           <SegmentedControlItem value="end">End</SegmentedControlItem>
