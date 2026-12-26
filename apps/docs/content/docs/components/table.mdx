@@ -1,0 +1,123 @@
+---
+title: Table
+description: A styled native table, with a header, body, footer and caption.
+---
+
+<ComponentPreview name="table-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/table
+```
+
+## Usage
+
+```tsx
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+<Table>
+  <TableCaption>Members of this workspace.</TableCaption>
+  <TableHeader>
+    <TableRow>
+      <TableHead>Name</TableHead>
+      <TableHead numeric>Projects</TableHead>
+    </TableRow>
+  </TableHeader>
+  <TableBody>
+    <TableRow>
+      <TableCell>Ada Lovelace</TableCell>
+      <TableCell numeric>12</TableCell>
+    </TableRow>
+  </TableBody>
+</Table>
+```
+
+Each part renders the native element it's named after, so the table reads as a table to screen readers. It only adds styling: there's no sorting, filtering, selection or pagination built in.
+
+## Composition
+
+```text
+Table
+├── TableCaption
+├── TableHeader
+│   └── TableRow
+│       └── TableHead
+├── TableBody
+│   └── TableRow
+│       └── TableCell
+└── TableFooter       totals
+    └── TableRow
+        └── TableCell
+```
+
+## Examples
+
+### Numbers and a total
+
+Pass `numeric` to a number column's `TableHead` and to each of its `TableCell`s. They align to the end, which is the left in right-to-left text, with tabular figures so the digits line up. Put totals in a `TableFooter`.
+
+<ComponentPreview name="table-numbers" />
+
+### Selected rows
+
+Put a [Checkbox](/docs/components/checkbox) straight inside the first cell of each row. Its column shrinks to the checkbox. Mark a selected row with `data-selected`; `data-state="selected"`, as in shadcn's examples, works too.
+
+<ComponentPreview name="table-selection" />
+
+### Row actions
+
+Give each row a ghost [Menu](/docs/components/menu) trigger in its last cell. One menu with a `controller` serves every row, and the trigger's `payload` tells it which row opened it. `w-px` on the cell keeps the column as narrow as the button.
+
+<ComponentPreview name="table-actions" />
+
+### Wide tables
+
+Cells don't wrap. When a table is wider than its space, it scrolls sideways inside its own container, so the page doesn't. While it scrolls, the container is a tab stop, so the arrow keys scroll it too.
+
+<ComponentPreview name="table-scroll" />
+
+### Empty
+
+When there are no rows, put an [Empty](/docs/components/empty) in one cell that spans every column. That cell wraps its text and the row doesn't highlight.
+
+<ComponentPreview name="table-empty" />
+
+### Sorting, filtering and many rows
+
+For sorting, filtering, pagination or many rows, use [TanStack Table](https://tanstack.com/table) for the logic and render its header groups and rows with these parts, passing `data-selected={row.getIsSelected() || undefined}` to each `TableRow`.
+
+## Accessibility
+
+- A `TableCaption` names the table. Without one, give the `Table` an `aria-label`.
+- `TableHead` in the header row heads its column. To head a row, use a `TableHead` with `scope="row"` as the row's first cell.
+- Give a checkbox in a row a label that names the row, like "Select Ada Lovelace", and an icon-only action button one too.
+- A selected row's highlight is only visual. The checkbox in the row says it's selected.
+
+## API reference
+
+### TableHead and TableCell
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `numeric` | `boolean` | `false` | Aligns to the end with tabular figures, for a number column. |
+
+### TableRow
+
+| Attribute | Description |
+| --- | --- |
+| `data-selected` | Highlights the row as selected. `data-state="selected"` does too. |
+
+### Table
+
+Props and `ref` go to the `<table>`. It sits in a container that scrolls sideways.
+
+Every other part takes its element's props.

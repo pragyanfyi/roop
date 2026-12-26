@@ -164,6 +164,12 @@ import {
   StepperTitle,
   StepperTrigger,
   Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
   Tabs,
   TabsList,
   TabsPanel,
@@ -2867,6 +2873,58 @@ const codeBlock: Preview = {
   },
 };
 
+// Live: a real Table of invoices, whose selected row moves down and starts over.
+const tableInvoices = [
+  ["INV001", "Paid", "$250.00"],
+  ["INV002", "Pending", "$150.00"],
+  ["INV003", "Unpaid", "$350.00"],
+] as const;
+
+const table: Preview = {
+  Sketch: () => (
+    <div className="flex w-56 flex-col">
+      {["w-12", "w-16", "w-10", "w-14"].map((width, index) => (
+        <div
+          key={width}
+          className={cn(
+            "flex h-8 items-center gap-4 border-b px-2 last:border-0",
+            index === 2 && "bg-muted",
+          )}
+        >
+          <Bar className={cn(width, index === 0 && "bg-muted-foreground/40")} />
+          <Bar className={cn("w-8", index === 0 && "bg-muted-foreground/40")} />
+          <Bar className={cn("ms-auto w-10", index === 0 && "bg-muted-foreground/40")} />
+        </div>
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const selected = (useTick(active, 900) + 1) % tableInvoices.length;
+    return (
+      <Inert>
+        <Table className="w-60">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Invoice</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead numeric>Amount</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {tableInvoices.map(([id, status, amount], index) => (
+              <TableRow key={id} data-selected={index === selected || undefined}>
+                <TableCell>{id}</TableCell>
+                <TableCell>{status}</TableCell>
+                <TableCell numeric>{amount}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real Timeline of an order, whose current event moves down the line and starts over.
 const timelineEvents = ["Order placed", "Shipped", "Delivered"] as const;
 
@@ -3125,6 +3183,7 @@ export const previews = {
   badge,
   carousel,
   "code-block": codeBlock,
+  table,
   timeline,
   waterfall,
   progress,
