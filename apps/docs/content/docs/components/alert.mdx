@@ -1,0 +1,81 @@
+---
+title: Alert
+description: A message set into the page, with an icon, a title, a description and an action.
+---
+
+<ComponentPreview name="alert-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/alert
+```
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+<Alert>
+  <AlertTitle>Payment failed</AlertTitle>
+  <AlertDescription>Your card was declined.</AlertDescription>
+</Alert>
+```
+
+An alert stays in place until you remove it. For a message that goes away by itself, use a [Toast](/docs/components/toast). For a question that waits for an answer, use an [Alert Dialog](/docs/components/alert-dialog).
+
+## Composition
+
+```text
+Alert
+├── svg                        an icon, optional
+├── AlertTitle
+├── AlertDescription
+└── AlertAction                buttons at the end, optional
+```
+
+Put the icon directly inside the `Alert`. It's sized and placed for you. Any part can be left out, and a missing icon or action takes no room.
+
+## Examples
+
+### Destructive
+
+For an error or a warning. This one appears after a press, so it keeps `role="alert"` and a screen reader reads it out right away.
+
+<ComponentPreview name="alert-destructive" />
+
+### Action
+
+`AlertAction` holds a small button or two at the end. It has a column of its own, so it never covers the text, and the buttons wrap when there's no room.
+
+<ComponentPreview name="alert-action" />
+
+### List
+
+The description can hold paragraphs or a list. Links in it are underlined, like the one in the first example.
+
+<ComponentPreview name="alert-rich" />
+
+### Status
+
+For news that can wait its turn, like "Changes saved", set `role="status"`. Keep the alert on the page and change only its content, so it's read out reliably.
+
+<ComponentPreview name="alert-status" />
+
+## Accessibility
+
+- An alert has `role="alert"`, so a screen reader interrupts to read it when it appears. Keep that for an error or a warning that shows up while someone works.
+- Use `role="status"` for news that can wait, and `role={undefined}` for a message that's on the page from the start, like a tip above a form. Nothing changed, so there's nothing to announce.
+- `AlertTitle` is a `div`, so it doesn't pick a heading level for you. For a heading, put one inside: `<AlertTitle><h2>Payment failed</h2></AlertTitle>`.
+- Hide a decorative icon with `aria-hidden="true"`.
+
+## API reference
+
+### Alert
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` | How it looks. |
+| `role` | `string` | `"alert"` | How screen readers treat it. Set `"status"` or `undefined` for anything but an error or warning. |
+
+`AlertTitle`, `AlertDescription` and `AlertAction` take the props of a `div`. `alertVariants({ variant })` returns the alert's classes.
