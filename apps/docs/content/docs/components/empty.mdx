@@ -1,0 +1,97 @@
+---
+title: Empty
+description: What to show where there's nothing to show yet, and what to do next.
+---
+
+<ComponentPreview name="empty-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/empty
+```
+
+## Usage
+
+```tsx
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+
+<Empty>
+  <EmptyHeader>
+    <EmptyMedia variant="icon">
+      <FolderIcon />
+    </EmptyMedia>
+    <EmptyTitle>No projects yet</EmptyTitle>
+    <EmptyDescription>Create your first project to get started.</EmptyDescription>
+  </EmptyHeader>
+  <EmptyContent>
+    <Button>Create project</Button>
+  </EmptyContent>
+</Empty>
+```
+
+Everything is centered. An empty state fills its container's width, and its height too when the container is a flex column.
+
+For content that's still loading, show a [Skeleton](/docs/components/skeleton) or a [Spinner](/docs/components/spinner) instead.
+
+## Composition
+
+```text
+Empty
+├── EmptyHeader
+│   ├── EmptyMedia             an icon, avatars or an illustration
+│   ├── EmptyTitle
+│   └── EmptyDescription
+└── EmptyContent               what to do next
+```
+
+`EmptyContent` stacks what's in it. For buttons side by side, add `flex-row justify-center`.
+
+## Examples
+
+### Bordered
+
+`bordered` draws a dashed outline around the empty state.
+
+<ComponentPreview name="empty-bordered" />
+
+### Avatars
+
+`EmptyMedia` without `variant="icon"` adds no look of its own, for an avatar group or an illustration.
+
+<ComponentPreview name="empty-avatars" />
+
+### No search results
+
+When an empty state replaces content while someone is on the page, say so in a `role="status"` element that's always there. Here it reads out how many projects match.
+
+<ComponentPreview name="empty-search" />
+
+## Accessibility
+
+- Every part is a plain element that only adds styling. An empty state has no role, and isn't announced when it appears.
+- `EmptyTitle` is a `div`, so it doesn't pick a heading level for you. For a heading, put one inside: `<EmptyTitle><h2>No projects yet</h2></EmptyTitle>`.
+- The title already says what the picture means, so hide a decorative icon with `aria-hidden="true"`.
+
+## API reference
+
+### Empty
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bordered` | `boolean` | `false` | Draws a dashed outline around it. |
+
+### EmptyMedia
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "icon"` | `"default"` | `icon` puts one icon on a muted tile. `default` adds no look of its own. |
+
+The other parts take the props of a `div`.
