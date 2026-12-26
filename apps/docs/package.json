@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@roop/ui": "workspace:*",
+    "@ui-sdk/react": "0.1.0-beta.26",
     "fumadocs-core": "^16.20.2",
     "fumadocs-mdx": "^16.1.0",
     "lucide-react": "^1.89.0",

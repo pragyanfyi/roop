@@ -48,10 +48,18 @@ A `Kbd` also works on its own.
 
 <ComponentPreview name="kbd-button" />
 
+### Working shortcut
+
+A `Kbd` only shows the keys. `useShortcut` from ui-sdk, which is already installed, runs something when they're pressed. Press M:
+
+<ComponentPreview name="kbd-shortcut" />
+
+It takes the same keys as `keys`. A single letter doesn't run while someone types in a field, and a page's shortcuts pause while a modal is open. See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/hooks/shortcuts) for its options.
+
 ## Accessibility
 
 - A `Kbd` is a `<kbd>` element with the key's text in it.
-- It only shows a key. To make the shortcut work, handle the key yourself.
+- It only shows a key. Set `aria-keyshortcuts` on the control the shortcut runs, so screen readers can say it.
 
 ## API reference
 

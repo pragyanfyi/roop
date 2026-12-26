@@ -10,35 +10,29 @@ import {
   Field,
   FieldLabel,
 } from "@roop/ui";
-import * as React from "react";
+import { useAsyncOptions } from "@ui-sdk/react/async-options";
 
 const cities = ["Lagos", "Lima", "Lisbon", "London", "Los Angeles", "Madrid", "Mumbai", "Munich"];
 
-export default function AutocompleteAsync() {
-  const [query, setQuery] = React.useState("");
-  const [results, setResults] = React.useState<string[]>([]);
-  const [loading, setLoading] = React.useState(false);
+// Stands in for a search on your server. Pass `signal` to `fetch` to drop outdated requests.
+async function searchCities(query: string, { signal }: { signal: AbortSignal }) {
+  await new Promise((resolve) => setTimeout(resolve, 400));
+  signal.throwIfAborted();
+  const text = query.trim().toLowerCase();
+  return cities.filter((city) => city.toLowerCase().startsWith(text));
+}
 
-  // Stands in for a search on your server.
-  React.useEffect(() => {
-    const text = query.trim().toLowerCase();
-    setLoading(text !== "");
-    const timer = setTimeout(() => {
-      setResults(text ? cities.filter((city) => city.toLowerCase().startsWith(text)) : []);
-      setLoading(false);
-    }, 600);
-    return () => clearTimeout(timer);
-  }, [query]);
+export default function AutocompleteAsync() {
+  const search = useAsyncOptions(searchCities, { minLength: 1 });
 
   return (
     <Field className="w-full max-w-xs">
       <FieldLabel>City</FieldLabel>
       <Autocomplete
-        items={results}
+        items={search.items}
         filter={false}
-        status={loading ? "loading" : "idle"}
-        value={query}
-        onValueChange={setQuery}
+        status={search.status}
+        onValueChange={search.setQuery}
       >
         <AutocompleteInput placeholder="Type “lo”" />
         <AutocompleteContent>
