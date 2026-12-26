@@ -1,6 +1,6 @@
 "use client";
 
-import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@roop/ui";
+import { SegmentedControl, SegmentedControlItem } from "@roop/ui";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { type ColorScheme, setColorScheme, useColorScheme } from "@/lib/color-scheme";
 
@@ -23,7 +23,6 @@ export function ThemeToggle({ className }: { className?: string }) {
       }}
       className={className}
     >
-      <SegmentedControlIndicator />
       {schemes.map(({ value, label, icon: Icon }) => (
         <SegmentedControlItem key={value} value={value} aria-label={label}>
           <Icon aria-hidden="true" />

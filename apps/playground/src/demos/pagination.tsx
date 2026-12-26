@@ -12,7 +12,6 @@ import {
   PaginationPrevious,
   type PaginationProps,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@roop/ui";
 import { type ReactNode, useState } from "react";
@@ -104,7 +103,6 @@ function Results() {
             setPage(1);
           }}
         >
-          <SegmentedControlIndicator />
           {pageSizes.map((value) => (
             <SegmentedControlItem key={value} value={value}>
               {value}

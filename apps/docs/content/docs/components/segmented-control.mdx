@@ -17,12 +17,10 @@ npx shadcn add @roop/segmented-control
 ```tsx
 import {
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
 } from "@/components/ui/segmented-control";
 
 <SegmentedControl aria-label="View" defaultValue="list">
-  <SegmentedControlIndicator />
   <SegmentedControlItem value="list">List</SegmentedControlItem>
   <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
 </SegmentedControl>
@@ -36,8 +34,7 @@ It picks a value, like a [Radio Group](/docs/components/radio-group). To switch 
 
 ```text
 SegmentedControl
-├── SegmentedControlIndicator   the background that slides
-└── SegmentedControlItem        one for each option
+└── SegmentedControlItem   one for each option
 ```
 
 ## Examples
@@ -79,10 +76,17 @@ The `FieldLabel` names the control, and the form gets the picked item's `value`.
 
 ## API reference
 
-### SegmentedControl and SegmentedControlItem
+### SegmentedControl
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height. Items take it from the control. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height. |
+| `followHover` | `boolean` | `false` | Slides the background to the item under the pointer, and back when the pointer leaves. |
+
+### SegmentedControlItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | The control's | The height, if it differs from the control's. |
 
 For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/segmented-control#api-reference).

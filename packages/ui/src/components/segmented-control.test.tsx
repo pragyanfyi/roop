@@ -7,7 +7,6 @@ import { Field, FieldDescription, FieldError, FieldLabel, FieldLegend, FieldSet 
 import {
   createSegmentedControlController,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
   type SegmentedControlProps,
 } from "./segmented-control";
@@ -15,7 +14,6 @@ import {
 function Theme(props: SegmentedControlProps) {
   return (
     <SegmentedControl aria-label="Theme" {...props}>
-      <SegmentedControlIndicator />
       <SegmentedControlItem value="light">Light</SegmentedControlItem>
       <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
       <SegmentedControlItem value="system">System</SegmentedControlItem>
@@ -37,6 +35,7 @@ describe("SegmentedControl", () => {
     const group = screen.getByRole("radiogroup", { name: "Theme" });
     expect(group).toHaveClass("bg-muted", "rounded-lg", "p-0.5", "relative", "isolate");
     const indicator = container.querySelector("[data-slot=segmented-control-indicator]");
+    expect(container.querySelectorAll("[data-slot=segmented-control-indicator]")).toHaveLength(1);
     expect(indicator).toHaveClass("bg-background", "shadow-xs", "rounded-md", "absolute");
     expect(indicator).toHaveClass("duration-(--duration-normal)", "ease-out");
     expect(indicator).toHaveClass("left-(--segmented-control-indicator-left)");
@@ -224,7 +223,6 @@ describe("SegmentedControl", () => {
         <FieldLegend variant="label">Package manager</FieldLegend>
         <FieldDescription>Used in every install command.</FieldDescription>
         <SegmentedControl defaultValue="pnpm">
-          <SegmentedControlIndicator />
           <SegmentedControlItem value="pnpm">pnpm</SegmentedControlItem>
           <SegmentedControlItem value="npm">npm</SegmentedControlItem>
         </SegmentedControl>

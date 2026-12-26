@@ -906,8 +906,6 @@ export {
   createSegmentedControlController,
   SegmentedControl,
   type SegmentedControlController,
-  SegmentedControlIndicator,
-  type SegmentedControlIndicatorProps,
   SegmentedControlItem,
   type SegmentedControlItemProps,
   type SegmentedControlProps,

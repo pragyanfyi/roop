@@ -13,7 +13,6 @@ import {
   type Preference,
   Preferences,
   SegmentedControl,
-  SegmentedControlIndicator,
   SegmentedControlItem,
   Select,
   Switch,
@@ -111,7 +110,6 @@ function Choice<Value extends string>({
         if (!next || !preference.set(next, details)) details.cancel();
       }}
     >
-      <SegmentedControlIndicator />
       {options.map((option) => (
         <SegmentedControlItem key={option.value} value={option.value}>
           {option.label}
