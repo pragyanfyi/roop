@@ -37,7 +37,7 @@ CI (`ci` and `pr-title` workflows) runs lint, typecheck and build on every PR an
 
 ### Theme tokens
 
-roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`) and the tokens [tweakcn](https://tweakcn.com) themes add (`font-*`, `shadow-*`, `tracking-*` and `spacing`), so any shadcn preset or tweakcn theme re-skins roop components. roop's default look is shadcn preset `bdvw9IJe`. It lives in the values in `theme`, not in roop's own token names.
+roop uses [shadcn's theme tokens](https://ui.shadcn.com/docs/theming) (`background`, `card`, `popover`, `primary`, `secondary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-*`, `sidebar-*` and `radius`) and the tokens [tweakcn](https://tweakcn.com) themes add (`font-*`, `shadow-*`, `tracking-*` and `spacing`), so any shadcn preset or tweakcn theme re-skins roop components. roop's default look is shadcn preset `b1a0R3VlC`. It lives in the values in `theme`, not in roop's own token names.
 
 - Use a shadcn token whenever one fits. A Card uses `bg-card`, a Popover uses `bg-popover`.
 - Add a roop token only for something shadcn has no token for (today that's motion, `--duration-*` and `--motion-ease-*`, and the hairline on surfaces, `--edge`, used through `shadow-edge`, `shadow-edge-md` and `shadow-edge-lg`). Give it a value in `styles.css`, and the registry test will check that `theme` stays in sync.

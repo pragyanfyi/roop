@@ -148,7 +148,7 @@ export function ThemeSwitcher() {
           onChange={(event) => setId(event.target.value)}
           className="h-9 rounded-md border border-input bg-background px-2 text-sm"
         >
-          <option value={DEFAULT_ID}>roop default (bdvw9IJe)</option>
+          <option value={DEFAULT_ID}>roop default (b1a0R3VlC)</option>
           {groups.map((group) => (
             <optgroup key={group.source} label={group.label}>
               {themes
