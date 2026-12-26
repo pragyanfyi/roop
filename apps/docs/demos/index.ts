@@ -1,14 +1,25 @@
 import type { ComponentType } from "react";
+import AlertAction from "./alert-action";
+import AlertDemo from "./alert-demo";
+import AlertDestructive from "./alert-destructive";
 import AlertDialogAction from "./alert-dialog-action";
 import AlertDialogConfirm from "./alert-dialog-confirm";
 import AlertDialogDemo from "./alert-dialog-demo";
 import AlertDialogDestructive from "./alert-dialog-destructive";
+import AlertRich from "./alert-rich";
+import AlertStatus from "./alert-status";
 import AutocompleteAsync from "./autocomplete-async";
 import AutocompleteButtons from "./autocomplete-buttons";
 import AutocompleteDemo from "./autocomplete-demo";
 import AutocompleteGroups from "./autocomplete-groups";
 import AutocompleteInline from "./autocomplete-inline";
 import AutocompleteSearch from "./autocomplete-search";
+import BadgeCount from "./badge-count";
+import BadgeDemo from "./badge-demo";
+import BadgeIcon from "./badge-icon";
+import BadgeLink from "./badge-link";
+import BadgeTruncate from "./badge-truncate";
+import BadgeVariants from "./badge-variants";
 import ButtonDemo from "./button-demo";
 import ButtonGroupDemo from "./button-group-demo";
 import ButtonGroupInput from "./button-group-input";
@@ -65,6 +76,10 @@ import DrawerNonModal from "./drawer-non-modal";
 import DrawerSides from "./drawer-sides";
 import DrawerSnapPoints from "./drawer-snap-points";
 import DrawerUnsaved from "./drawer-unsaved";
+import EmptyAvatars from "./empty-avatars";
+import EmptyBordered from "./empty-bordered";
+import EmptyDemo from "./empty-demo";
+import EmptySearch from "./empty-search";
 import FieldCards from "./field-cards";
 import FieldDemo from "./field-demo";
 import FieldHorizontal from "./field-horizontal";
@@ -85,6 +100,12 @@ import InputInvalid from "./input-invalid";
 import LabelDemo from "./label-demo";
 import LabelDisabled from "./label-disabled";
 import LabelWrapping from "./label-wrapping";
+import MeterBattery from "./meter-battery";
+import MeterDemo from "./meter-demo";
+import MeterLabel from "./meter-label";
+import MeterSizes from "./meter-sizes";
+import MeterStatus from "./meter-status";
+import MeterValueLabel from "./meter-value-label";
 import NumberInputBounds from "./number-input-bounds";
 import NumberInputDemo from "./number-input-demo";
 import NumberInputEnd from "./number-input-end";
@@ -105,6 +126,11 @@ import PopoverForm from "./popover-form";
 import PopoverHover from "./popover-hover";
 import PopoverSheet from "./popover-sheet";
 import PopoverSides from "./popover-sides";
+import ProgressDemo from "./progress-demo";
+import ProgressIndeterminate from "./progress-indeterminate";
+import ProgressLabel from "./progress-label";
+import ProgressSizes from "./progress-sizes";
+import ProgressUpload from "./progress-upload";
 import RadioGroupCards from "./radio-group-cards";
 import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDescriptions from "./radio-group-descriptions";
@@ -126,11 +152,19 @@ import SelectItems from "./select-items";
 import SelectMultiple from "./select-multiple";
 import SelectRequired from "./select-required";
 import SelectSearch from "./select-search";
+import SkeletonDemo from "./skeleton-demo";
+import SkeletonLoading from "./skeleton-loading";
+import SkeletonShapes from "./skeleton-shapes";
 import SliderDemo from "./slider-demo";
 import SliderRange from "./slider-range";
 import SliderStep from "./slider-step";
 import SliderValue from "./slider-value";
 import SliderVertical from "./slider-vertical";
+import SpinnerButton from "./spinner-button";
+import SpinnerDemo from "./spinner-demo";
+import SpinnerInput from "./spinner-input";
+import SpinnerSizes from "./spinner-sizes";
+import SpinnerText from "./spinner-text";
 import SwitchDemo from "./switch-demo";
 import SwitchDisabled from "./switch-disabled";
 import SwitchField from "./switch-field";
@@ -183,16 +217,27 @@ import TriggerMenuTriggers from "./trigger-menu-triggers";
 
 // Every demo a `<ComponentPreview name="…" />` can show, keyed by its file name in this folder.
 export const demos: Record<string, ComponentType> = {
+  "alert-action": AlertAction,
+  "alert-demo": AlertDemo,
+  "alert-destructive": AlertDestructive,
   "alert-dialog-action": AlertDialogAction,
   "alert-dialog-confirm": AlertDialogConfirm,
   "alert-dialog-demo": AlertDialogDemo,
   "alert-dialog-destructive": AlertDialogDestructive,
+  "alert-rich": AlertRich,
+  "alert-status": AlertStatus,
   "autocomplete-async": AutocompleteAsync,
   "autocomplete-buttons": AutocompleteButtons,
   "autocomplete-demo": AutocompleteDemo,
   "autocomplete-groups": AutocompleteGroups,
   "autocomplete-inline": AutocompleteInline,
   "autocomplete-search": AutocompleteSearch,
+  "badge-count": BadgeCount,
+  "badge-demo": BadgeDemo,
+  "badge-icon": BadgeIcon,
+  "badge-link": BadgeLink,
+  "badge-truncate": BadgeTruncate,
+  "badge-variants": BadgeVariants,
   "button-demo": ButtonDemo,
   "button-group-demo": ButtonGroupDemo,
   "button-group-input": ButtonGroupInput,
@@ -249,6 +294,10 @@ export const demos: Record<string, ComponentType> = {
   "drawer-sides": DrawerSides,
   "drawer-snap-points": DrawerSnapPoints,
   "drawer-unsaved": DrawerUnsaved,
+  "empty-avatars": EmptyAvatars,
+  "empty-bordered": EmptyBordered,
+  "empty-demo": EmptyDemo,
+  "empty-search": EmptySearch,
   "field-cards": FieldCards,
   "field-demo": FieldDemo,
   "field-horizontal": FieldHorizontal,
@@ -269,6 +318,12 @@ export const demos: Record<string, ComponentType> = {
   "label-demo": LabelDemo,
   "label-disabled": LabelDisabled,
   "label-wrapping": LabelWrapping,
+  "meter-battery": MeterBattery,
+  "meter-demo": MeterDemo,
+  "meter-label": MeterLabel,
+  "meter-sizes": MeterSizes,
+  "meter-status": MeterStatus,
+  "meter-value-label": MeterValueLabel,
   "number-input-bounds": NumberInputBounds,
   "number-input-demo": NumberInputDemo,
   "number-input-end": NumberInputEnd,
@@ -289,6 +344,11 @@ export const demos: Record<string, ComponentType> = {
   "popover-hover": PopoverHover,
   "popover-sheet": PopoverSheet,
   "popover-sides": PopoverSides,
+  "progress-demo": ProgressDemo,
+  "progress-indeterminate": ProgressIndeterminate,
+  "progress-label": ProgressLabel,
+  "progress-sizes": ProgressSizes,
+  "progress-upload": ProgressUpload,
   "radio-group-cards": RadioGroupCards,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-descriptions": RadioGroupDescriptions,
@@ -310,11 +370,19 @@ export const demos: Record<string, ComponentType> = {
   "select-multiple": SelectMultiple,
   "select-required": SelectRequired,
   "select-search": SelectSearch,
+  "skeleton-demo": SkeletonDemo,
+  "skeleton-loading": SkeletonLoading,
+  "skeleton-shapes": SkeletonShapes,
   "slider-demo": SliderDemo,
   "slider-range": SliderRange,
   "slider-step": SliderStep,
   "slider-value": SliderValue,
   "slider-vertical": SliderVertical,
+  "spinner-button": SpinnerButton,
+  "spinner-demo": SpinnerDemo,
+  "spinner-input": SpinnerInput,
+  "spinner-sizes": SpinnerSizes,
+  "spinner-text": SpinnerText,
   "switch-demo": SwitchDemo,
   "switch-disabled": SwitchDisabled,
   "switch-field": SwitchField,

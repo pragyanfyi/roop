@@ -1,0 +1,75 @@
+---
+title: Progress
+description: A bar that shows how far a task has got.
+primitive: progress
+---
+
+<ComponentPreview name="progress-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/progress
+```
+
+## Usage
+
+```tsx
+import { Progress } from "@/components/ui/progress";
+
+<Progress value={40} aria-label="Exporting video" />
+```
+
+Pass the latest `value` between `min` and `max`, which are 0 and 100 by default, as the task moves. It reads as a percentage unless you change `format`.
+
+For a reading in a known range, like storage used, use a [Meter](/docs/components/meter). For a short wait in a small space, use a [Spinner](/docs/components/spinner).
+
+## Composition
+
+```text
+Progress
+├── ProgressLabel
+├── ProgressValue
+└── ProgressTrack
+    └── ProgressIndicator
+```
+
+Without children, a `Progress` draws the track and indicator. Compose the parts yourself to add a label and value, which sit on one row above the track.
+
+## Examples
+
+### Label and value
+
+<ComponentPreview name="progress-label" />
+
+### Sizes
+
+<ComponentPreview name="progress-sizes" />
+
+### Indeterminate
+
+Pass `null`, or no `value`, while how far the task has got is unknown. A short fill sweeps along the track, and `ProgressValue` hides. With reduced motion, the fill holds still and faded.
+
+<ComponentPreview name="progress-indeterminate" />
+
+### Changing the value
+
+The fill eases to each new value. `format` sets how the value reads, and `getValueLabel` what screen readers announce.
+
+<ComponentPreview name="progress-upload" />
+
+## Accessibility
+
+- A bar has `role="progressbar"`. Name it with a `ProgressLabel` or `aria-label`.
+- Screen readers skip `ProgressValue`, since the bar already announces its value.
+- Every part has `data-indeterminate`, `data-progressing` or `data-complete`, to style it by status.
+
+## API reference
+
+### Progress
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | How thick the track is. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/progress#api-reference).

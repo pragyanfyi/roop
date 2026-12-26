@@ -1,0 +1,65 @@
+---
+title: Spinner
+description: A turning arc that says something is loading.
+---
+
+<ComponentPreview name="spinner-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/spinner
+```
+
+## Usage
+
+```tsx
+import { Spinner } from "@/components/ui/spinner";
+
+<Spinner />
+```
+
+A spinner takes the text color around it. With reduced motion it stops turning and fades in and out in place instead.
+
+For a task whose progress you know, use a [Progress](/docs/components/progress) bar. For content whose shape you know, use a [Skeleton](/docs/components/skeleton).
+
+## Examples
+
+### Sizes and colors
+
+Size it with `className`, like `size-6`. Its color comes from the text around it.
+
+<ComponentPreview name="spinner-sizes" />
+
+### Beside text
+
+When the text already says something is loading, hide the spinner with `aria-hidden="true"`.
+
+<ComponentPreview name="spinner-text" />
+
+### In a button
+
+Show it while a [Button](/docs/components/button) is pending. The label says what's happening, so the spinner is hidden from screen readers.
+
+<ComponentPreview name="spinner-button" />
+
+### In an input
+
+In an input group, give it an `aria-label` that says what's loading.
+
+<ComponentPreview name="spinner-input" />
+
+## Accessibility
+
+- On its own, a spinner is a status named "Loading". Pass `aria-label` to name what's loading.
+- Beside text that already says so, like a pending button's "Saving…", pass `aria-hidden="true"`. Without it, screen readers hear both: "Loading Saving…".
+
+## API reference
+
+### Spinner
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `"Loading"` | What screen readers call it. |
+
+It takes the other props of an `svg`.
