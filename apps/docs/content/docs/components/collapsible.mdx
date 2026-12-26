@@ -1,0 +1,79 @@
+---
+title: Collapsible
+description: A button that shows and hides a panel of content.
+primitive: collapsible
+---
+
+<ComponentPreview name="collapsible-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/collapsible
+```
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/ui/collapsible";
+
+<Collapsible>
+  <CollapsibleTrigger>Order #4189</CollapsibleTrigger>
+  <CollapsiblePanel>2 × Linen shirt</CollapsiblePanel>
+</Collapsible>
+```
+
+It's uncontrolled with `defaultOpen`, or controlled with `open` and `onOpenChange`. The panel's height animates as it opens and closes.
+
+For several sections where opening one can close the others, use an [Accordion](/docs/components/accordion).
+
+## Composition
+
+```text
+Collapsible
+├── CollapsibleTrigger      a ghost button with a chevron
+└── CollapsiblePanel
+```
+
+## Examples
+
+### Icon only
+
+Without children, the trigger is just the chevron. Give it an `aria-label` and a `size` like `"icon"`. It takes every [Button](/docs/components/button) variant and size.
+
+<ComponentPreview name="collapsible-icon" />
+
+### Keep what's typed
+
+A closed panel unmounts. Add `keepMounted` to keep it in the page, hidden, so a field inside keeps its text: type a note, close it and open it again. `hiddenUntilFound` does the same and also lets the browser's Find open it.
+
+<ComponentPreview name="collapsible-keep-mounted" />
+
+### Controlled
+
+Control it with `open` and `onOpenChange` to close it from a button inside the panel.
+
+<ComponentPreview name="collapsible-controlled" />
+
+## Accessibility
+
+- The trigger reports whether the panel is open and which panel it controls.
+- With `disabled`, the trigger stays focusable and reports `aria-disabled`, but doesn't toggle.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | Opens or closes the panel. |
+
+## API reference
+
+### CollapsibleTrigger
+
+It looks like a [Button](/docs/components/button#api-reference) and takes its variants and sizes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"ghost"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+| `chevron` | `boolean` | `true` | Shows the chevron after the label, which turns over while the panel is open. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/collapsible#api-reference).

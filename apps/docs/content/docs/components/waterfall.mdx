@@ -1,0 +1,120 @@
+---
+title: Waterfall
+description: A trace or a page's requests as bars on one time axis.
+primitive: waterfall
+---
+
+<ComponentPreview name="waterfall-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/waterfall
+```
+
+## Usage
+
+```tsx
+import { Waterfall, type WaterfallData } from "@/components/ui/waterfall";
+
+const trace: WaterfallData = [
+  {
+    value: "checkout",
+    label: "POST /checkout",
+    start: 0,
+    duration: 920,
+    children: [{ value: "auth", label: "auth.verify", start: 12, duration: 64 }],
+  },
+];
+
+<Waterfall aria-label="Checkout trace" items={trace} />
+```
+
+Pass every span as `items`, with the spans it started as its `children`. Times are numbers on one scale, like milliseconds. Without children, it draws a Name and a Timeline column and a row for each span.
+
+A narrow waterfall scrolls sideways while the names stay put.
+
+## Composition
+
+To add columns or marks, write out the parts. Render a flat `WaterfallRow` for every span: the waterfall hides the rows inside a collapsed span.
+
+```text
+Waterfall
+├── WaterfallHeaderRow
+│   ├── WaterfallColumnHeader      the names
+│   ├── WaterfallColumnHeader      one for each extra column
+│   └── WaterfallColumnHeader      the timeline, with an aria-label
+│       ├── WaterfallAxis
+│       │   └── WaterfallTick      rendered for you
+│       └── WaterfallMark
+└── WaterfallRow                   one for each span
+    ├── WaterfallRowHeader
+    │   └── WaterfallIndicator     for a span with children
+    ├── WaterfallCell              one for each extra column
+    └── WaterfallBar
+```
+
+## Examples
+
+### Columns, colors and marks
+
+Each `WaterfallCell` sits under its own `WaterfallColumnHeader`. `variant` gives a bar one of the theme's chart colors. A `WaterfallMark` draws a moment across every row, and an `invalid` row turns destructive.
+
+<ComponentPreview name="waterfall-columns" />
+
+### Zoom
+
+`range` sets the stretch of time the axis shows. Bars and ticks outside it aren't drawn.
+
+<ComponentPreview name="waterfall-zoom" />
+
+### Sticky header
+
+Limit the height, like `max-h-72`, and the header stays in view while the rows scroll. `format` sets how times read, here as minutes and seconds.
+
+<ComponentPreview name="waterfall-sticky" />
+
+## Accessibility
+
+- The waterfall is a `treegrid` with one tab stop. Name it with `aria-label`.
+- Screen readers hear when each span starts and how long it lasts. Change what they hear with `getBarLabel`.
+- Color alone doesn't say a span failed. Say it in a cell or in `getBarLabel` too, as the columns example does.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves into the waterfall, then out of it. It's one stop. |
+| `↓`, `↑` | Moves to the next or previous row. |
+| `→` | Expands a collapsed span. Otherwise moves to the next cell. |
+| `←` | Collapses an expanded span, or moves to its parent. In a cell, moves to the previous one. |
+| `Home`, `End` | Moves to the first or last row. In a cell, to the first or last cell in the row. |
+| `Page Up`, `Page Down` | Moves a page of rows up or down. |
+| `Enter`, `Space` | Selects the row. |
+| Letters | Moves to the next span whose name starts with them. |
+
+## API reference
+
+### Waterfall
+
+Its `className` goes on the frame that scrolls. Every other prop goes to the treegrid inside.
+
+### WaterfallColumnHeader and WaterfallCell
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `"start" \| "end"` | `"start"` | Which side the content sits on, like `"end"` for numbers. Match a column's header and cells. |
+
+To change a column's width, give its header and its cells the same `w-*`.
+
+### WaterfallRow
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `invalid` | `boolean` | `false` | Marks a span that failed. Its name and bar turn destructive. |
+
+### WaterfallBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"chart-1" \| "chart-2" \| "chart-3" \| "chart-4" \| "chart-5"` | `"chart-2"` | The bar's color, from the theme's chart colors. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/waterfall#api-reference).
