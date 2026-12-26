@@ -34,7 +34,7 @@ npx shadcn add @roop/button
 roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweakcn.com) theme styles roop components too, including colors, radius, fonts, shadows, letter-spacing and spacing. Use whichever one you like:
 
 ```bash
-# roop's default: shadcn preset bdvw9IJe (zinc, Geist, 0.625rem radius)
+# roop's default: shadcn preset b1a0R3VlC (zinc, blue charts, Geist, 0.625rem radius)
 npx shadcn add @roop/theme
 
 # any shadcn preset, from ui.shadcn.com/create
