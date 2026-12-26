@@ -87,7 +87,7 @@ describe("AlertDialog", () => {
     expect(dialog).toHaveClass("bg-card", "text-card-foreground", "rounded-xl", "max-w-md");
     expect(within(dialog).getByRole("heading", { level: 2 })).toHaveClass("font-medium");
     const backdrop = document.querySelector("[data-slot=alert-dialog-backdrop]");
-    expect(backdrop).toHaveClass("bg-background/80");
+    expect(backdrop).toHaveClass("bg-foreground/20", "dark:bg-background/70");
     expect(backdrop).toHaveAttribute("data-open");
   });
 

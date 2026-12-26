@@ -6,7 +6,6 @@ import {
   CardTitle,
   createDrawerController,
   Drawer,
-  DrawerBackdrop,
   DrawerBody,
   DrawerClose,
   DrawerContent,
@@ -65,26 +64,23 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 // Header, a short body and the footer's actions, shared by the side examples.
 function Sheet({ title }: { title: string }) {
   return (
-    <>
-      <DrawerBackdrop />
-      <DrawerContent>
-        <DrawerGrip />
-        <DrawerHeader>
-          <DrawerTitle>{title}</DrawerTitle>
-          <DrawerDescription>Drag or flick it toward its edge to dismiss it.</DrawerDescription>
-        </DrawerHeader>
-        <DrawerBody>
-          <p className="text-sm text-muted-foreground">
-            Escape, a press on the backdrop and the buttons below close it too. Focus stays inside
-            until it does, then goes back to the button that opened it.
-          </p>
-        </DrawerBody>
-        <DrawerFooter>
-          <DrawerClose variant="default">Done</DrawerClose>
-          <DrawerClose>Cancel</DrawerClose>
-        </DrawerFooter>
-      </DrawerContent>
-    </>
+    <DrawerContent>
+      <DrawerGrip />
+      <DrawerHeader>
+        <DrawerTitle>{title}</DrawerTitle>
+        <DrawerDescription>Drag or flick it toward its edge to dismiss it.</DrawerDescription>
+      </DrawerHeader>
+      <DrawerBody>
+        <p className="text-sm text-muted-foreground">
+          Escape, a press on the backdrop and the buttons below close it too. Focus stays inside
+          until it does, then goes back to the button that opened it.
+        </p>
+      </DrawerBody>
+      <DrawerFooter>
+        <DrawerClose variant="default">Done</DrawerClose>
+        <DrawerClose>Cancel</DrawerClose>
+      </DrawerFooter>
+    </DrawerContent>
   );
 }
 
@@ -96,7 +92,6 @@ export function DrawerDemo() {
         <div className="flex flex-wrap gap-3">
           <Drawer>
             <DrawerTrigger>Edit profile</DrawerTrigger>
-            <DrawerBackdrop />
             <DrawerContent>
               <DrawerGrip />
               <div className="flex items-start gap-2 pe-4">
@@ -179,7 +174,6 @@ function SnapPointsExample() {
           onSnapPointChange={(point) => setSnapPoint(String(point))}
         >
           <DrawerTrigger>Nearby places</DrawerTrigger>
-          <DrawerBackdrop />
           <DrawerContent className="h-5/6">
             <DrawerHandle />
             <DrawerHeader>
@@ -243,7 +237,6 @@ function UnsavedChangesExample() {
         }}
       >
         <DrawerTrigger className="self-start">Write a note</DrawerTrigger>
-        <DrawerBackdrop />
         <DrawerContent>
           <DrawerGrip />
           <DrawerHeader>
@@ -291,7 +284,6 @@ function ControllerExample() {
         ))}
       </ul>
       <Drawer controller={controller} side="end">
-        <DrawerBackdrop />
         <DrawerContent>
           {({ payload }) => {
             const person = payload as Person | undefined;
@@ -323,7 +315,6 @@ function NonModalExample() {
       <div className="flex flex-wrap items-center gap-3">
         <Drawer snapPoints={["10rem", "content"]} modalAbove="10rem">
           <DrawerTrigger>Now playing</DrawerTrigger>
-          <DrawerBackdrop />
           <DrawerContent className="h-5/6">
             <DrawerHandle />
             <DrawerHeader>

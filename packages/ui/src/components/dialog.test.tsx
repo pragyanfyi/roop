@@ -95,7 +95,7 @@ describe("Dialog", () => {
     expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "max-w-2xl");
     expect(dialog).toHaveAttribute("data-size", "xl");
     const backdrop = document.querySelector('[data-slot="dialog-backdrop"]');
-    expect(backdrop).toHaveClass("bg-background/80");
+    expect(backdrop).toHaveClass("bg-foreground/20", "dark:bg-background/70");
   });
 
   it("leaves out the backdrop with backdrop={false}", async () => {

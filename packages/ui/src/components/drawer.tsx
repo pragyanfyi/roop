@@ -13,9 +13,12 @@ import {
   DrawerTrigger as DrawerTriggerPrimitive,
 } from "@ui-sdk/react/drawer";
 import type { VariantProps } from "class-variance-authority";
-import type * as React from "react";
+import * as React from "react";
 import { buttonVariants } from "#/components/button";
 import { cn } from "#/lib/utils";
+
+// Whether the drawer blocks the page, so DrawerContent only dims it then.
+const DrawerModalContext = React.createContext(true);
 
 type DrawerProps = React.ComponentProps<typeof DrawerPrimitive>;
 
@@ -28,7 +31,11 @@ type DrawerProps = React.ComponentProps<typeof DrawerPrimitive>;
 // `onOpenChange` to control it, or a `controller` from `createDrawerController()` to drive it from
 // anywhere.
 function Drawer(props: DrawerProps) {
-  return <DrawerPrimitive {...props} />;
+  return (
+    <DrawerModalContext value={(props.modal ?? true) === true}>
+      <DrawerPrimitive {...props} />
+    </DrawerModalContext>
+  );
 }
 
 type DrawerTriggerProps = Omit<React.ComponentProps<typeof DrawerTriggerPrimitive>, "className"> &
@@ -76,7 +83,8 @@ type DrawerBackdropProps = Omit<
 // Dims the page behind a modal drawer. The drawer sets its opacity as it moves, so it darkens as the
 // sheet rises and lightens under a finger. It's the foreground color, faint, in light mode, and the
 // background color, dense, in dark mode, so the page recedes either way. At or below `modalAbove`
-// it lets presses through to the page.
+// it lets presses through to the page. DrawerContent renders one for a modal drawer; render it
+// yourself only with `backdrop={false}` on the content.
 function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
   return (
     <DrawerBackdropPrimitive
@@ -88,6 +96,8 @@ function DrawerBackdrop({ className, ...props }: DrawerBackdropProps) {
 
 type DrawerContentProps = Omit<React.ComponentProps<typeof DrawerContentPrimitive>, "className"> & {
   className?: string;
+  /** Renders a DrawerBackdrop behind the drawer. On by default when the drawer is modal. */
+  backdrop?: boolean;
 };
 
 // The sheet, drawn like a Popover, a dialog named by its DrawerTitle and described by its
@@ -98,23 +108,27 @@ type DrawerContentProps = Omit<React.ComponentProps<typeof DrawerContentPrimitiv
 // along the drawer's axis is the largest it can snap to, so give it one, like `h-5/6`, to snap
 // larger than its content. A side drawer pads its inner edge, where the handle sits. Parts inside
 // read the side through `group/drawer`.
-function DrawerContent({ className, ...props }: DrawerContentProps) {
+function DrawerContent({ className, backdrop, ...props }: DrawerContentProps) {
+  const modal = React.useContext(DrawerModalContext);
   return (
-    <DrawerContentPrimitive
-      className={cn(
-        "group/drawer relative flex flex-col bg-popover text-popover-foreground shadow-edge-lg outline-none",
-        "data-[side=bottom]:max-h-5/6 data-[side=bottom]:w-full",
-        "data-[side=bottom]:rounded-t-2xl data-[side=bottom]:border-t",
-        "data-[side=top]:max-h-5/6 data-[side=top]:w-full",
-        "data-[side=top]:rounded-b-2xl data-[side=top]:border-b",
-        "data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm",
-        "data-[side=left]:rounded-r-2xl data-[side=left]:border-r data-[side=left]:pr-4",
-        "data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
-        "data-[side=right]:rounded-l-2xl data-[side=right]:border-l data-[side=right]:pl-4",
-        className,
-      )}
-      {...props}
-    />
+    <>
+      {(backdrop ?? modal) && <DrawerBackdrop />}
+      <DrawerContentPrimitive
+        className={cn(
+          "group/drawer relative flex flex-col bg-popover text-popover-foreground shadow-edge-lg outline-none",
+          "data-[side=bottom]:max-h-5/6 data-[side=bottom]:w-full",
+          "data-[side=bottom]:rounded-t-2xl data-[side=bottom]:border-t",
+          "data-[side=top]:max-h-5/6 data-[side=top]:w-full",
+          "data-[side=top]:rounded-b-2xl data-[side=top]:border-b",
+          "data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:max-w-sm",
+          "data-[side=left]:rounded-r-2xl data-[side=left]:border-r data-[side=left]:pr-4",
+          "data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:max-w-sm",
+          "data-[side=right]:rounded-l-2xl data-[side=right]:border-l data-[side=right]:pl-4",
+          className,
+        )}
+        {...props}
+      />
+    </>
   );
 }
 
