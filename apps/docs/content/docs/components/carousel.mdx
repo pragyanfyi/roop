@@ -1,0 +1,131 @@
+---
+title: Carousel
+description: Slides that scroll a page at a time, like product photos or featured stories.
+primitive: carousel
+---
+
+<ComponentPreview name="carousel-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/carousel
+```
+
+## Usage
+
+```tsx
+import {
+  Carousel,
+  CarouselContent,
+  CarouselIndicatorGroup,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselViewport,
+} from "@/components/ui/carousel";
+
+<Carousel aria-label="Trails">
+  <CarouselViewport>
+    <CarouselContent>
+      <CarouselItem>…</CarouselItem>
+      <CarouselItem>…</CarouselItem>
+    </CarouselContent>
+  </CarouselViewport>
+  <CarouselPrevious />
+  <CarouselIndicatorGroup />
+  <CarouselNext />
+</Carousel>
+```
+
+Swipes and trackpads scroll it natively, a mouse drags it, and arrow keys page it. It's uncontrolled with `defaultPage`, or controlled with `page` and `onPageChange`. Pages count from 1.
+
+## Composition
+
+```text
+Carousel
+├── CarouselPlayToggle          before the slides, when it rotates
+├── CarouselViewport            takes focus for the arrow keys
+│   └── CarouselContent
+│       └── CarouselItem        one slide
+├── CarouselPrevious
+├── CarouselIndicatorGroup      a dot for each page by default
+│   └── CarouselIndicator
+└── CarouselNext
+```
+
+Place the buttons and dots anywhere inside the carousel. Outside it, connect them with a `controller` from `createCarouselController()`.
+
+## Examples
+
+### Several to a view
+
+Give each `CarouselItem` a basis, like `basis-1/2 sm:basis-1/3`. `slidesPerPage="auto"` moves as many slides as show.
+
+<ComponentPreview name="carousel-several" />
+
+### Loop
+
+`loop` goes round past either end. Put the buttons beside the viewport and give the viewport `flex-1`.
+
+<ComponentPreview name="carousel-loop" />
+
+### Rotating
+
+`defaultPlaying` turns the page every `interval` milliseconds. Always add a `CarouselPlayToggle`, so people can stop it.
+
+<ComponentPreview name="carousel-autoplay" />
+
+It pauses under the mouse and stops once keyboard focus moves in. With reduced motion, it doesn't start on its own.
+
+### Vertical
+
+With `orientation="vertical"`, the viewport and the controls sit side by side. Give the viewport a height.
+
+<ComponentPreview name="carousel-vertical" />
+
+## Accessibility
+
+- Name the carousel with an `aria-label`. It's a `region`.
+- Each slide is named by its place, like "1 of 4", unless it has an `aria-label`. Slides out of view leave the tab order.
+- Screen readers hear new slides as they come into view, except while the carousel rotates.
+- The buttons are named "Previous slide" and "Next slide". At either end, unless it loops, they dim and stay focusable.
+- The dots are a tablist named "Choose a slide", with one tab stop. Each dot is named after its page, like "Page 2".
+
+| Key | Does |
+| --- | --- |
+| `←` `→` | On the slides, shows the previous or next page. `↑` `↓` when vertical. |
+| `Home` `End` | On the slides, shows the first or last page. |
+| `←` `→` `↑` `↓` | On the dots, moves to the previous or next dot and shows its page. |
+| `Home` `End` | On the dots, moves to the first or last dot. |
+| `Enter` `Space` | On a button or dot, presses it. |
+
+## API reference
+
+### CarouselPrevious and CarouselNext
+
+Round outline icon buttons with a chevron. Pass children to change what they show, with an `aria-label` for an icon alone.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"icon"` | Its size. |
+
+### CarouselPlayToggle
+
+A round ghost icon button that shows pause while the carousel rotates and play while it doesn't, named "Stop slide rotation" or "Start slide rotation".
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"ghost"` | How it looks. |
+| `size` | Button's sizes | `"icon"` | Its size. |
+
+### CarouselIndicatorGroup
+
+A `CarouselIndicator` for each page, unless it has children. Its children can be a function of `page` and `pageCount`.
+
+### CarouselIndicator
+
+A dot that stretches into a pill while its page shows. With a `page`, it's named "Page 2". Without one, its page comes from its order, and it needs an `aria-label`.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/carousel#api-reference).
