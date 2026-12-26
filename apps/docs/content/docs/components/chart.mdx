@@ -1,0 +1,163 @@
+---
+title: Chart
+description: Recharts charts on your theme's tokens, with a tooltip and a legend.
+---
+
+<ComponentPreview name="chart-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/chart
+```
+
+This also installs [Recharts](https://recharts.github.io) 3.
+
+## Usage
+
+Chart doesn't wrap Recharts. You write a normal Recharts chart inside a `ChartContainer`, and use the tooltip and legend from Chart where you want them. Recharts' own docs and upgrades apply as they are.
+
+```tsx
+"use client";
+
+import { type ChartConfig, ChartContainer, ChartTooltip } from "@/components/ui/chart";
+import { Bar, BarChart, XAxis } from "recharts";
+
+const config = {
+  visitors: { label: "Visitors", color: "var(--chart-2)" },
+} satisfies ChartConfig;
+
+<ChartContainer config={config} className="h-64">
+  <BarChart data={data} aria-label="Visitors by month">
+    <XAxis dataKey="month" />
+    <ChartTooltip />
+    <Bar dataKey="visitors" fill="var(--color-visitors)" radius={[4, 4, 0, 0]} />
+  </BarChart>
+</ChartContainer>
+```
+
+The container gives Recharts' grid, axes, cursor and text the theme's tokens. It keeps its size while the chart measures it, `aspect-video` unless you set a height like `h-64`, so nothing moves when the chart draws. On the server it renders that empty box, and the chart draws once the page loads.
+
+## Composition
+
+```text
+ChartContainer            config, and the box a Recharts chart fills
+├── ChartTooltip          inside the chart, beside its axes and series
+│   └── ChartTooltipContent
+└── ChartLegend
+    └── ChartLegendContent
+```
+
+`ChartTooltip` and `ChartLegend` are Recharts' `Tooltip` and `Legend`, showing `ChartTooltipContent` and `ChartLegendContent` unless you pass your own `content`. Pass the content yourself to set its props: `<ChartTooltip content={<ChartTooltipContent hideLabel />} />`.
+
+## Config
+
+The config names each series key in your data, and gives it a color and an optional icon. The tooltip and legend show its `label`, and the container sets each color as `--color-<key>`, so a part reads it with `fill="var(--color-visitors)"` or a class like `fill-(--color-visitors)`.
+
+```tsx
+import { MonitorIcon } from "lucide-react";
+
+const config = {
+  desktop: { label: "Desktop", icon: MonitorIcon, color: "var(--chart-1)" },
+} satisfies ChartConfig;
+```
+
+Use a theme token for `color`, like `var(--chart-2)`, so a theme can change it and it follows light and dark. Any CSS color works too. A key that isn't a plain name (letters, digits, `-` and `_`) or a color that isn't a color value gets no `--color-<key>`: Chart leaves out `url()`, quotes, semicolons and braces, so data from elsewhere can't inject CSS.
+
+## Colors
+
+The theme's five `chart-*` colors may be shades of one color, as roop's are, so neighbours look alike. Pick them by how many series a chart has:
+
+- **One series:** `chart-2`. `chart-1` can be too pale on a light page.
+- **Two or three:** `chart-1`, `chart-3` and `chart-5`, in that order, so neighbours are far apart. Name them with a legend or with labels on the marks.
+- **Four or more unrelated categories:** group the small ones into "Other", split the chart into small ones side by side, or give this chart distinct colors in its `config`.
+
+Don't let color alone tell series apart. Name each one in a legend or a label, keep a 2px gap between touching bars or segments, as the [stacked example](#stacked-bars) does, and never put two scales on one chart with a second y-axis: draw two charts instead.
+
+## Examples
+
+### Line
+
+<ComponentPreview name="chart-line" />
+
+### Area
+
+Two stacked series, with a legend.
+
+<ComponentPreview name="chart-area" />
+
+### Stacked bars
+
+Three series take `chart-1`, `chart-3` and `chart-5`. A stroke in the page color draws the gap between segments.
+
+<ComponentPreview name="chart-stacked" />
+
+### Tooltip formatting
+
+`valueFormatter` formats each value and `labelFormatter` the label above them. `indicator` picks the mark: `"dot"`, `"line"` or `"dashed"`. `hideLabel` and `hideIndicator` leave them out, and `formatter` replaces a whole row.
+
+<ComponentPreview name="chart-tooltip" />
+
+### In a card
+
+Point the chart's `aria-labelledby` at the card's title to name it.
+
+<ComponentPreview name="chart-card" />
+
+## Accessibility
+
+- The chart is one tab stop. Recharts' keyboard layer is on by default, and the focus ring goes around the container, outside the axes. Keep 4px of room around the container in anything that scrolls or clips.
+- Name the chart on the Recharts chart, which is the element that takes focus: `aria-label`, `aria-labelledby` pointing at a heading or card title, or `title`. Describe it with `desc` or `aria-describedby`.
+- The tooltip is a live region, so screen readers hear each point as the arrow keys move. Give anything a reader needs that only a picture shows, like a trend, in text nearby too, as the card example's footer does.
+- With reduced motion, Recharts draws the chart and moves the tooltip without animating.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves into the chart, then out of it. It's one stop. |
+| `→`, `←` | Shows the tooltip at the next or previous point. |
+| `Enter` | Hides or shows the tooltip. |
+
+## API reference
+
+### ChartContainer
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `config` | `ChartConfig` | | Each series key, with its `label`, `icon` and `color`. |
+| `children` | `ReactElement` | | One Recharts chart. It fills the container. |
+
+It also takes a `<div>`'s props. Set its size with a class, like `h-64` or `aspect-square`.
+
+### ChartTooltip
+
+Recharts' [`Tooltip`](https://recharts.github.io/en-US/api/Tooltip/), with `content` set to a `ChartTooltipContent`.
+
+### ChartTooltipContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `indicator` | `"dot" \| "line" \| "dashed"` | `"dot"` | How each series is marked. |
+| `hideLabel` | `boolean` | `false` | Leaves out the label above the rows. |
+| `hideIndicator` | `boolean` | `false` | Leaves out the color marks. |
+| `labelKey` | `string` | | The config key, or the data field holding one, for the label. |
+| `nameKey` | `string` | | The config key, or the data field holding one, that names each row. |
+| `labelFormatter` | `(label, payload) => ReactNode` | | Formats the label. |
+| `valueFormatter` | `(value, name, item) => ReactNode` | | Formats each row's value. Numbers are in the reader's locale otherwise. |
+| `formatter` | `(value, name, item, index, payload) => ReactNode` | | Replaces each row. |
+| `color` | `string` | | One color for every row's mark. |
+| `labelClassName` | `string` | | Styles the label. |
+
+### ChartLegend
+
+Recharts' [`Legend`](https://recharts.github.io/en-US/api/Legend/), with `content` set to a `ChartLegendContent`. It lists the series in the config's order, where Recharts would sort them by name. Pass `itemSorter` to change that.
+
+### ChartLegendContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `hideIcon` | `boolean` | `false` | Leaves out the config's icons. |
+| `nameKey` | `string` | | The config key, or the data field holding one, that names each entry. |
+
+### useChart
+
+Returns `{ config }` inside a `ChartContainer`, for a tooltip or legend of your own.
