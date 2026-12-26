@@ -110,12 +110,16 @@ function CodeBlockActions({ className, ...props }: CodeBlockActionsProps) {
 type CodeBlockCopyButtonProps = Omit<ButtonProps, "value"> & {
   /** The text to copy. */
   value: string;
+  /** What screen readers hear after a copy. "Copied" by default. */
+  copiedLabel?: string;
 };
 
 // Copies `value`, then shows a check for two seconds. The name stays "Copy code" and a live region
-// says "Copied", so a screen reader hears it once.
+// says "Copied", so a screen reader hears it once. For another language, pass `aria-label` and
+// `copiedLabel`.
 function CodeBlockCopyButton({
   value,
+  copiedLabel = "Copied",
   variant = "ghost",
   size = "icon",
   className,
@@ -160,7 +164,7 @@ function CodeBlockCopyButton({
         {copied ? <CheckIcon /> : <CopyIcon />}
       </Button>
       <span aria-live="polite" className="sr-only">
-        {copied ? "Copied" : ""}
+        {copied ? copiedLabel : ""}
       </span>
     </>
   );

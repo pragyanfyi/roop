@@ -108,7 +108,7 @@ Long lines scroll sideways. Set `wrap` on `CodeBlockContent` to wrap them instea
 
 - `CodeBlockContent` takes focus, so keyboard users can scroll it.
 - Line numbers are hidden from screen readers and left out of a copied selection.
-- The copy button is named "Copy code". After a copy, it shows a check for two seconds, and a live region says "Copied". Set `aria-label` to name it in another language.
+- The copy button is named "Copy code". After a copy, it shows a check for two seconds, and a live region says "Copied". For another language, set `aria-label` and `copiedLabel`.
 - Code reads left to right on a right-to-left page too. The header follows the page.
 
 ## API reference
@@ -139,6 +139,7 @@ Long lines scroll sideways. Set `wrap` on `CodeBlockContent` to wrap them instea
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `string` | | The text to copy. |
+| `copiedLabel` | `string` | `"Copied"` | What screen readers hear after a copy. |
 | `variant` | Button's variants | `"ghost"` | How it looks. |
 | `size` | Button's sizes | `"icon"` | Its size. |
 
