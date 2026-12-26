@@ -259,6 +259,12 @@ import SwitchDisabled from "./switch-disabled";
 import SwitchField from "./switch-field";
 import SwitchForm from "./switch-form";
 import SwitchSizes from "./switch-sizes";
+import TableActions from "./table-actions";
+import TableDemo from "./table-demo";
+import TableEmpty from "./table-empty";
+import TableNumbers from "./table-numbers";
+import TableScroll from "./table-scroll";
+import TableSelection from "./table-selection";
 import TabsDemo from "./tabs-demo";
 import TabsIcons from "./tabs-icons";
 import TabsKeepMounted from "./tabs-keep-mounted";
@@ -587,6 +593,12 @@ export const demos: Record<string, ComponentType> = {
   "switch-field": SwitchField,
   "switch-form": SwitchForm,
   "switch-sizes": SwitchSizes,
+  "table-actions": TableActions,
+  "table-demo": TableDemo,
+  "table-empty": TableEmpty,
+  "table-numbers": TableNumbers,
+  "table-scroll": TableScroll,
+  "table-selection": TableSelection,
   "tabs-demo": TabsDemo,
   "tabs-icons": TabsIcons,
   "tabs-keep-mounted": TabsKeepMounted,

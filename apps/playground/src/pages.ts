@@ -54,6 +54,7 @@ import { SliderDemo } from "./demos/slider";
 import { SpinnerDemo } from "./demos/spinner";
 import { StepperDemo } from "./demos/stepper";
 import { SwitchDemo } from "./demos/switch";
+import { TableDemo } from "./demos/table";
 import { TabsDemo } from "./demos/tabs";
 import { TextareaDemo } from "./demos/textarea";
 import { TimeInputDemo } from "./demos/time-input";
@@ -199,6 +200,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "badge", Demo: BadgeDemo },
       { slug: "carousel", Demo: CarouselDemo },
       { slug: "code-block", Demo: CodeBlockDemo },
+      { slug: "table", Demo: TableDemo },
       { slug: "timeline", Demo: TimelineDemo },
       { slug: "waterfall", Demo: WaterfallDemo },
     ],
