@@ -1,0 +1,124 @@
+---
+title: Image Cropper
+description: Picks a region of an image, and cuts it out as a new image file.
+primitive: image-cropper
+---
+
+<ComponentPreview name="image-cropper-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/image-cropper
+```
+
+## Usage
+
+```tsx
+import {
+  ImageCropper,
+  ImageCropperHandles,
+  ImageCropperImage,
+  ImageCropperSelection,
+  ImageCropperViewport,
+} from "@/components/ui/image-cropper";
+
+<ImageCropper aria-label="Cover image" src={url}>
+  <ImageCropperViewport>
+    <ImageCropperImage alt="Cover image" />
+    <ImageCropperSelection />
+    <ImageCropperHandles />
+  </ImageCropperViewport>
+</ImageCropper>
+```
+
+`src` is the image's URL, like an object URL for a file someone picked with a [File Input](/docs/components/file-input). It's uncontrolled with `defaultCrop`, or controlled with `crop` and `onCropChange`. `onCropCommit` runs once an interaction ends.
+
+The crop is in the image's own pixels, and carries its rotation and flips. `cropImage(src, crop)` cuts it out and returns a new image file.
+
+## Composition
+
+```text
+ImageCropper
+├── ImageCropperViewport
+│   ├── ImageCropperImage
+│   ├── ImageCropperSelection   the crop, with a grid by default
+│   │   └── ImageCropperGrid
+│   └── ImageCropperHandles     a handle on every edge and corner
+│       └── ImageCropperHandle
+├── ImageCropperZoom
+├── ImageCropperRotate
+└── ImageCropperFlip
+```
+
+The viewport is `h-80` by default. Set its height with a class.
+
+## Examples
+
+### Aspect ratio
+
+`aspectRatio` keeps the crop's shape, and changing it fits the crop to the new one. Without it, hold `Shift` while resizing to keep the current shape. Use the four corner handles when the crop is small on screen, so there's room to drag the crop itself.
+
+<ComponentPreview name="image-cropper-aspect-ratio" />
+
+### Profile photo
+
+`mode="frame"` keeps the crop still while the image moves and zooms under it. `shape="circle"` draws it round, but the crop is still a box, so pass `shape: "circle"` to `cropImage` too.
+
+<ComponentPreview name="image-cropper-avatar" />
+
+`cropImage` also takes a `width` or `height` to scale the result, and a `type` like `"image/webp"`. It returns a PNG by default.
+
+### Sized to the image
+
+With `h-auto aspect-(--image-cropper-aspect-ratio)`, the viewport takes the image's shape once it loads. `minWidth` and `minHeight` keep the crop from getting smaller, in the image's pixels. Here, only the sides move.
+
+<ComponentPreview name="image-cropper-limits" />
+
+## Accessibility
+
+- Name the cropper with an `aria-label`, and give `ImageCropperImage` an `alt`. The `alt` also shows if the image can't load.
+- The crop is named "Crop", and each handle after its edge or corner, like "Top left corner". Set `aria-label` for another language.
+- The zoom is a native range input named "Zoom". The buttons are named "Rotate", "Flip horizontally" and "Flip vertically".
+- The grid shows while you drag, and while the crop has keyboard focus.
+
+| Key | Does |
+| --- | --- |
+| `←` `→` `↑` `↓` | On the crop, moves it. On a handle, moves its edges. |
+| `Shift` + arrow | Moves ten times as far. |
+| `+` `-` | Zooms in or out. |
+| `R` | Turns the image a quarter clockwise, or back with `Shift`. |
+| `Escape` | Cancels a drag. |
+
+## API reference
+
+### ImageCropperGrid
+
+Lines that split the crop in thirds. `ImageCropperSelection` draws one, so only add your own to keep it showing.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `alwaysVisible` | `boolean` | `false` | Keeps the lines showing. |
+
+### ImageCropperHandles
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `positions` | `ImageCropperHandlePosition[]` | all eight | The edges and corners that get a handle, like `["nw", "ne", "se", "sw"]`. |
+
+A `mode="frame"` cropper hides its handles.
+
+### ImageCropperRotate and ImageCropperFlip
+
+Outline icon buttons. `ImageCropperFlip` mirrors left to right, or top to bottom with `direction="vertical"`. To turn the image back, call `rotate(-1)` on a controller from `createImageCropperController()`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"icon"` | Its size. |
+
+### ImageCropperZoom
+
+Zooms from 1, the largest crop the image allows, to the cropper's `maxZoom`. `className` goes on the box around the input.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/image-cropper#api-reference).

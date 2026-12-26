@@ -1,0 +1,87 @@
+---
+title: Preferences
+description: Saved choices like color scheme or density, on data attributes that CSS styles by from the first paint.
+primitive: preferences
+---
+
+<ComponentPreview name="preferences-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/preferences
+```
+
+## Usage
+
+```tsx
+"use client";
+
+import { createLocalStorage, createPreference, Preferences } from "@/components/ui/preferences";
+
+const density = createPreference({
+  values: ["comfortable", "compact"],
+  defaultValue: "comfortable",
+  attribute: "data-density",
+  storage: createLocalStorage("density"),
+});
+
+<Preferences preferences={[density]}>
+  <ul className="in-data-[density=compact]:text-sm">…</ul>
+</Preferences>
+```
+
+Make each preference once, outside your components, so any of them can read it with `usePreference(density)` or change it with `density.set("compact")`. Preferences has no look of its own: build the controls from other components, like a [Segmented Control](/docs/components/segmented-control).
+
+It renders an element with `display: contents` and puts the value on its `data-*` attribute. On the server, it also renders an inline script that applies the saved value before the page paints, so it never flashes the default first.
+
+`createLocalStorage`, `createSessionStorage` and `createCookieStorage` set where a value is kept. A server can read a cookie, so it renders the saved value from the start.
+
+### The whole page
+
+A preference made with `global: true` goes on `<html>` instead, for the whole page. Render its `Preferences` at the top of `<body>`, and add `suppressHydrationWarning` to `<html>`.
+
+```tsx
+const colorScheme = createColorScheme({
+  global: true,
+  storage: createLocalStorage("color-scheme"),
+});
+
+<html lang="en" suppressHydrationWarning>
+  <body>
+    <Preferences preferences={[colorScheme]} />
+    {children}
+  </body>
+</html>
+```
+
+A preference holds functions, so in a server-rendered app like Next.js, make it and render its `Preferences` in a client component. Pass a `nonce` if your Content Security Policy needs one for inline scripts.
+
+## Examples
+
+### Color scheme
+
+`createColorScheme` makes a `light`, `dark` or `system` preference, and also sets the theme's `dark` class. `system` follows the device. Without `global`, it changes only the part inside its `Preferences`.
+
+<ComponentPreview name="preferences-color-scheme" />
+
+A scoped color scheme can make its part dark on a light page, but not light on a dark one, because themes have no class for light. Give the scoped part its own `bg-background text-foreground`.
+
+### Cancel a change
+
+`onValueChange` runs before the value changes. `details.cancel()` keeps the current one, and `set` returns `false`.
+
+<ComponentPreview name="preferences-cancel" />
+
+## Accessibility
+
+- Preferences renders no controls, so label the ones you build, like any form control.
+- A `system` color scheme follows the device's light or dark setting, and keeps following it while the page is open.
+
+## API reference
+
+### Preferences
+
+It takes ui-sdk's props. A color scheme in its `preferences` also sets the theme's `dark` class, following the device on `system`. On `<html>`, it sets the CSS `color-scheme` too, for scrollbars and native controls.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/preferences#api-reference).

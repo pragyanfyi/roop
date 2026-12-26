@@ -9,6 +9,11 @@ import AutocompleteDemo from "./autocomplete-demo";
 import AutocompleteGroups from "./autocomplete-groups";
 import AutocompleteInline from "./autocomplete-inline";
 import AutocompleteSearch from "./autocomplete-search";
+import AvatarDemo from "./avatar-demo";
+import AvatarFallback from "./avatar-fallback";
+import AvatarGroup from "./avatar-group";
+import AvatarName from "./avatar-name";
+import AvatarSizes from "./avatar-sizes";
 import ButtonDemo from "./button-demo";
 import ButtonGroupDemo from "./button-group-demo";
 import ButtonGroupInput from "./button-group-input";
@@ -19,11 +24,29 @@ import ButtonLink from "./button-link";
 import ButtonPending from "./button-pending";
 import ButtonSizes from "./button-sizes";
 import ButtonVariants from "./button-variants";
+import CalendarBounds from "./calendar-bounds";
+import CalendarDays from "./calendar-days";
+import CalendarDemo from "./calendar-demo";
+import CalendarMultiple from "./calendar-multiple";
+import CalendarRange from "./calendar-range";
+import CalendarSelects from "./calendar-selects";
+import CarouselAutoplay from "./carousel-autoplay";
+import CarouselDemo from "./carousel-demo";
+import CarouselLoop from "./carousel-loop";
+import CarouselSeveral from "./carousel-several";
+import CarouselVertical from "./carousel-vertical";
 import CheckboxDemo from "./checkbox-demo";
 import CheckboxField from "./checkbox-field";
 import CheckboxGroup from "./checkbox-group";
 import CheckboxRequired from "./checkbox-required";
 import CheckboxSelectAll from "./checkbox-select-all";
+import CodeBlockDemo from "./code-block-demo";
+import CodeBlockDiff from "./code-block-diff";
+import CodeBlockError from "./code-block-error";
+import CodeBlockFloating from "./code-block-floating";
+import CodeBlockHighlight from "./code-block-highlight";
+import CodeBlockStreaming from "./code-block-streaming";
+import CodeBlockTerminal from "./code-block-terminal";
 import ColorPickerAlpha from "./color-picker-alpha";
 import ColorPickerDemo from "./color-picker-demo";
 import ColorPickerOklch from "./color-picker-oklch";
@@ -77,11 +100,19 @@ import FileInputDemo from "./file-input-demo";
 import FileInputGrid from "./file-input-grid";
 import FileInputLimits from "./file-input-limits";
 import FileInputRequired from "./file-input-required";
+import ImageCropperAspectRatio from "./image-cropper-aspect-ratio";
+import ImageCropperAvatar from "./image-cropper-avatar";
+import ImageCropperDemo from "./image-cropper-demo";
+import ImageCropperLimits from "./image-cropper-limits";
 import InputClear from "./input-clear";
 import InputDemo from "./input-demo";
 import InputField from "./input-field";
 import InputGroup from "./input-group";
 import InputInvalid from "./input-invalid";
+import KbdButton from "./kbd-button";
+import KbdDemo from "./kbd-demo";
+import KbdPlatform from "./kbd-platform";
+import KbdSequence from "./kbd-sequence";
 import LabelDemo from "./label-demo";
 import LabelDisabled from "./label-disabled";
 import LabelWrapping from "./label-wrapping";
@@ -105,6 +136,9 @@ import PopoverForm from "./popover-form";
 import PopoverHover from "./popover-hover";
 import PopoverSheet from "./popover-sheet";
 import PopoverSides from "./popover-sides";
+import PreferencesCancel from "./preferences-cancel";
+import PreferencesColorScheme from "./preferences-color-scheme";
+import PreferencesDemo from "./preferences-demo";
 import RadioGroupCards from "./radio-group-cards";
 import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDescriptions from "./radio-group-descriptions";
@@ -153,6 +187,11 @@ import TimeInputClock from "./time-input-clock";
 import TimeInputDemo from "./time-input-demo";
 import TimeInputRequired from "./time-input-required";
 import TimeInputSeconds from "./time-input-seconds";
+import TimelineDemo from "./timeline-demo";
+import TimelineGroups from "./timeline-groups";
+import TimelineHorizontal from "./timeline-horizontal";
+import TimelineMarkers from "./timeline-markers";
+import TimelineStatus from "./timeline-status";
 import ToastAction from "./toast-action";
 import ToastCustom from "./toast-custom";
 import ToastDemo from "./toast-demo";
@@ -193,6 +232,11 @@ export const demos: Record<string, ComponentType> = {
   "autocomplete-groups": AutocompleteGroups,
   "autocomplete-inline": AutocompleteInline,
   "autocomplete-search": AutocompleteSearch,
+  "avatar-demo": AvatarDemo,
+  "avatar-fallback": AvatarFallback,
+  "avatar-group": AvatarGroup,
+  "avatar-name": AvatarName,
+  "avatar-sizes": AvatarSizes,
   "button-demo": ButtonDemo,
   "button-group-demo": ButtonGroupDemo,
   "button-group-input": ButtonGroupInput,
@@ -203,11 +247,29 @@ export const demos: Record<string, ComponentType> = {
   "button-pending": ButtonPending,
   "button-sizes": ButtonSizes,
   "button-variants": ButtonVariants,
+  "calendar-bounds": CalendarBounds,
+  "calendar-days": CalendarDays,
+  "calendar-demo": CalendarDemo,
+  "calendar-multiple": CalendarMultiple,
+  "calendar-range": CalendarRange,
+  "calendar-selects": CalendarSelects,
+  "carousel-autoplay": CarouselAutoplay,
+  "carousel-demo": CarouselDemo,
+  "carousel-loop": CarouselLoop,
+  "carousel-several": CarouselSeveral,
+  "carousel-vertical": CarouselVertical,
   "checkbox-demo": CheckboxDemo,
   "checkbox-field": CheckboxField,
   "checkbox-group": CheckboxGroup,
   "checkbox-required": CheckboxRequired,
   "checkbox-select-all": CheckboxSelectAll,
+  "code-block-demo": CodeBlockDemo,
+  "code-block-diff": CodeBlockDiff,
+  "code-block-error": CodeBlockError,
+  "code-block-floating": CodeBlockFloating,
+  "code-block-highlight": CodeBlockHighlight,
+  "code-block-streaming": CodeBlockStreaming,
+  "code-block-terminal": CodeBlockTerminal,
   "color-picker-alpha": ColorPickerAlpha,
   "color-picker-demo": ColorPickerDemo,
   "color-picker-oklch": ColorPickerOklch,
@@ -261,11 +323,19 @@ export const demos: Record<string, ComponentType> = {
   "file-input-grid": FileInputGrid,
   "file-input-limits": FileInputLimits,
   "file-input-required": FileInputRequired,
+  "image-cropper-aspect-ratio": ImageCropperAspectRatio,
+  "image-cropper-avatar": ImageCropperAvatar,
+  "image-cropper-demo": ImageCropperDemo,
+  "image-cropper-limits": ImageCropperLimits,
   "input-clear": InputClear,
   "input-demo": InputDemo,
   "input-field": InputField,
   "input-group": InputGroup,
   "input-invalid": InputInvalid,
+  "kbd-button": KbdButton,
+  "kbd-demo": KbdDemo,
+  "kbd-platform": KbdPlatform,
+  "kbd-sequence": KbdSequence,
   "label-demo": LabelDemo,
   "label-disabled": LabelDisabled,
   "label-wrapping": LabelWrapping,
@@ -289,6 +359,9 @@ export const demos: Record<string, ComponentType> = {
   "popover-hover": PopoverHover,
   "popover-sheet": PopoverSheet,
   "popover-sides": PopoverSides,
+  "preferences-cancel": PreferencesCancel,
+  "preferences-color-scheme": PreferencesColorScheme,
+  "preferences-demo": PreferencesDemo,
   "radio-group-cards": RadioGroupCards,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-descriptions": RadioGroupDescriptions,
@@ -337,6 +410,11 @@ export const demos: Record<string, ComponentType> = {
   "time-input-demo": TimeInputDemo,
   "time-input-required": TimeInputRequired,
   "time-input-seconds": TimeInputSeconds,
+  "timeline-demo": TimelineDemo,
+  "timeline-groups": TimelineGroups,
+  "timeline-horizontal": TimelineHorizontal,
+  "timeline-markers": TimelineMarkers,
+  "timeline-status": TimelineStatus,
   "toast-action": ToastAction,
   "toast-custom": ToastCustom,
   "toast-demo": ToastDemo,

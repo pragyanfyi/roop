@@ -1,0 +1,68 @@
+---
+title: Kbd
+description: A key or a key combination, drawn as a small keycap.
+---
+
+<ComponentPreview name="kbd-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/kbd
+```
+
+## Usage
+
+```tsx
+import { Kbd, KbdGroup } from "@/components/ui/kbd";
+
+<Kbd>Esc</Kbd>
+```
+
+Pass the label as children, or pass `keys` to show a shortcut in the keys of the reader's platform.
+
+## Composition
+
+```text
+KbdGroup
+└── Kbd
+```
+
+A `Kbd` also works on its own.
+
+## Examples
+
+### Platform keys
+
+`keys` takes a shortcut like `"mod+k"`. It shows ⌘K on Apple platforms and Ctrl+K elsewhere. The server and the first render in the browser agree, so it never causes a hydration error.
+
+<ComponentPreview name="kbd-platform" />
+
+### Sequence
+
+`KbdGroup` lays keys out in a row. Put words like "then" between them for a sequence.
+
+<ComponentPreview name="kbd-sequence" />
+
+### In a button
+
+<ComponentPreview name="kbd-button" />
+
+## Accessibility
+
+- A `Kbd` is a `<kbd>` element with the key's text in it.
+- It only shows a key. To make the shortcut work, handle the key yourself.
+
+## API reference
+
+### Kbd
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `keys` | `string` | | A shortcut like `"mod+k"`, shown in the platform's keys. It replaces the children. |
+
+It takes a `<kbd>`'s props.
+
+### KbdGroup
+
+A row of keys. It takes a `<span>`'s props.
