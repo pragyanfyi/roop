@@ -157,12 +157,12 @@ function TableCell({ className, numeric, ...props }: TableCellProps) {
 type TableCaptionProps = React.ComponentProps<"caption">;
 
 // The `<caption>`, which names the table for screen readers. It shows below the table, muted, at
-// its start, so it stays in view while a wide table is scrolled to its start.
+// its start in line with the first column, so it stays in view while a wide table is scrolled to its start.
 function TableCaption({ className, ...props }: TableCaptionProps) {
   return (
     <caption
       data-slot="table-caption"
-      className={cn("mt-4 text-start text-sm text-muted-foreground", className)}
+      className={cn("mt-4 px-2 text-start text-sm text-muted-foreground", className)}
       {...props}
     />
   );
