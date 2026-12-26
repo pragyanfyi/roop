@@ -1,0 +1,97 @@
+---
+title: Trigger Menu
+description: "Suggestions that open at the cursor when people type @, / or #."
+primitive: trigger-menu
+---
+
+<ComponentPreview name="trigger-menu-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/trigger-menu
+```
+
+## Usage
+
+```tsx
+import {
+  TriggerMenu,
+  TriggerMenuInput,
+  TriggerMenuStatus,
+} from "@/components/ui/trigger-menu";
+
+<TriggerMenu triggers={[{ char: "@", items: ["Ada Lovelace", "Alan Turing"] }]}>
+  <TriggerMenuInput aria-label="Comment" />
+  <TriggerMenuStatus />
+</TriggerMenu>
+```
+
+A choice goes in as plain text. To insert people or files as chips, put the menu inside a [Token Input](/docs/components/token-input).
+
+The field is a textarea. For a single line, pass `render={<input />}` to `TriggerMenuInput`.
+
+## Composition
+
+`TriggerMenu` renders the popup for you. Write out the parts to change them:
+
+```text
+TriggerMenu
+├── TriggerMenuInput
+├── TriggerMenuHint             the arguments still to type
+├── TriggerMenuStatus           says the number of results
+└── TriggerMenuContent
+    ├── TriggerMenuEmpty        shows when nothing matches
+    └── TriggerMenuList
+        ├── TriggerMenuItem
+        │   └── TriggerMenuItemIcon
+        ├── TriggerMenuSeparator
+        └── TriggerMenuGroup
+            ├── TriggerMenuGroupLabel
+            └── TriggerMenuItem
+```
+
+## Examples
+
+### Several triggers
+
+Each trigger has its own items. With `boundary: "start"`, it opens only at the start of the field.
+
+<ComponentPreview name="trigger-menu-triggers" />
+
+### Icons
+
+Write out the items to add icons. With a `TriggerMenuEmpty`, the menu stays open when nothing matches. Without one, it closes.
+
+<ComponentPreview name="trigger-menu-icons" />
+
+### Command arguments
+
+Give an item `arguments`, and the menu asks for each one. `TriggerMenuHint` shows what's left to type, and `onSelect` gets the answers.
+
+<ComponentPreview name="trigger-menu-arguments" />
+
+### Load from a server
+
+Pass a function as `items`. It gets the query and an abort `signal`, and returns the items.
+
+<ComponentPreview name="trigger-menu-loading" />
+
+## Accessibility
+
+- Name the field with a `FieldLabel`, or an `aria-label` on `TriggerMenuInput`.
+- Always include a `TriggerMenuStatus`. It tells screen readers how many suggestions there are. It's visually hidden unless you give it children.
+- Say in the placeholder or a description which characters open the menu.
+
+| Key | Does |
+| --- | --- |
+| `↓` `↑` | Moves through the suggestions. |
+| `Enter`, `Tab` | Picks the highlighted suggestion. |
+| `Escape` | Closes the menu and keeps the text. |
+| `Ctrl+Space` | Opens it again. |
+| `Backspace` | At the start of an argument, goes back to the one before. |
+| `⌘+Z`, `Ctrl+Z` | Undoes the insertion. |
+
+## API reference
+
+`TriggerMenu` and its parts have no props of their own beyond ui-sdk's. See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/trigger-menu#api-reference) for more information.

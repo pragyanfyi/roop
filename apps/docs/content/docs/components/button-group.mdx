@@ -1,0 +1,63 @@
+---
+title: Button Group
+description: Joins related buttons and fields into one control.
+---
+
+<ComponentPreview name="button-group-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/button-group
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { ButtonGroup } from "@/components/ui/button-group";
+
+<ButtonGroup aria-label="Message actions">
+  <Button variant="outline">Archive</Button>
+  <Button variant="outline">Report</Button>
+</ButtonGroup>
+```
+
+For buttons that stay pressed, use a [Toggle](/docs/components/toggle) group. To pick one value, use a [Segmented Control](/docs/components/segmented-control).
+
+## Examples
+
+### Split button
+
+Filled buttons have no border between them, so put a `Separator` there. Outline buttons don't need one.
+
+<ComponentPreview name="button-group-split" />
+
+### Vertical
+
+<ComponentPreview name="button-group-vertical" />
+
+### With an input
+
+An `Input` or `InputGroup` joins the same way.
+
+<ComponentPreview name="button-group-input" />
+
+## Accessibility
+
+- Give the group an `aria-label` that says what its buttons are for.
+- Give an icon-only button its own `aria-label`.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the next button. Each button is its own stop. |
+
+## API reference
+
+### ButtonGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Which way the buttons are laid out. |
+
+It also takes a `<div>`'s props.

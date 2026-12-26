@@ -1,0 +1,90 @@
+---
+title: Toggle
+description: A button that stays pressed, alone or in a group.
+primitive: toggle
+---
+
+<ComponentPreview name="toggle-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/toggle
+```
+
+## Usage
+
+```tsx
+import { Toggle } from "@/components/ui/toggle";
+
+<Toggle>Bold</Toggle>
+```
+
+It's uncontrolled with `defaultPressed`, or controlled with `pressed` and `onPressedChange`.
+
+For a setting that's on or off, use a [Switch](/docs/components/switch). To pick one value in a form, use a [Segmented Control](/docs/components/segmented-control).
+
+## Composition
+
+```text
+ToggleGroup
+└── Toggle
+    └── ToggleIcon              hides the icon from screen readers
+```
+
+A `Toggle` also works on its own.
+
+## Examples
+
+### Variants
+
+<ComponentPreview name="toggle-variants" />
+
+### Sizes
+
+A group's `size` and `variant` apply to every toggle in it.
+
+<ComponentPreview name="toggle-sizes" />
+
+### Group
+
+Give each toggle a `value`. With `multiple`, any number can be pressed. The group's value is always an array.
+
+<ComponentPreview name="toggle-group" />
+
+### Always one pressed
+
+Without `multiple`, pressing a toggle unpresses the others. `deselectable={false}` keeps the last one pressed. `mirror` flips an icon in right-to-left layouts.
+
+<ComponentPreview name="toggle-group-single" />
+
+## Accessibility
+
+- Give an icon-only toggle an `aria-label`, and a group one that says what it changes.
+- Keep the label the same when it's pressed. Screen readers already say whether it is, so "Bold" shouldn't become "Remove bold".
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | Presses or unpresses the toggle. |
+| `Tab` | Moves into or out of a group. A group is one stop. |
+| `←` `→` | Moves between toggles in a horizontal group. |
+| `↑` `↓` | Moves between toggles in a vertical group. |
+| `Home`, `End` | Moves to the first or last toggle. |
+
+## API reference
+
+### Toggle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` | The look. In a group, the group's is used unless you set one. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height. In a group, the group's is used unless you set one. |
+
+### ToggleGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` | The look of the toggles inside. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height of the toggles inside. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/toggle#api-reference).
