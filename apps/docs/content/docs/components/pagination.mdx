@@ -1,0 +1,110 @@
+---
+title: Pagination
+description: Page links with Previous and Next, and ellipses for the pages in between.
+primitive: pagination
+---
+
+<ComponentPreview name="pagination-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/pagination
+```
+
+## Usage
+
+```tsx
+import { Pagination, PaginationList } from "@/components/ui/pagination";
+
+<Pagination aria-label="Pagination" pageCount={10}>
+  <PaginationList />
+</Pagination>
+```
+
+Pass `pageCount`, or `total` and `pageSize` to work it out. It's uncontrolled with `defaultPage`, which starts at 1, or controlled with `page` and `onPageChange`. An empty `PaginationList` renders Previous, the pages with their ellipses, and Next.
+
+Without `getHref`, the pages are buttons. With it, they're links to their URLs, which work before JavaScript loads and can open in a new tab:
+
+```tsx
+<Pagination aria-label="Pagination" pageCount={10} getHref={(page) => `?page=${page}`}>
+  <PaginationList />
+</Pagination>
+```
+
+## Composition
+
+```text
+Pagination
+└── PaginationList
+    └── PaginationItem
+        ├── PaginationFirst
+        ├── PaginationPrevious
+        ├── PaginationLink
+        ├── PaginationEllipsis
+        ├── PaginationNext
+        └── PaginationLast
+```
+
+Write the parts yourself to change the row. `PaginationList` takes a function whose `items` are the page numbers to show, with `"ellipsis-start"` or `"ellipsis-end"` for each gap. Key each entry by its item.
+
+## Examples
+
+### Results
+
+Control the page to show which rows are on screen. `total` and `pageSize` work out the page count.
+
+<ComponentPreview name="pagination-results" />
+
+### First, last and icons
+
+`PaginationFirst` and `PaginationLast` jump to the ends. Pass an icon as the children of `PaginationPrevious` and `PaginationNext`, with `size="icon"` and an `aria-label`. `siblings={0}` shows only the ends and the current page, for narrow rows.
+
+<ComponentPreview name="pagination-icons" />
+
+### Siblings and boundaries
+
+`siblings` is how many pages show beside the current one, and `boundaries` how many always show at each end. Both are 1 by default.
+
+<ComponentPreview name="pagination-siblings" />
+
+## Accessibility
+
+- Name it with `aria-label`. It's a `<nav>` landmark.
+- The current page has `aria-current="page"`.
+- At the first or last page, Previous and Next say they're disabled and stay focusable.
+- The ellipses are hidden from screen readers. The pages around them say which ones there are.
+- An icon-only `PaginationPrevious` or `PaginationNext` needs an `aria-label`. `PaginationFirst` and `PaginationLast` are named "First page" and "Last page"; set `aria-label` for another language.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves through the steps and pages. |
+| `Enter` | Goes to the focused page. `Space` does too while the pages are buttons. |
+
+## API reference
+
+### PaginationLink
+
+It looks like a [Button](/docs/components/button#api-reference): ghost, or outline on the current page.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | Button's sizes | `"icon"` | Its height and padding. |
+
+### PaginationPrevious and PaginationNext
+
+Ghost Buttons with a chevron and "Previous" or "Next".
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+### PaginationFirst and PaginationLast
+
+Square ghost Buttons with a double chevron.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | Button's sizes | `"icon"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/pagination#api-reference).

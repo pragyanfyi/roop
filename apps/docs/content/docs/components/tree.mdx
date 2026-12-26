@@ -1,0 +1,96 @@
+---
+title: Tree
+description: Nested items that expand and collapse, like a file explorer.
+primitive: tree
+---
+
+<ComponentPreview name="tree-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/tree
+```
+
+## Usage
+
+```tsx
+import { Tree } from "@/components/ui/tree";
+
+<Tree aria-label="Files" paths={["src/index.ts", "src/lib/utils.ts", "package.json"]} />
+```
+
+Without children, a tree draws its `items`, or file `paths`. An item has a `value`, a `label`, and `children` if it's a branch. The expanded branches, the selection and the checkboxes are three separate values, each controlled or not: `expanded`, `value` and `checked`, or `defaultExpanded`, `defaultValue` and `defaultChecked`.
+
+`mode` picks how many items can be selected: `"single"`, the default, `"multiple"` or `"none"`. `onAction` hears a press or `Enter` on an item, like opening a file. Return a Promise to keep the item pending.
+
+## Composition
+
+```text
+Tree
+└── TreeItem
+    ├── TreeItemLabel
+    │   ├── TreeItemIndicator
+    │   └── TreeItemCheckbox      in a checkable tree
+    └── TreeGroup                 for a branch
+        └── TreeItem
+```
+
+Put the `TreeItemIndicator` first in every label, even on items without children. It keeps the space, so labels line up. When you draw the items yourself, still pass `items`, so the tree knows what's inside collapsed branches.
+
+## Examples
+
+### Icons and guides
+
+Children of `TreeItemLabel` can be a function of the item's state, to swap a folder's icon while it's open. `guides` draws a line down from each open branch.
+
+<ComponentPreview name="tree-icons" />
+
+### Checkboxes
+
+`checkable` adds a checkbox to each item. Checking a branch checks everything in it, and a branch shows a dash while only some of it is checked. Set `mode="none"` so pressing an item doesn't select it too.
+
+<ComponentPreview name="tree-checkable" />
+
+### Links
+
+Give an item an `href` to make its label a link. `current` marks the current page's item.
+
+<ComponentPreview name="tree-links" />
+
+### Load children on demand
+
+Mark an item as a `branch` and pass `loadChildren` to fetch its children the first time it opens. The chevron spins while they load, and turns into a retry arrow if they fail.
+
+<ComponentPreview name="tree-lazy" />
+
+## Accessibility
+
+- Name the tree with `aria-label`.
+- The tree is one tab stop. The arrow keys move focus without selecting.
+- A disabled item stays focusable but does nothing.
+- Screen readers hear an item's checked state from the item itself, not from its checkbox.
+
+| Key | Does |
+| --- | --- |
+| `↓`, `↑` | Moves to the next or previous visible item. |
+| `Home`, `End` | Moves to the first or last visible item. |
+| `→` | Opens a closed branch, or moves to the first item in an open one. |
+| `←` | Closes an open branch, or moves to the item's parent. |
+| `Alt+→`, `Alt+←` | Opens or closes a branch and everything inside it. `Option` on a Mac. |
+| `*` | Opens every branch beside the focused item. |
+| `Enter` | Selects the item, opens or closes it if it's a branch, and runs `onAction`. Follows a link. |
+| `Space` | Checks or unchecks the item in a checkable tree. Otherwise, selects or deselects it. |
+| `Shift` + arrows | With `mode="multiple"`, extends the selection. |
+| `Ctrl+A` | With `mode="multiple"`, selects or clears every item. `Cmd+A` on a Mac. |
+| Letters | Moves to the next item that starts with them. |
+
+## API reference
+
+### Tree
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `guides` | `boolean` | `false` | Draws a line down from each open branch, past the items in it. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/tree#api-reference).

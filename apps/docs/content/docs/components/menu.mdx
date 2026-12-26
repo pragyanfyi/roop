@@ -1,0 +1,112 @@
+---
+title: Menu
+description: A list of actions behind a button or a right-click, with submenus, checkboxes and shortcuts.
+primitive: menu
+---
+
+<ComponentPreview name="menu-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/menu
+```
+
+## Usage
+
+```tsx
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu";
+
+<Menu onAction={(value) => console.log(value)}>
+  <MenuTrigger>Options</MenuTrigger>
+  <MenuContent>
+    <MenuItem value="rename">Rename</MenuItem>
+    <MenuItem value="duplicate">Duplicate</MenuItem>
+  </MenuContent>
+</Menu>
+```
+
+Choosing an item runs its `onSelect`, then the menu's `onAction` with its `value`, and closes the menu. Set `closeOnSelect={false}` on an item to keep it open. Return a Promise from `onAction` to keep the item pending until it settles.
+
+To pick a value for a form, use a [Select](/docs/components/select). To search a long list of commands, use [Command](/docs/components/command).
+
+## Composition
+
+```text
+Menu
+├── MenuTrigger                or MenuContextTrigger
+└── MenuContent
+    ├── MenuItem
+    │   └── MenuItemIcon
+    ├── MenuCheckboxItem
+    ├── MenuRadioGroup
+    │   ├── MenuGroupLabel
+    │   └── MenuRadioItem
+    ├── MenuGroup
+    │   ├── MenuGroupLabel
+    │   └── MenuItem
+    ├── MenuSeparator
+    └── MenuSub
+        ├── MenuSubTrigger
+        └── MenuSubContent
+```
+
+## Examples
+
+### Checkbox and radio items
+
+A `MenuCheckboxItem` turns a setting on and off, and the items in a `MenuRadioGroup` share one value. Both keep the menu open.
+
+<ComponentPreview name="menu-checkbox-radio" />
+
+### Submenus
+
+Put a `MenuSubTrigger` and a `MenuSubContent` in a `MenuSub`. It opens when the pointer rests on its trigger, or on `→`. `destructive` draws an item in red, for Delete.
+
+<ComponentPreview name="menu-submenu" />
+
+### Context menu
+
+`MenuContextTrigger` opens the menu at the pointer on a right-click or a long press. Give it `tabIndex={0}` so `Shift+F10` and the context menu key open it from the keyboard.
+
+<ComponentPreview name="menu-context" />
+
+### Items as data
+
+Pass `items` to the `Menu` and leave `MenuContent` empty. An item can be a checkbox, a radio group, a group or a submenu, and its `shortcut` runs it even while the menu is closed. Try `Ctrl+Alt+N`, or `Cmd+Option+N` on a Mac.
+
+<ComponentPreview name="menu-data" />
+
+When you write the parts yourself, a `shortcut` only shows the keys. Your app runs them.
+
+## Accessibility
+
+- Focus moves to the first item when the menu opens and back to the trigger when it closes.
+- A `disabled` item stays focusable, so people can find it, but does nothing.
+- An item's `shortcut` sets `aria-keyshortcuts`, and its keys are shown in the platform's own names.
+- If an item holds more than text, set its `label` so typing can find it.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space`, `↓` | On the trigger, opens the menu on its first item. |
+| `↑` | On the trigger, opens the menu on its last item. |
+| `↓`, `↑` | Moves to the next or previous item, wrapping at the ends. |
+| `Home`, `End` | Moves to the first or last item. |
+| `Enter`, `Space` | Runs the highlighted item, or opens its submenu. |
+| `→` | Opens the highlighted submenu. |
+| `←` | Closes the submenu and goes back to its trigger. |
+| Letters | Moves to the next item that starts with them. |
+| `Escape` | Closes the menu, or only the submenu. |
+
+## API reference
+
+### MenuTrigger
+
+It looks like a [Button](/docs/components/button#api-reference) and takes its variants and sizes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/menu#api-reference).

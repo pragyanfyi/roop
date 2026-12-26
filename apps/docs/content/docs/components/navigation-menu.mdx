@@ -1,0 +1,116 @@
+---
+title: Navigation Menu
+description: A site's main links, with triggers that open panels of links.
+primitive: navigation-menu
+---
+
+<ComponentPreview name="navigation-menu-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/navigation-menu
+```
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+} from "@/components/ui/navigation-menu";
+
+<NavigationMenu aria-label="Main">
+  <NavigationMenuList>
+    <NavigationMenuItem value="docs">
+      <NavigationMenuTrigger>Docs</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <ul className="grid w-64 gap-1">
+          <li>
+            <NavigationMenuLink href="/docs/installation">Installation</NavigationMenuLink>
+          </li>
+        </ul>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/blog">Blog</NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+  <NavigationMenuViewport />
+</NavigationMenu>
+```
+
+Resting the pointer on a trigger opens its panel after 50ms, and leaving closes it after 50ms. Change those with `delay` and `closeDelay`. The open panel shows in the `NavigationMenuViewport`, which resizes and slides as people move between triggers. Pressing a link closes the menu.
+
+`value` and `onValueChange` control which item is open. To render a router's link, pass `render={<Link href="/" />}` to `NavigationMenuLink`.
+
+For a menu of actions rather than links, use [Menu](/docs/components/menu) or [Menubar](/docs/components/menubar).
+
+## Composition
+
+```text
+NavigationMenu
+├── NavigationMenuList
+│   └── NavigationMenuItem
+│       ├── NavigationMenuTrigger
+│       └── NavigationMenuContent
+│           └── NavigationMenuLink
+│               ├── NavigationMenuLinkIcon
+│               └── NavigationMenuLinkDescription
+├── NavigationMenuIndicator       optional
+└── NavigationMenuViewport
+```
+
+An item holds a trigger and its panel, or a single `NavigationMenuLink`. Lay out a panel's links with a list or a grid inside it.
+
+## Examples
+
+### Link icons
+
+`NavigationMenuLinkIcon` puts an icon before a link's text. Screen readers skip it, so give an icon-only link an `aria-label`.
+
+<ComponentPreview name="navigation-menu-icons" />
+
+### Vertical
+
+`orientation="vertical"` stacks the items, for a sidebar, and opens panels beside them. `current` marks the current page's link, and `NavigationMenuIndicator` draws a bar beside it while every panel is closed.
+
+<ComponentPreview name="navigation-menu-vertical" />
+
+### Open on click
+
+With `openOnHover={false}`, panels open on a press only. A trigger without children shows only its chevron, for a section that has its own link beside it. Give it an `aria-label`.
+
+<ComponentPreview name="navigation-menu-click" />
+
+## Accessibility
+
+- Name the menu with `aria-label`. It's a `<nav>` landmark, so the name says which one.
+- `current` sets `aria-current="page"` on the link to the page people are on.
+- A `NavigationMenuLinkDescription` is part of its link's name, so keep it short.
+- Closed panels leave the page. Set `keepMounted` on `NavigationMenuContent` to keep their links in it for crawlers.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves through the triggers and links, and into an open panel. |
+| `←`, `→` | Moves between the items in the list. `↑` and `↓` in a vertical menu. |
+| `Home`, `End` | Moves to the first or last item. |
+| `Enter`, `Space` | Opens or closes the trigger's panel, or follows a link. |
+| `↓` | On a trigger, opens its panel and moves to its first link. `→` in a vertical menu. |
+| Arrow keys | In a panel, move between its links. |
+| `Escape` | Closes the panel. |
+
+## API reference
+
+### NavigationMenuViewport
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `6` | The gap between the trigger and the viewport, in pixels. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/navigation-menu#api-reference).
