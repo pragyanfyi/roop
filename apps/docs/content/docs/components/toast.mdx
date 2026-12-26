@@ -1,0 +1,124 @@
+---
+title: Toast
+description: A short message that appears at the edge of the screen and goes away by itself.
+primitive: toast
+---
+
+<ComponentPreview name="toast-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/toast
+```
+
+Then add `ToastRegion` once, near the root of your app:
+
+```tsx title="app/layout.tsx"
+import { ToastRegion } from "@/components/ui/toast";
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <ToastRegion />
+      </body>
+    </html>
+  );
+}
+```
+
+## Usage
+
+```tsx
+import { toast } from "@/components/ui/toast";
+
+toast("Event created", { description: "Friday at 10:00 AM" });
+```
+
+Call `toast` from any client code. A toast shows for five seconds; change that with `duration`, or pass `Infinity` to keep it until it's dismissed. Timers pause while the pointer or focus is on the toasts.
+
+## Composition
+
+You don't need the parts for a standard toast. To draw your own, pass `ToastRegion` a function:
+
+```text
+ToastRegion
+└── Toast
+    ├── ToastIcon
+    ├── ToastContent
+    │   ├── ToastTitle
+    │   └── ToastDescription
+    ├── ToastAction
+    └── ToastClose             an X button when it has no children
+```
+
+## Examples
+
+### Types
+
+Each type has its own icon. Errors interrupt a screen reader; the others wait for a pause.
+
+<ComponentPreview name="toast-types" />
+
+### Action and cancel
+
+`action` adds a button, and `cancel` adds a second one that only closes the toast. An action with an `href` is a link.
+
+<ComponentPreview name="toast-action" />
+
+### Promise
+
+`toast.promise` shows a loading toast, then turns it into the result. Each message can be a string, options, or a function of the result.
+
+<ComponentPreview name="toast-promise" />
+
+### Update and dismiss
+
+Give a toast an `id`, or keep the one `toast` returns, to change or close it later. `toast.dismiss()` without an id closes them all.
+
+<ComponentPreview name="toast-update" />
+
+### Position
+
+Set `side` and `align` on `ToastRegion`. `closeButton` adds an X to every toast.
+
+<ComponentPreview name="toast-position" />
+
+### Your own design
+
+Pass a function of the toast to `ToastRegion`. Anything you put in `data` reaches it.
+
+<ComponentPreview name="toast-custom" />
+
+## Accessibility
+
+- Toasts are read out when they appear, without moving focus.
+- The region is a landmark named "Notifications" while it has toasts. Set `aria-label` for another language.
+- Don't rely on a toast for something people must act on: it goes away. If you do need an answer, set `duration: Infinity`.
+- Change the key that reaches the toasts with `shortcut`.
+
+| Key | Does |
+| --- | --- |
+| `F6` | Moves focus to the newest toast, and back again. |
+| `Tab`, `Shift+Tab` | Moves through the toasts and their buttons. |
+| `Escape` | Dismisses the focused toast. |
+
+## API reference
+
+### ToastRegion
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `closeButton` | `boolean` | `false` | Adds an X button to each toast. |
+| `children` | `(toast, item) => ReactNode` | - | Draws each toast yourself. |
+
+### ToastIcon
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"default" \| "success" \| "info" \| "warning" \| "error" \| "loading"` | The toast's | The type whose icon it shows. |
+| `children` | `ReactNode` | - | Your own icon instead. |
+
+For the options of `toast` and the other parts, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/toast#api-reference).

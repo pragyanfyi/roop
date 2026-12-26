@@ -1,0 +1,133 @@
+---
+title: Command
+description: A search field over a list of commands, on the page or as a palette opened with a shortcut.
+primitive: command
+---
+
+<ComponentPreview name="command-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/command
+```
+
+## Usage
+
+```tsx
+import {
+  Command,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandItemText,
+  CommandList,
+} from "@/components/ui/command";
+
+<Command onAction={(value) => console.log(value)}>
+  <CommandInput aria-label="Search commands" placeholder="Search…" />
+  <CommandEmpty />
+  <CommandList>
+    <CommandItem value="calendar">
+      <CommandItemText>Calendar</CommandItemText>
+    </CommandItem>
+  </CommandList>
+</Command>
+```
+
+`onAction` gets the `value` of the command that ran. To handle one command on its own, use its `onSelect`.
+
+## Composition
+
+```text
+CommandDialog                  only for a palette
+├── CommandDialogTrigger
+└── CommandDialogContent
+    └── Command
+        ├── CommandInput
+        ├── CommandStatus
+        ├── CommandEmpty
+        └── CommandList
+            ├── CommandGroup
+            │   ├── CommandGroupLabel
+            │   └── CommandItem
+            │       ├── CommandItemIcon
+            │       ├── CommandItemText
+            │       └── CommandShortcut
+            ├── CommandSeparator
+            └── CommandPage
+```
+
+To pick a value for a form, use [Combobox](/docs/components/combobox) instead.
+
+## Examples
+
+### Palette
+
+Wrap it in `CommandDialog`. The trigger's `shortcut` opens it from anywhere on the page, and running a command closes it.
+
+<ComponentPreview name="command-dialog" />
+
+### Shortcuts and keywords
+
+An item's `shortcut` runs it from anywhere while the list is on the page. `keywords` are extra words the search matches: type "clone" to find Duplicate.
+
+<ComponentPreview name="command-shortcuts" />
+
+### Pages
+
+Give an item a `page` to open the `CommandPage` with that `value`. Backspace in the empty field goes back.
+
+<ComponentPreview name="command-pages" />
+
+### Items as data
+
+Pass `items` instead of writing the parts. An item with its own `items` opens them as a page.
+
+<ComponentPreview name="command-data" />
+
+### Search on a server
+
+Set `filter={false}` to show the results as they come, and `status` while they load.
+
+<ComponentPreview name="command-loading" />
+
+## Accessibility
+
+- Name the field with `aria-label`: a placeholder isn't a name.
+- Focus stays in the field while the arrow keys move the highlight.
+- Set `title` on `CommandDialogContent` to name the palette. It's read out, not shown.
+
+| Key | Does |
+| --- | --- |
+| Typing | Filters the commands and highlights the first match. |
+| `ArrowDown`, `ArrowUp` | Moves the highlight, wrapping at the ends. |
+| `Enter` | Runs the highlighted command. |
+| `Escape` | Clears the search, then goes back a page. In a palette, closes it after that. |
+| `Backspace` | In an empty field, goes back a page. |
+
+## API reference
+
+### CommandDialog
+
+It takes [Dialog](/docs/components/dialog)'s props too.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `closeOnAction` | `boolean` | `true` | Closes the palette once a command has run. |
+
+### CommandDialogTrigger
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `shortcut` | `string` | - | Keys that open the palette, like `"mod+k"`. They show at its end. |
+
+### CommandDialogContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `title` | `string` | `"Command palette"` | Names the palette for screen readers. |
+| `description` | `string` | `"Search for a command to run."` | Describes it for screen readers. |
+| `showCloseButton` | `boolean` | `false` | Shows the X button. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/command#api-reference).

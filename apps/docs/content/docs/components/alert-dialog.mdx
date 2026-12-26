@@ -1,0 +1,128 @@
+---
+title: Alert Dialog
+description: A dialog that interrupts with a question and waits for an answer, like confirming a delete.
+primitive: alert-dialog
+---
+
+<ComponentPreview name="alert-dialog-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/alert-dialog
+```
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
+<AlertDialog>
+  <AlertDialogTrigger>Open</AlertDialogTrigger>
+  <AlertDialogContent>
+    <AlertDialogHeader>
+      <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+      <AlertDialogDescription>What happens if you agree.</AlertDialogDescription>
+    </AlertDialogHeader>
+    <AlertDialogFooter>
+      <AlertDialogCancel>Cancel</AlertDialogCancel>
+      <AlertDialogAction>Continue</AlertDialogAction>
+    </AlertDialogFooter>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+Pressing outside never closes it. Escape does, and counts as Cancel; turn that off with `dismissible={false}`.
+
+## Composition
+
+```text
+AlertDialog
+├── AlertDialogTrigger
+└── AlertDialogContent         includes the backdrop
+    ├── AlertDialogHeader
+    │   ├── AlertDialogMedia   an icon above the title
+    │   ├── AlertDialogTitle
+    │   └── AlertDialogDescription
+    └── AlertDialogFooter
+        ├── AlertDialogCancel
+        └── AlertDialogAction
+```
+
+For a form or anything longer than a question, use [Dialog](/docs/components/dialog).
+
+## Examples
+
+### Destructive
+
+Use the destructive variant on the icon and the action when agreeing deletes something.
+
+<ComponentPreview name="alert-dialog-destructive" />
+
+### Wait before closing
+
+Give `AlertDialogAction` an `action` that returns a Promise. The dialog stays open until it resolves. If it rejects, the dialog stays open and the children function gets the `error`. This one fails the first time.
+
+<ComponentPreview name="alert-dialog-action" />
+
+### Ask from an event handler
+
+`createConfirm` asks a question and gives you the answer: `await` it, and it's `true` when `AlertDialogAction` was pressed. One dialog can serve a whole list.
+
+<ComponentPreview name="alert-dialog-confirm" />
+
+## Accessibility
+
+- Include a title and a description: screen readers read both when the dialog opens.
+- Put `AlertDialogCancel` first. Focus starts on it, so pressing Enter by accident changes nothing.
+- Name the action after what it does, like "Delete", rather than "OK".
+- Focus returns to the trigger when it closes.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | Opens the dialog from the trigger, or presses the focused answer. |
+| `Tab`, `Shift+Tab` | Moves between the answers, staying inside the dialog. |
+| `Escape` | Closes the dialog without agreeing. |
+
+## API reference
+
+### AlertDialogContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `backdrop` | `boolean` | `true` | Shows a backdrop. To customize it, turn this off and render `AlertDialogBackdrop`. |
+
+### AlertDialogMedia
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` | The icon's color and background. |
+
+### AlertDialogTrigger and AlertDialogCancel
+
+Both look like a [Button](/docs/components/button#api-reference) and take its variants and sizes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+### AlertDialogAction
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"default"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+| `value` | `string` | `"confirm"` | Reported as `returnValue`. `createConfirm` resolves `true` for `"confirm"`. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/alert-dialog#api-reference).

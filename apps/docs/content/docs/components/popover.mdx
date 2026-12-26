@@ -1,0 +1,120 @@
+---
+title: Popover
+description: A small panel beside its trigger, for a short form, details or a few actions.
+primitive: popover
+---
+
+<ComponentPreview name="popover-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/popover
+```
+
+## Usage
+
+```tsx
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+
+<Popover>
+  <PopoverTrigger>Open</PopoverTrigger>
+  <PopoverContent>
+    <PopoverHeader>
+      <PopoverTitle>Title</PopoverTitle>
+      <PopoverDescription>Description</PopoverDescription>
+    </PopoverHeader>
+  </PopoverContent>
+</Popover>
+```
+
+The page behind stays usable, and Escape, a press outside or moving focus out closes the popover. It keeps its own open state, or you can control it with `open` and `onOpenChange`.
+
+## Composition
+
+```text
+Popover
+├── PopoverTrigger
+│   └── PopoverShortcut
+└── PopoverContent
+    ├── PopoverArrow
+    ├── PopoverHeader
+    │   ├── PopoverTitle
+    │   └── PopoverDescription
+    └── PopoverClose           an X button when it has no children
+```
+
+For a task that needs all the attention, use [Dialog](/docs/components/dialog). For a short hint, use [Tooltip](/docs/components/tooltip).
+
+## Examples
+
+### Form
+
+Control the popover and close it once the form is saved. An empty name keeps it open and shows the error.
+
+<ComponentPreview name="popover-form" />
+
+### Side and arrow
+
+Set `side` and `align` on `PopoverContent`. With `PopoverArrow`, pass a `sideOffset` of about 10 to make room for it.
+
+<ComponentPreview name="popover-sides" />
+
+### Open on hover
+
+`openOnHover` also opens it when the pointer rests on the trigger. Pressing still works, so keyboard and touch users can open it too.
+
+<ComponentPreview name="popover-hover" />
+
+### Sheet
+
+`presentation="sheet"` slides it up from the bottom of the screen. Use `"auto"` to do that only on small touch screens.
+
+<ComponentPreview name="popover-sheet" />
+
+### One popover, many triggers
+
+For a list, render one popover and connect each row's trigger with a `controller`. The trigger's `payload` tells the popover which row opened it.
+
+<ComponentPreview name="popover-controller" />
+
+## Accessibility
+
+- Always include a `PopoverTitle`: it names the popover. To hide it visually, add `className="sr-only"`.
+- Focus moves to the first control inside when it opens and back to the trigger when it closes. Change either with `initialFocus` and `finalFocus`. Opening on hover doesn't move focus.
+- The X button is named "Close". Set `aria-label` for another language.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | On the trigger, opens or closes the popover. |
+| `Tab`, `Shift+Tab` | Moves through the popover's controls, then out to the page, which closes it. |
+| `Escape` | Closes the popover. |
+
+## API reference
+
+### PopoverTrigger
+
+It looks like a [Button](/docs/components/button#api-reference) and takes its variants and sizes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+### PopoverClose
+
+Without children, it's a ghost X button in the panel's corner.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"sm"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/popover#api-reference).
