@@ -57,6 +57,12 @@ import CarouselDemo from "./carousel-demo";
 import CarouselLoop from "./carousel-loop";
 import CarouselSeveral from "./carousel-several";
 import CarouselVertical from "./carousel-vertical";
+import ChartArea from "./chart-area";
+import ChartCard from "./chart-card";
+import ChartDemo from "./chart-demo";
+import ChartLine from "./chart-line";
+import ChartStacked from "./chart-stacked";
+import ChartTooltip from "./chart-tooltip";
 import CheckboxDemo from "./checkbox-demo";
 import CheckboxField from "./checkbox-field";
 import CheckboxGroup from "./checkbox-group";
@@ -391,6 +397,12 @@ export const demos: Record<string, ComponentType> = {
   "carousel-loop": CarouselLoop,
   "carousel-several": CarouselSeveral,
   "carousel-vertical": CarouselVertical,
+  "chart-area": ChartArea,
+  "chart-card": ChartCard,
+  "chart-demo": ChartDemo,
+  "chart-line": ChartLine,
+  "chart-stacked": ChartStacked,
+  "chart-tooltip": ChartTooltip,
   "checkbox-demo": CheckboxDemo,
   "checkbox-field": CheckboxField,
   "checkbox-group": CheckboxGroup,

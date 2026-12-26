@@ -28,6 +28,8 @@ import {
   CarouselIndicatorGroup,
   CarouselItem,
   CarouselViewport,
+  type ChartConfig,
+  ChartContainer,
   Checkbox,
   CodeBlock,
   CodeBlockContent,
@@ -207,6 +209,7 @@ import {
   WaterfallRowHeader,
 } from "@roop/ui";
 import { type ComponentType, useEffect, useState } from "react";
+import { BarChart, CartesianGrid, Bar as RechartsBar } from "recharts";
 import { landscape } from "./sample-images";
 
 // Each home-page card shows a preview of its component in two states. At rest it's a sketch: plain
@@ -2834,6 +2837,49 @@ const carousel: Preview = {
   },
 };
 
+// Live: a real bar chart, inert, whose bars grow to the next month's values every tick. Recharts
+// animates the change, and skips it with reduced motion.
+const chartMonths = [
+  [42, 68, 54, 80, 61, 73],
+  [58, 49, 76, 64, 85, 70],
+  [71, 62, 47, 90, 66, 52],
+];
+
+const chartConfig = {
+  visitors: { label: "Visitors", color: "var(--chart-2)" },
+} satisfies ChartConfig;
+
+const chart: Preview = {
+  Sketch: () => (
+    <div className="flex h-28 w-56 items-end gap-3 border-b px-2">
+      {["h-10", "h-18", "h-14", "h-22", "h-16", "h-20"].map((height) => (
+        <div key={height} className={cn("w-5 rounded-t-sm bg-muted-foreground/40", height)} />
+      ))}
+    </div>
+  ),
+  Live: ({ active }) => {
+    const values = chartMonths[useTick(active, 1200) % chartMonths.length] ?? [];
+    return (
+      <Inert>
+        <ChartContainer config={chartConfig} className="h-28 w-56">
+          <BarChart
+            data={values.map((visitors) => ({ visitors }))}
+            margin={{ top: 0, left: 0, right: 0, bottom: 0 }}
+          >
+            <CartesianGrid vertical={false} />
+            <RechartsBar
+              dataKey="visitors"
+              fill="var(--color-visitors)"
+              radius={[4, 4, 0, 0]}
+              maxBarSize={20}
+            />
+          </BarChart>
+        </ChartContainer>
+      </Inert>
+    );
+  },
+};
+
 // Live: a real CodeBlock whose code streams in and starts over, highlighted as it arrives.
 const codeBlockLines = [
   'import { Button } from "@/ui";',
@@ -3182,6 +3228,7 @@ export const previews = {
   avatar,
   badge,
   carousel,
+  chart,
   "code-block": codeBlock,
   table,
   timeline,

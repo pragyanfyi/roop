@@ -11,6 +11,7 @@ import { ButtonGroupDemo } from "./demos/button-group";
 import { CalendarDemo } from "./demos/calendar";
 import { CardDemo } from "./demos/card";
 import { CarouselDemo } from "./demos/carousel";
+import { ChartDemo } from "./demos/chart";
 import { CheckboxDemo } from "./demos/checkbox";
 import { ChoiceCardDemo } from "./demos/choice-card";
 import { CodeBlockDemo } from "./demos/code-block";
@@ -199,6 +200,7 @@ const entries: { title: string; pages: Entry[] }[] = [
       { slug: "avatar", Demo: AvatarDemo },
       { slug: "badge", Demo: BadgeDemo },
       { slug: "carousel", Demo: CarouselDemo },
+      { slug: "chart", Demo: ChartDemo },
       { slug: "code-block", Demo: CodeBlockDemo },
       { slug: "table", Demo: TableDemo },
       { slug: "timeline", Demo: TimelineDemo },

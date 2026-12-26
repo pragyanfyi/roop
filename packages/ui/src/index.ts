@@ -209,6 +209,21 @@ export {
   createCarouselController,
 } from "./components/carousel";
 export {
+  type ChartConfig,
+  ChartContainer,
+  type ChartContainerProps,
+  type ChartIndicator,
+  ChartLegend,
+  ChartLegendContent,
+  type ChartLegendContentProps,
+  type ChartLegendProps,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartTooltipContentProps,
+  type ChartTooltipProps,
+  useChart,
+} from "./components/chart";
+export {
   Checkbox,
   CheckboxGroup,
   type CheckboxGroupProps,
