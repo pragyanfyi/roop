@@ -112,6 +112,14 @@ describe("CodeBlockCopyButton", () => {
     expect(button).not.toHaveAttribute("data-copied");
   });
 
+  it("announces a copy in another language", async () => {
+    const user = userEvent.setup();
+    render(<CodeBlockCopyButton value="x" aria-label="Copier le code" copiedLabel="Copié" />);
+    await user.click(screen.getByRole("button", { name: "Copier le code" }));
+    expect(await screen.findByText("Copié")).toHaveAttribute("aria-live", "polite");
+    expect(screen.queryByText("Copied")).toBeNull();
+  });
+
   it("doesn't claim success when the browser refuses", async () => {
     const user = userEvent.setup();
     const write = vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("no"));
