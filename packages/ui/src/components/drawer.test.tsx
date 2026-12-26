@@ -6,7 +6,6 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   createDrawerController,
   Drawer,
-  DrawerBackdrop,
   DrawerBody,
   DrawerClose,
   DrawerContent,
@@ -46,7 +45,6 @@ function Sheet({ children, ...props }: DrawerProps) {
   return (
     <Drawer {...props}>
       <DrawerTrigger>Edit profile</DrawerTrigger>
-      <DrawerBackdrop data-testid="backdrop" />
       <DrawerContent>
         <DrawerGrip data-testid="grip" />
         <DrawerHeader>
@@ -105,8 +103,29 @@ describe("Drawer", () => {
     const dialog = await open();
     expect(dialog).toHaveClass("bg-popover", "text-popover-foreground", "shadow-edge-lg");
     expect(dialog).toHaveAttribute("data-side", "bottom");
-    expect(screen.getByTestId("backdrop")).toHaveClass("bg-foreground/20", "dark:bg-background/70");
+    const backdrops = document.querySelectorAll("[data-slot=drawer-backdrop]");
+    expect(backdrops).toHaveLength(1);
+    expect(backdrops[0]).toHaveClass("bg-foreground/20", "dark:bg-background/70");
     expect(screen.getByTestId("grip")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it.each([false, "trap-focus"] as const)("has no backdrop with modal={%s}", async (modal) => {
+    render(<Sheet modal={modal} />);
+    await open();
+    expect(document.querySelector("[data-slot=drawer-backdrop]")).toBeNull();
+  });
+
+  it("leaves the backdrop out with backdrop={false}", async () => {
+    render(
+      <Drawer defaultOpen>
+        <DrawerContent backdrop={false}>
+          <DrawerTitle>Plain</DrawerTitle>
+        </DrawerContent>
+      </Drawer>,
+    );
+    await act(settle);
+    expect(screen.getByRole("dialog", { name: "Plain" })).toBeInTheDocument();
+    expect(document.querySelector("[data-slot=drawer-backdrop]")).toBeNull();
   });
 
   it.each(["top", "left", "right"] as const)("comes from the %s", async (side) => {

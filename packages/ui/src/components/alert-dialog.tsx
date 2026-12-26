@@ -62,13 +62,13 @@ type AlertDialogBackdropProps = Omit<
   className?: string;
 };
 
-// The dim behind the dialog, a blurred wash of the background. Pressing it does nothing.
+// Dims the page behind the dialog, the same as Dialog and Drawer. Pressing it does nothing.
 // AlertDialogContent renders one for you; render this yourself only with `backdrop={false}` on it.
 function AlertDialogBackdrop({ className, ...props }: AlertDialogBackdropProps) {
   return (
     <AlertDialogBackdropPrimitive
       className={cn(
-        "fixed inset-0 z-50 bg-background/80 backdrop-blur-xs",
+        "fixed inset-0 z-50 bg-foreground/20 dark:bg-background/70",
         "transition duration-(--duration-normal) ease-out",
         "data-starting-style:opacity-0 data-ending-style:opacity-0",
         className,

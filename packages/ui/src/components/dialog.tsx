@@ -70,17 +70,17 @@ type DialogBackdropProps = Omit<
   className?: string;
 };
 
-// The veil behind the dialog: it fades the page with the background color and blurs it, so it
-// reads in light and dark. DialogContent renders one for you; render it yourself only with
+// Dims the page behind the dialog, the same as Drawer's: the foreground color, faint, in light mode,
+// and the background color, dense, in dark mode, so the page recedes either way. DialogContent renders one for you; render it yourself only with
 // `backdrop={false}` on the content. A nested dialog's backdrop stays clear, so layers don't stack.
 function DialogBackdrop({ className, ...props }: DialogBackdropProps) {
   return (
     <DialogBackdropPrimitive
       className={cn(
-        "fixed inset-0 z-50 bg-background/80 backdrop-blur-sm",
+        "fixed inset-0 z-50 bg-foreground/20 dark:bg-background/70",
         "transition duration-(--duration-normal) ease-out",
         "data-starting-style:opacity-0 data-ending-style:opacity-0",
-        "data-nested:bg-transparent data-nested:backdrop-blur-none",
+        "data-nested:bg-transparent dark:data-nested:bg-transparent",
         className,
       )}
       {...props}
