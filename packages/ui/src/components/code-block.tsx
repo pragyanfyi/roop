@@ -3,6 +3,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
 import { Button, type ButtonProps } from "#/components/button";
+import { useCopyToClipboard } from "#/hooks/use-copy-to-clipboard";
 import { cn } from "#/lib/utils";
 
 // Code, terminal output or a diff, with an optional header, line numbers and a copy button. It
@@ -126,22 +127,7 @@ function CodeBlockCopyButton({
   onClick,
   ...props
 }: CodeBlockCopyButtonProps) {
-  const [copied, setCopied] = React.useState(false);
-  const timeout = React.useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  React.useEffect(() => () => clearTimeout(timeout.current), []);
-
-  async function copy() {
-    try {
-      // The clipboard is missing outside HTTPS, and the browser can refuse the write.
-      await navigator.clipboard.writeText(value);
-    } catch {
-      return;
-    }
-    setCopied(true);
-    clearTimeout(timeout.current);
-    timeout.current = setTimeout(() => setCopied(false), 2000);
-  }
+  const { copied, copy } = useCopyToClipboard();
 
   return (
     <>
@@ -157,7 +143,7 @@ function CodeBlockCopyButton({
         )}
         onClick={(event, details) => {
           onClick?.(event, details);
-          if (!event.defaultPrevented) copy();
+          if (!event.defaultPrevented) copy(value);
         }}
         {...props}
       >

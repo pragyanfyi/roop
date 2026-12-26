@@ -1,0 +1,54 @@
+---
+title: useMediaQuery
+description: Tells a component whether a CSS media query matches.
+---
+
+<ComponentPreview name="use-media-query-demo" />
+
+Make the window narrow and open it again: the dialog becomes a drawer.
+
+## Installation
+
+```bash
+npx shadcn add @roop/use-media-query
+```
+
+## Usage
+
+```tsx
+import { useMediaQuery } from "@/hooks/use-media-query";
+
+const isDesktop = useMediaQuery("(min-width: 48rem)");
+```
+
+It takes any media query and renders again when the answer changes.
+
+### When to use it
+
+Use it to render a different component, like a [Dialog](/docs/components/dialog) on a wide screen and a [Drawer](/docs/components/drawer) on a narrow one. To hide, show or lay something out differently, use Tailwind's breakpoints instead, like `hidden md:block`. On a server-rendered page they're right from the first paint, and this hook isn't.
+
+### Tailwind's breakpoints
+
+These are Tailwind's defaults. If your theme changes them, use your own widths.
+
+| Breakpoint | Query |
+| --- | --- |
+| `sm` | `(min-width: 40rem)` |
+| `md` | `(min-width: 48rem)` |
+| `lg` | `(min-width: 64rem)` |
+| `xl` | `(min-width: 80rem)` |
+| `2xl` | `(min-width: 96rem)` |
+
+### Server rendering
+
+The server can't know the screen, so the hook returns `false` there and while the page hydrates, then the real answer right after. Write the query so that `false` is a good first render.
+
+## API reference
+
+### useMediaQuery
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` | `string` | | A CSS media query, with its parentheses. |
+
+It returns a `boolean`: whether the query matches.
