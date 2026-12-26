@@ -1,0 +1,117 @@
+---
+title: Autocomplete
+description: A text field that suggests ways to finish what's typed.
+primitive: autocomplete
+---
+
+<ComponentPreview name="autocomplete-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/autocomplete
+```
+
+## Usage
+
+```tsx
+import {
+  Autocomplete,
+  AutocompleteContent,
+  AutocompleteInput,
+} from "@/components/ui/autocomplete";
+import { Field, FieldLabel } from "@/components/ui/field";
+
+<Field>
+  <FieldLabel>Fruit</FieldLabel>
+  <Autocomplete items={["Apple", "Banana", "Cherry"]}>
+    <AutocompleteInput />
+    <AutocompleteContent />
+  </Autocomplete>
+</Field>
+```
+
+The value is the text itself, so anything typed is allowed. If people must pick from the list, use a [Combobox](/docs/components/combobox).
+
+## Composition
+
+`AutocompleteContent` renders the `items` for you. Write out the parts to change them:
+
+```text
+Autocomplete
+├── AutocompleteInputGroup      holds icons and buttons beside the input
+│   ├── AutocompleteInput
+│   ├── AutocompleteClear       shows only while there's text
+│   └── AutocompleteTrigger
+└── AutocompleteContent
+    ├── AutocompleteStatus      loading and result counts
+    ├── AutocompleteEmpty       shows when nothing matches
+    └── AutocompleteList
+        ├── AutocompleteItem
+        │   ├── AutocompleteItemIcon
+        │   └── AutocompleteItemText
+        ├── AutocompleteSeparator
+        └── AutocompleteGroup
+            ├── AutocompleteGroupLabel
+            └── AutocompleteItem
+```
+
+## Examples
+
+### Clear and open buttons
+
+Put the input in an `AutocompleteInputGroup` with the buttons. Type something that isn't in the list to see the empty message.
+
+<ComponentPreview name="autocomplete-buttons" />
+
+### Groups
+
+Give a group a `type`, `label` and `items`. `keywords` finds an item by words that aren't in its label, and `openOnFocus` opens the list before anything is typed.
+
+<ComponentPreview name="autocomplete-groups" />
+
+### Complete inline
+
+`inlineComplete` fills in the rest of the first match as you type. Press `→` to accept it, or keep typing.
+
+<ComponentPreview name="autocomplete-inline" />
+
+### Search
+
+`emptyItems` shows other suggestions, such as recent searches, while the field is empty. With `submitOnSelect`, picking one searches right away.
+
+<ComponentPreview name="autocomplete-search" />
+
+### Load from a server
+
+Set `filter={false}` when your server does the matching, and pass the results as `items`. `status="loading"` tells screen readers to wait.
+
+<ComponentPreview name="autocomplete-async" />
+
+## Accessibility
+
+- Name the input with a `FieldLabel`, or an `aria-label` on `AutocompleteInput`.
+- `AutocompleteTrigger` is named "Show suggestions" and `AutocompleteClear` is named "Clear". Pass an `aria-label` for another language.
+- Focus stays in the input while the arrow keys move through the list.
+
+| Key | Does |
+| --- | --- |
+| Letters | Filters the suggestions and opens them. |
+| `↓` `↑` | Opens the suggestions, then moves through them. |
+| `Enter` | Fills in the highlighted suggestion. With none highlighted, submits the text. |
+| `→` | Accepts an inline completion. |
+| `Escape` | Closes the suggestions and keeps the text. |
+
+## API reference
+
+### AutocompleteInputGroup
+
+The box around the input and its buttons. The suggestions open at its width. It takes a `<div>`'s props.
+
+### AutocompleteContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `4` | The gap between the field and the suggestions, in pixels. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/autocomplete#api-reference).

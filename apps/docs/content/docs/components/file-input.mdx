@@ -1,0 +1,133 @@
+---
+title: File Input
+description: Takes files from the file picker, a drop or a paste, and lists them.
+primitive: file-input
+---
+
+<ComponentPreview name="file-input-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/file-input
+```
+
+## Usage
+
+```tsx
+import {
+  FileInput,
+  FileInputDropzone,
+  FileInputList,
+  FileInputTrigger,
+} from "@/components/ui/file-input";
+
+<FileInput multiple>
+  <FileInputDropzone>
+    <p>Drop files here, or choose them</p>
+    <FileInputTrigger>Choose files</FileInputTrigger>
+  </FileInputDropzone>
+  <FileInputList aria-label="Files" />
+</FileInput>
+```
+
+The value is an array of `File` objects, even for one file. With a `name`, the files are sent with the form. Uploading them yourself starts in `onValueChange`.
+
+## Composition
+
+```text
+FileInput
+├── FileInputDropzone           takes drops and pastes
+│   ├── FileInputDropzoneIcon
+│   └── FileInputTrigger        opens the file picker
+├── FileInputValue              the file's name, beside a button
+└── FileInputList
+    └── FileInputItem           one for each file
+        ├── FileInputItemPreview
+        ├── FileInputItemContent
+        │   ├── FileInputItemName
+        │   └── FileInputItemSize
+        └── FileInputItemRemove
+```
+
+`FileInputList` and `FileInputItem` render the parts below them for you. Only `FileInputTrigger` is always needed.
+
+## Examples
+
+### Button
+
+Use `FileInputValue` for one file, like the browser's own file input.
+
+<ComponentPreview name="file-input-button" />
+
+### Limits
+
+Set `accept`, `maxFiles` and `maxSize`. Files that don't fit are left out, and `onReject` tells you why. `validate` adds rules of your own.
+
+<ComponentPreview name="file-input-limits" />
+
+These checks are for convenience. Check files again on your server.
+
+### Image grid
+
+`variant="grid"` shows image previews as tiles.
+
+<ComponentPreview name="file-input-grid" />
+
+### Message attachments
+
+`variant="composer"` makes the drop zone the message box, and `variant="inline"` lists the files as small chips. Files pasted into the message are attached.
+
+<ComponentPreview name="file-input-composer" />
+
+### Required
+
+`required` blocks the form until there's a file. Submit the form to see the error.
+
+<ComponentPreview name="file-input-required" />
+
+## Accessibility
+
+- Always include a `FileInputTrigger`. A drop zone alone can't be used with a keyboard.
+- Give `FileInputList` an `aria-label`. Each remove button is named after its file.
+- Screen readers hear when files are added, rejected or removed. Show the reasons for a rejection on the page too.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | On the trigger, opens the file picker. |
+| `Tab` | Moves into or out of the list. The list is one stop. |
+| `←` `→` `↑` `↓` | Moves between files. |
+| `Home`, `End` | Moves to the first or last file. |
+| `Backspace`, `Delete` | Removes the focused file. |
+
+## API reference
+
+### FileInputTrigger
+
+It takes the `variant` and `size` of a [Button](/docs/components/button), with `"outline"` and `"md"` by default.
+
+### FileInputDropzone
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "composer"` | `"default"` | A dashed box, or a solid one that holds a `Textarea`. |
+| `size` | `"sm" \| "md"` | `"md"` | The padding of a `default` zone. |
+
+### FileInputDropzoneIcon
+
+A round tile that shows an upload arrow, or the icon you put in it. It takes a `<div>`'s props.
+
+### FileInputValue
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `ReactNode` | `"No file chosen"` | Shown while there are no files. |
+| `children` | `(files) => ReactNode` | | What to show for the files. By default, one file's name, or how many there are. |
+
+### FileInputList
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"list" \| "grid" \| "inline"` | `"list"` | Rows, square tiles or small chips. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/file-input#api-reference).

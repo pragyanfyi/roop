@@ -1,0 +1,96 @@
+---
+title: Token Input
+description: A text field that holds people, files and other tokens in the text.
+primitive: token-input
+---
+
+<ComponentPreview name="token-input-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/token-input
+```
+
+## Usage
+
+```tsx
+import { TokenInput, TokenInputEditor } from "@/components/ui/token-input";
+
+<TokenInput
+  defaultValue={["Ask ", { type: "person", value: "ada", label: "Ada Lovelace" }]}
+>
+  <TokenInputEditor aria-label="Message" />
+</TokenInput>
+```
+
+The value is an array of strings and tokens. A token has a `type`, a `value` for your code and a `label` for people. `toText` and `toLabel` turn the value into a string.
+
+To suggest tokens while people type, put a [Trigger Menu](/docs/components/trigger-menu) beside the editor. For text without tokens, use a [Textarea](/docs/components/textarea).
+
+## Composition
+
+```text
+TokenInput
+├── TokenInputEditor            the field
+└── TriggerMenu                 suggests tokens, if you want them
+```
+
+`renderToken` draws each token:
+
+```text
+TokenInputToken
+└── TokenInputTokenRemove       removes it with a click
+```
+
+## Examples
+
+### Custom tokens
+
+Return a `TokenInputToken` from `renderToken` to add an icon or a remove button. By default, a token shows its label.
+
+<ComponentPreview name="token-input-render" />
+
+### Prompt
+
+A controller inserts tokens from outside the field. Give `insert` a promise as `resolve`, and the token shows it's loading until the promise settles.
+
+<ComponentPreview name="token-input-prompt" />
+
+### Deleting tokens
+
+`tokenDeletion` sets what `Backspace` does to a token.
+
+<ComponentPreview name="token-input-deletion" />
+
+### In a form
+
+With a `name`, the field submits its text with each token written out. Pass a `codec` to change how tokens are written.
+
+<ComponentPreview name="token-input-form" />
+
+## Accessibility
+
+- Name the editor with a `FieldLabel`, or an `aria-label` on `TokenInputEditor`.
+- A token is read as its label and its `type`, like "Ada Lovelace person", so use a word people know for the `type`.
+- `TokenInputTokenRemove` is for the mouse only. The keyboard uses `Backspace`.
+
+| Key | Does |
+| --- | --- |
+| `Backspace`, `Delete` | Removes the token before or after the cursor. |
+| `←` `→` | Moves past a token in one press. |
+| `Enter` | Submits. With `submitShortcut="mod+enter"`, starts a new line. |
+| `Shift+Enter` | Starts a new line. |
+| `⌘+Enter`, `Ctrl+Enter` | Submits, with `submitShortcut="mod+enter"`. |
+| `⌘+Z`, `Ctrl+Z` | Undoes the last change. |
+| `Shift+⌘+Z`, `Ctrl+Y` | Redoes it. |
+
+## API reference
+
+### TokenInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `renderToken` | `(token) => ReactNode` | | Draws each token. By default, it's a `TokenInputToken` with the label. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/token-input#api-reference).

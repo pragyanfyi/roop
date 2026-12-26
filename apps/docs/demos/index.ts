@@ -3,7 +3,17 @@ import AlertDialogAction from "./alert-dialog-action";
 import AlertDialogConfirm from "./alert-dialog-confirm";
 import AlertDialogDemo from "./alert-dialog-demo";
 import AlertDialogDestructive from "./alert-dialog-destructive";
+import AutocompleteAsync from "./autocomplete-async";
+import AutocompleteButtons from "./autocomplete-buttons";
+import AutocompleteDemo from "./autocomplete-demo";
+import AutocompleteGroups from "./autocomplete-groups";
+import AutocompleteInline from "./autocomplete-inline";
+import AutocompleteSearch from "./autocomplete-search";
 import ButtonDemo from "./button-demo";
+import ButtonGroupDemo from "./button-group-demo";
+import ButtonGroupInput from "./button-group-input";
+import ButtonGroupSplit from "./button-group-split";
+import ButtonGroupVertical from "./button-group-vertical";
 import ButtonIcon from "./button-icon";
 import ButtonLink from "./button-link";
 import ButtonPending from "./button-pending";
@@ -61,6 +71,12 @@ import FieldHorizontal from "./field-horizontal";
 import FieldServerError from "./field-server-error";
 import FieldSet from "./field-set";
 import FieldValidation from "./field-validation";
+import FileInputButton from "./file-input-button";
+import FileInputComposer from "./file-input-composer";
+import FileInputDemo from "./file-input-demo";
+import FileInputGrid from "./file-input-grid";
+import FileInputLimits from "./file-input-limits";
+import FileInputRequired from "./file-input-required";
 import InputClear from "./input-clear";
 import InputDemo from "./input-demo";
 import InputField from "./input-field";
@@ -144,11 +160,26 @@ import ToastPosition from "./toast-position";
 import ToastPromise from "./toast-promise";
 import ToastTypes from "./toast-types";
 import ToastUpdate from "./toast-update";
+import ToggleDemo from "./toggle-demo";
+import ToggleGroup from "./toggle-group";
+import ToggleGroupSingle from "./toggle-group-single";
+import ToggleSizes from "./toggle-sizes";
+import ToggleVariants from "./toggle-variants";
+import TokenInputDeletion from "./token-input-deletion";
+import TokenInputDemo from "./token-input-demo";
+import TokenInputForm from "./token-input-form";
+import TokenInputPrompt from "./token-input-prompt";
+import TokenInputRender from "./token-input-render";
 import TooltipDemo from "./tooltip-demo";
 import TooltipDisabled from "./tooltip-disabled";
 import TooltipIcons from "./tooltip-icons";
 import TooltipSides from "./tooltip-sides";
 import TooltipToggleable from "./tooltip-toggleable";
+import TriggerMenuArguments from "./trigger-menu-arguments";
+import TriggerMenuDemo from "./trigger-menu-demo";
+import TriggerMenuIcons from "./trigger-menu-icons";
+import TriggerMenuLoading from "./trigger-menu-loading";
+import TriggerMenuTriggers from "./trigger-menu-triggers";
 
 // Every demo a `<ComponentPreview name="…" />` can show, keyed by its file name in this folder.
 export const demos: Record<string, ComponentType> = {
@@ -156,7 +187,17 @@ export const demos: Record<string, ComponentType> = {
   "alert-dialog-confirm": AlertDialogConfirm,
   "alert-dialog-demo": AlertDialogDemo,
   "alert-dialog-destructive": AlertDialogDestructive,
+  "autocomplete-async": AutocompleteAsync,
+  "autocomplete-buttons": AutocompleteButtons,
+  "autocomplete-demo": AutocompleteDemo,
+  "autocomplete-groups": AutocompleteGroups,
+  "autocomplete-inline": AutocompleteInline,
+  "autocomplete-search": AutocompleteSearch,
   "button-demo": ButtonDemo,
+  "button-group-demo": ButtonGroupDemo,
+  "button-group-input": ButtonGroupInput,
+  "button-group-split": ButtonGroupSplit,
+  "button-group-vertical": ButtonGroupVertical,
   "button-icon": ButtonIcon,
   "button-link": ButtonLink,
   "button-pending": ButtonPending,
@@ -214,6 +255,12 @@ export const demos: Record<string, ComponentType> = {
   "field-server-error": FieldServerError,
   "field-set": FieldSet,
   "field-validation": FieldValidation,
+  "file-input-button": FileInputButton,
+  "file-input-composer": FileInputComposer,
+  "file-input-demo": FileInputDemo,
+  "file-input-grid": FileInputGrid,
+  "file-input-limits": FileInputLimits,
+  "file-input-required": FileInputRequired,
   "input-clear": InputClear,
   "input-demo": InputDemo,
   "input-field": InputField,
@@ -297,9 +344,24 @@ export const demos: Record<string, ComponentType> = {
   "toast-promise": ToastPromise,
   "toast-types": ToastTypes,
   "toast-update": ToastUpdate,
+  "toggle-demo": ToggleDemo,
+  "toggle-group": ToggleGroup,
+  "toggle-group-single": ToggleGroupSingle,
+  "toggle-sizes": ToggleSizes,
+  "toggle-variants": ToggleVariants,
+  "token-input-deletion": TokenInputDeletion,
+  "token-input-demo": TokenInputDemo,
+  "token-input-form": TokenInputForm,
+  "token-input-prompt": TokenInputPrompt,
+  "token-input-render": TokenInputRender,
   "tooltip-demo": TooltipDemo,
   "tooltip-disabled": TooltipDisabled,
   "tooltip-icons": TooltipIcons,
   "tooltip-sides": TooltipSides,
   "tooltip-toggleable": TooltipToggleable,
+  "trigger-menu-arguments": TriggerMenuArguments,
+  "trigger-menu-demo": TriggerMenuDemo,
+  "trigger-menu-icons": TriggerMenuIcons,
+  "trigger-menu-loading": TriggerMenuLoading,
+  "trigger-menu-triggers": TriggerMenuTriggers,
 };
