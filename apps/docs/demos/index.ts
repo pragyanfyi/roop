@@ -130,6 +130,10 @@ import FileInputDemo from "./file-input-demo";
 import FileInputGrid from "./file-input-grid";
 import FileInputLimits from "./file-input-limits";
 import FileInputRequired from "./file-input-required";
+import HoverCardController from "./hover-card-controller";
+import HoverCardDelay from "./hover-card-delay";
+import HoverCardDemo from "./hover-card-demo";
+import HoverCardSides from "./hover-card-sides";
 import ImageCropperAspectRatio from "./image-cropper-aspect-ratio";
 import ImageCropperAvatar from "./image-cropper-avatar";
 import ImageCropperDemo from "./image-cropper-demo";
@@ -146,12 +150,28 @@ import KbdSequence from "./kbd-sequence";
 import LabelDemo from "./label-demo";
 import LabelDisabled from "./label-disabled";
 import LabelWrapping from "./label-wrapping";
+import ListboxDemo from "./listbox-demo";
+import ListboxDescriptions from "./listbox-descriptions";
+import ListboxGroups from "./listbox-groups";
+import ListboxHorizontal from "./listbox-horizontal";
+import ListboxMultiple from "./listbox-multiple";
+import MenuCheckboxRadio from "./menu-checkbox-radio";
+import MenuContext from "./menu-context";
+import MenuData from "./menu-data";
+import MenuDemo from "./menu-demo";
+import MenuSubmenu from "./menu-submenu";
+import MenubarDemo from "./menubar-demo";
+import MenubarVertical from "./menubar-vertical";
 import MeterBattery from "./meter-battery";
 import MeterDemo from "./meter-demo";
 import MeterLabel from "./meter-label";
 import MeterSizes from "./meter-sizes";
 import MeterStatus from "./meter-status";
 import MeterValueLabel from "./meter-value-label";
+import NavigationMenuClick from "./navigation-menu-click";
+import NavigationMenuDemo from "./navigation-menu-demo";
+import NavigationMenuIcons from "./navigation-menu-icons";
+import NavigationMenuVertical from "./navigation-menu-vertical";
 import NumberInputBounds from "./number-input-bounds";
 import NumberInputDemo from "./number-input-demo";
 import NumberInputEnd from "./number-input-end";
@@ -162,6 +182,10 @@ import OtpInputComplete from "./otp-input-complete";
 import OtpInputDemo from "./otp-input-demo";
 import OtpInputLength from "./otp-input-length";
 import OtpInputLetters from "./otp-input-letters";
+import PaginationDemo from "./pagination-demo";
+import PaginationIcons from "./pagination-icons";
+import PaginationResults from "./pagination-results";
+import PaginationSiblings from "./pagination-siblings";
 import PasswordInputDemo from "./password-input-demo";
 import PasswordInputInvalid from "./password-input-invalid";
 import PasswordInputNew from "./password-input-new";
@@ -225,6 +249,10 @@ import SpinnerDemo from "./spinner-demo";
 import SpinnerInput from "./spinner-input";
 import SpinnerSizes from "./spinner-sizes";
 import SpinnerText from "./spinner-text";
+import StepperDemo from "./stepper-demo";
+import StepperNonLinear from "./stepper-non-linear";
+import StepperValidation from "./stepper-validation";
+import StepperVertical from "./stepper-vertical";
 import SwitchDemo from "./switch-demo";
 import SwitchDisabled from "./switch-disabled";
 import SwitchField from "./switch-field";
@@ -279,6 +307,11 @@ import TooltipDisabled from "./tooltip-disabled";
 import TooltipIcons from "./tooltip-icons";
 import TooltipSides from "./tooltip-sides";
 import TooltipToggleable from "./tooltip-toggleable";
+import TreeCheckable from "./tree-checkable";
+import TreeDemo from "./tree-demo";
+import TreeIcons from "./tree-icons";
+import TreeLazy from "./tree-lazy";
+import TreeLinks from "./tree-links";
 import TriggerMenuArguments from "./trigger-menu-arguments";
 import TriggerMenuDemo from "./trigger-menu-demo";
 import TriggerMenuIcons from "./trigger-menu-icons";
@@ -422,6 +455,10 @@ export const demos: Record<string, ComponentType> = {
   "file-input-grid": FileInputGrid,
   "file-input-limits": FileInputLimits,
   "file-input-required": FileInputRequired,
+  "hover-card-controller": HoverCardController,
+  "hover-card-delay": HoverCardDelay,
+  "hover-card-demo": HoverCardDemo,
+  "hover-card-sides": HoverCardSides,
   "image-cropper-aspect-ratio": ImageCropperAspectRatio,
   "image-cropper-avatar": ImageCropperAvatar,
   "image-cropper-demo": ImageCropperDemo,
@@ -438,12 +475,28 @@ export const demos: Record<string, ComponentType> = {
   "label-demo": LabelDemo,
   "label-disabled": LabelDisabled,
   "label-wrapping": LabelWrapping,
+  "listbox-demo": ListboxDemo,
+  "listbox-descriptions": ListboxDescriptions,
+  "listbox-groups": ListboxGroups,
+  "listbox-horizontal": ListboxHorizontal,
+  "listbox-multiple": ListboxMultiple,
+  "menu-checkbox-radio": MenuCheckboxRadio,
+  "menu-context": MenuContext,
+  "menu-data": MenuData,
+  "menu-demo": MenuDemo,
+  "menu-submenu": MenuSubmenu,
+  "menubar-demo": MenubarDemo,
+  "menubar-vertical": MenubarVertical,
   "meter-battery": MeterBattery,
   "meter-demo": MeterDemo,
   "meter-label": MeterLabel,
   "meter-sizes": MeterSizes,
   "meter-status": MeterStatus,
   "meter-value-label": MeterValueLabel,
+  "navigation-menu-click": NavigationMenuClick,
+  "navigation-menu-demo": NavigationMenuDemo,
+  "navigation-menu-icons": NavigationMenuIcons,
+  "navigation-menu-vertical": NavigationMenuVertical,
   "number-input-bounds": NumberInputBounds,
   "number-input-demo": NumberInputDemo,
   "number-input-end": NumberInputEnd,
@@ -454,6 +507,10 @@ export const demos: Record<string, ComponentType> = {
   "otp-input-demo": OtpInputDemo,
   "otp-input-length": OtpInputLength,
   "otp-input-letters": OtpInputLetters,
+  "pagination-demo": PaginationDemo,
+  "pagination-icons": PaginationIcons,
+  "pagination-results": PaginationResults,
+  "pagination-siblings": PaginationSiblings,
   "password-input-demo": PasswordInputDemo,
   "password-input-invalid": PasswordInputInvalid,
   "password-input-new": PasswordInputNew,
@@ -517,6 +574,10 @@ export const demos: Record<string, ComponentType> = {
   "spinner-input": SpinnerInput,
   "spinner-sizes": SpinnerSizes,
   "spinner-text": SpinnerText,
+  "stepper-demo": StepperDemo,
+  "stepper-non-linear": StepperNonLinear,
+  "stepper-validation": StepperValidation,
+  "stepper-vertical": StepperVertical,
   "switch-demo": SwitchDemo,
   "switch-disabled": SwitchDisabled,
   "switch-field": SwitchField,
@@ -571,6 +632,11 @@ export const demos: Record<string, ComponentType> = {
   "tooltip-icons": TooltipIcons,
   "tooltip-sides": TooltipSides,
   "tooltip-toggleable": TooltipToggleable,
+  "tree-checkable": TreeCheckable,
+  "tree-demo": TreeDemo,
+  "tree-icons": TreeIcons,
+  "tree-lazy": TreeLazy,
+  "tree-links": TreeLinks,
   "trigger-menu-arguments": TriggerMenuArguments,
   "trigger-menu-demo": TriggerMenuDemo,
   "trigger-menu-icons": TriggerMenuIcons,

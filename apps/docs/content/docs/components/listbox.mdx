@@ -1,0 +1,91 @@
+---
+title: Listbox
+description: A list that's always open, to pick one option or several.
+primitive: listbox
+---
+
+<ComponentPreview name="listbox-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/listbox
+```
+
+## Usage
+
+```tsx
+import { Listbox, ListboxItem } from "@/components/ui/listbox";
+
+<Listbox aria-label="Theme" defaultValue="system">
+  <ListboxItem value="light">Light</ListboxItem>
+  <ListboxItem value="dark">Dark</ListboxItem>
+  <ListboxItem value="system">System</ListboxItem>
+</Listbox>
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. A selected option shows a check at its end. The list grows to a height of 18rem and then scrolls; pass another `max-h-*` to change that.
+
+To keep the options in a popup, use a [Select](/docs/components/select). For a few options with longer labels, a [Radio Group](/docs/components/radio-group) may read better.
+
+## Composition
+
+```text
+Listbox
+├── ListboxItem
+│   ├── ListboxItemIcon
+│   └── ListboxItemContent
+│       └── ListboxItemDescription
+├── ListboxSeparator
+└── ListboxGroup
+    ├── ListboxGroupLabel
+    └── ListboxItem
+```
+
+Keep anything that isn't an option, like an empty message, outside the list.
+
+## Examples
+
+### Groups
+
+Pass `items` and leave out the parts. An item is a string, a `{ value, label }` object, a group or a separator. `disabled` on an item keeps it in the list but out of reach.
+
+<ComponentPreview name="listbox-groups" />
+
+### Multiple
+
+With `multiple`, the value is an array. Enter, Space or a click adds or removes the highlighted option.
+
+<ComponentPreview name="listbox-multiple" />
+
+### Icons and descriptions
+
+`ListboxItemIcon` puts an icon before the text, and `ListboxItemDescription` a second, muted line under it. When an option holds more than plain text, set its `label` so typing can find it.
+
+<ComponentPreview name="listbox-descriptions" />
+
+### Horizontal
+
+With `orientation="horizontal"`, the options run along a row and wrap, and `←` and `→` move between them. Add `grid grid-cols-*` to line them up in columns.
+
+<ComponentPreview name="listbox-horizontal" />
+
+## Accessibility
+
+- Name the list with a `FieldLabel`, or an `aria-label` when there's no visible label. Inside a `Field`, it also takes the field's description, invalid and disabled state.
+- The list is one tab stop. The highlight marks the option the keys act on, and stays apart from the selection.
+
+| Key | Does |
+| --- | --- |
+| `↓`, `↑` | Moves to the next or previous option. With one value, also picks it. |
+| `←`, `→` | Does the same in a horizontal list. |
+| `Home`, `End` | Moves to the first or last option. |
+| `Page Up`, `Page Down` | Moves 10 options at a time. |
+| `Enter`, `Space` | Picks the highlighted option, or adds or removes it with `multiple`. |
+| `Shift` + arrows | With `multiple`, extends the selection. |
+| `Ctrl+A` | With `multiple`, selects or clears every option. `Cmd+A` on a Mac. |
+| Letters | Moves to the next option that starts with them. With one value, also picks it. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/listbox#api-reference) for more information.

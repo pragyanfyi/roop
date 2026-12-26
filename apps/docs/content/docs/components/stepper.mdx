@@ -1,0 +1,135 @@
+---
+title: Stepper
+description: Steps people take in order, like a checkout or a setup wizard.
+primitive: stepper
+---
+
+<ComponentPreview name="stepper-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/stepper
+```
+
+## Usage
+
+```tsx
+import {
+  Stepper,
+  StepperIndicator,
+  StepperItem,
+  StepperList,
+  StepperNext,
+  StepperPanel,
+  StepperPrevious,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+} from "@/components/ui/stepper";
+
+<Stepper aria-label="Checkout">
+  <StepperList>
+    <StepperItem value="address">
+      <StepperTrigger>
+        <StepperIndicator>1</StepperIndicator>
+      </StepperTrigger>
+      <StepperTitle>Address</StepperTitle>
+      <StepperSeparator />
+    </StepperItem>
+    <StepperItem value="payment">
+      <StepperTrigger>
+        <StepperIndicator>2</StepperIndicator>
+      </StepperTrigger>
+      <StepperTitle>Payment</StepperTitle>
+    </StepperItem>
+  </StepperList>
+  <StepperPanel value="address">Where should it ship?</StepperPanel>
+  <StepperPanel value="payment">How will you pay?</StepperPanel>
+  <StepperPrevious />
+  <StepperNext />
+</Stepper>
+```
+
+It starts on the first step, or `defaultValue`, or is controlled with `value` and `onValueChange`. It's linear by default: people can go back to any step, but forward only one at a time, or past steps marked `completed`.
+
+To switch between panels in any order, use [Tabs](/docs/components/tabs).
+
+## Composition
+
+```text
+Stepper
+├── StepperList
+│   └── StepperItem
+│       ├── StepperTrigger
+│       │   └── StepperIndicator
+│       ├── StepperTitle
+│       ├── StepperDescription
+│       └── StepperSeparator      on every step but the last
+├── StepperPanel                  one for each step
+├── StepperPrevious
+└── StepperNext
+```
+
+`StepperDescription` is optional.
+
+## Examples
+
+### Vertical
+
+With `orientation="vertical"`, the steps run down a column. From the `sm` breakpoint the list sits beside the rest, so wrap the panels and buttons in one element.
+
+<ComponentPreview name="stepper-vertical" />
+
+### Validation
+
+`onValueChange`'s details can `cancel()` the change, like while a step's fields are invalid. `invalid` on a `StepperItem` turns it red; say what's wrong in its `StepperDescription`. At the last step, Next is disabled, so read `hasNext` from the Stepper's children function and render your own button to finish.
+
+<ComponentPreview name="stepper-validation" />
+
+Press Next with the field empty to see it.
+
+### Any order
+
+`linear={false}` lets people reach any step. `completed` marks a step as done, and `disabled` keeps it out of reach.
+
+<ComponentPreview name="stepper-non-linear" />
+
+## Accessibility
+
+- Name the stepper with `aria-label`.
+- The current step's trigger has `aria-current="step"`. Its title names it, and its description describes it.
+- A step out of reach says it's disabled and stays focusable, so people hear the steps ahead.
+- `StepperPanel` is labelled by its step's title.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the current step, then out of the list. |
+| `←`, `→` | Moves between steps, wrapping at the ends. `↑` and `↓` in a vertical stepper. |
+| `Home`, `End` | Moves to the first or last step. |
+| `Enter`, `Space` | Goes to the focused step. |
+
+## API reference
+
+### StepperItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `invalid` | `boolean` | `false` | Marks the step as having a problem, like a declined card. It turns red and its indicator shows an alert mark. |
+
+### StepperIndicator
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | - | The step's number or icon, shown until the step is done or invalid. |
+
+### StepperPrevious and StepperNext
+
+Buttons that read "Back" and "Next" unless you pass children. They take [Button](/docs/components/button#api-reference)'s variants and sizes.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` on Previous, `"default"` on Next | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/stepper#api-reference).

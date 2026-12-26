@@ -1,0 +1,83 @@
+---
+title: Menubar
+description: A row of menus, like the one at the top of a desktop app.
+primitive: menubar
+---
+
+<ComponentPreview name="menubar-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/menubar
+```
+
+It installs [Menu](/docs/components/menu) too. Each entry in the bar is a `Menu`.
+
+## Usage
+
+```tsx
+import { Menu, MenuContent, MenuItem } from "@/components/ui/menu";
+import { Menubar, MenubarTrigger } from "@/components/ui/menubar";
+
+<Menubar aria-label="Editor">
+  <Menu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenuContent>
+      <MenuItem value="new">New</MenuItem>
+      <MenuItem value="open">Open…</MenuItem>
+    </MenuContent>
+  </Menu>
+  <Menu>
+    <MenubarTrigger>Edit</MenubarTrigger>
+    <MenuContent>
+      <MenuItem value="undo">Undo</MenuItem>
+    </MenuContent>
+  </Menu>
+</Menubar>
+```
+
+Build each menu from Menu's parts: items, groups, separators, checkbox and radio items, submenus and shortcuts. Once one menu is open, pointing at another trigger switches to it.
+
+For a single menu behind a button, use [Menu](/docs/components/menu) on its own. For links to a site's pages, use [Navigation Menu](/docs/components/navigation-menu).
+
+## Composition
+
+```text
+Menubar
+└── Menu
+    ├── MenubarTrigger
+    └── MenuContent
+```
+
+Use `MenubarTrigger` in place of `MenuTrigger` inside a `Menubar`.
+
+## Examples
+
+### Vertical
+
+`orientation="vertical"` stacks the triggers and opens their menus to the side. `↑` and `↓` move between them, and `→` opens one.
+
+<ComponentPreview name="menubar-vertical" />
+
+## Accessibility
+
+- Name the bar with `aria-label`.
+- The bar is one tab stop.
+- A `disabled` trigger dims and stays focusable, so people can find it, but doesn't open. `disabled` on the `Menubar` stops every menu from opening.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the bar, then out of it. |
+| `←`, `→` | Moves between triggers. With a menu open, opens the next one instead. |
+| `Home`, `End` | Moves to the first or last trigger. |
+| `Enter`, `Space`, `↓` | Opens the menu on its first item. |
+| `↑` | Opens the menu on its last item. |
+| Letters | Moves to the next trigger that starts with them. |
+| `Escape` | Closes the menu and returns to its trigger. |
+
+Inside an open menu, the keys are [Menu's](/docs/components/menu#accessibility).
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/menubar#api-reference) for more information.

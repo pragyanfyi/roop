@@ -1,0 +1,74 @@
+---
+title: Hover Card
+description: A preview of where a link goes, shown when the pointer rests on it.
+primitive: hover-card
+---
+
+<ComponentPreview name="hover-card-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/hover-card
+```
+
+## Usage
+
+```tsx
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
+
+<HoverCard>
+  <HoverCardTrigger href="/people/ada">@ada</HoverCardTrigger>
+  <HoverCardContent>Ada Lovelace, joined in March.</HoverCardContent>
+</HoverCard>
+```
+
+The card opens when the pointer rests on the link, or when keyboard focus stays on it. It closes once the pointer leaves the link and the card, on Escape, or when focus leaves the card. Pressing the link follows it.
+
+Touch and screen reader users may never see the card, so keep everything in it on the linked page too. For actions or a form, use a [Popover](/docs/components/popover). For a short label on a control, use a [Tooltip](/docs/components/tooltip).
+
+## Composition
+
+```text
+HoverCard
+├── HoverCardTrigger
+└── HoverCardContent
+    └── HoverCardArrow
+```
+
+`HoverCardArrow` is optional.
+
+## Examples
+
+### Side and arrow
+
+Set `side` and `align` on `HoverCardContent`. It flips and shifts to stay on screen. With `HoverCardArrow`, pass a `sideOffset` of about 10 so the arrow clears the link.
+
+<ComponentPreview name="hover-card-sides" />
+
+### Delays
+
+By default the card waits 600ms to open and 300ms to close. Change that with `delay` and `closeDelay`.
+
+<ComponentPreview name="hover-card-delay" />
+
+### One card, many links
+
+For a list of links, render one card and connect each link with a `controller` from `createHoverCardController()`. The link's `payload` tells the card what to show.
+
+<ComponentPreview name="hover-card-controller" />
+
+## Accessibility
+
+- The trigger is a real link. Give it an `href`, so it works without the card.
+- `disabled` leaves a plain link.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Focusing the link opens the card after the delay. From the link, moves into the open card. |
+| `Enter` | Follows the link. |
+| `Escape` | Closes the card. |
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/hover-card#api-reference) for more information.
