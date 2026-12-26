@@ -1,0 +1,96 @@
+---
+title: Avatar
+description: A person's or a team's picture, with initials or an icon in its place.
+primitive: avatar
+---
+
+<ComponentPreview name="avatar-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/avatar
+```
+
+## Usage
+
+```tsx
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+
+<Avatar>
+  <AvatarImage src="/maya.png" alt="Maya Chen" />
+  <AvatarFallback>MC</AvatarFallback>
+</Avatar>
+```
+
+The fallback shows while the image loads, and stays if it fails. The image covers it once it has loaded.
+
+## Composition
+
+```text
+Avatar
+├── AvatarImage
+└── AvatarFallback      a person icon when it has no children
+
+AvatarGroup
+├── Avatar
+└── AvatarGroupCount    how many more there are
+```
+
+## Examples
+
+### Fallback
+
+Initials, or a person icon when the fallback is empty. When it only shows initials, add the name as visually hidden text.
+
+<ComponentPreview name="avatar-fallback" />
+
+To keep a fast image from flashing the initials first, pass a `delay` in milliseconds to `AvatarFallback`.
+
+### Sizes and shapes
+
+`size` is `sm`, `md` or `lg`. A `square` avatar suits a team or a company.
+
+<ComponentPreview name="avatar-sizes" />
+
+### Group
+
+The avatars overlap, each ringed in the background color. A group's `size` and `shape` pass to the avatars inside.
+
+<ComponentPreview name="avatar-group" />
+
+### With a name
+
+When a name beside the avatar already says who it is, give the image an empty `alt` and hide the initials from screen readers.
+
+<ComponentPreview name="avatar-name" />
+
+## Accessibility
+
+- Give `AvatarImage` an `alt`, or an empty one when a name nearby says who it is.
+- Give `AvatarGroup` an `aria-label`, like "Project members", when nothing nearby says who they are.
+- Give `AvatarGroupCount` an `aria-label`, like "3 more", so a screen reader doesn't read "plus three".
+
+## API reference
+
+### Avatar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size. In a group, the group's is used unless you set one. |
+| `shape` | `"circle" \| "square"` | `"circle"` | The shape. In a group, the group's is used unless you set one. |
+
+Its state shows as `data-loading-status`: `idle`, `loading`, `loaded` or `error`. `onLoadingStatusChange` reports it.
+
+### AvatarGroup
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The size of the avatars inside, and how far they overlap. |
+| `shape` | `"circle" \| "square"` | `"circle"` | The shape of the avatars inside. |
+
+### AvatarGroupCount
+
+An avatar-shaped count, like "+3". It takes the group's `size` and `shape`, and a `<span>`'s props.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/avatar#api-reference).

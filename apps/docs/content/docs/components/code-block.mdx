@@ -1,0 +1,147 @@
+---
+title: Code Block
+description: Code, terminal output or a diff, with a header, line numbers and a copy button.
+---
+
+<ComponentPreview name="code-block-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/code-block
+```
+
+## Usage
+
+```tsx
+import { CodeBlock, CodeBlockContent } from "@/components/ui/code-block";
+
+<CodeBlock>
+  <CodeBlockContent>{`npm install`}</CodeBlockContent>
+</CodeBlock>
+```
+
+`CodeBlockContent` takes a string, or a `CodeBlockLine` for each line when lines need colors or a variant of their own.
+
+### Syntax colors
+
+Code Block only lays the code out. The install also adds `useHighlightedCode`, which colors code with [Shiki](https://shiki.style) and returns a line for each `CodeBlockLine`. The lines are plain text until the language loads.
+
+```tsx
+"use client";
+
+import { CodeBlock, CodeBlockContent, CodeBlockLine } from "@/components/ui/code-block";
+import { useHighlightedCode } from "@/hooks/use-highlighted-code";
+
+function Example({ code }: { code: string }) {
+  const lines = useHighlightedCode(code, "tsx");
+  return (
+    <CodeBlock>
+      <CodeBlockContent>
+        {lines.map((line, index) => (
+          <CodeBlockLine key={index}>{line}</CodeBlockLine>
+        ))}
+      </CodeBlockContent>
+    </CodeBlock>
+  );
+}
+```
+
+On the server, `await highlightCode(code, "tsx")` from `@/lib/highlighter` returns the same lines, or `null` for a language it doesn't list. The list and the light and dark themes are at the top of that file.
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle          a file name or a label
+│   └── CodeBlockActions
+│       └── CodeBlockCopyButton
+├── CodeBlockContent
+│   └── CodeBlockLine
+└── CodeBlockFooter
+```
+
+Every part but `CodeBlockContent` is optional.
+
+## Examples
+
+### Floating copy button
+
+Put `CodeBlockActions` straight in the `CodeBlock`, with no header, and it floats over the code's top corner. It shows on hover and focus, and always on touch screens.
+
+<ComponentPreview name="code-block-floating" />
+
+### Highlighted lines
+
+`variant="highlighted"` on a `CodeBlockLine` marks it.
+
+<ComponentPreview name="code-block-highlight" />
+
+### Diff
+
+`added` and `removed` lines get a + or −, so a diff doesn't rely on color alone. `startLine` sets the first line's number.
+
+<ComponentPreview name="code-block-diff" />
+
+### Terminal output
+
+`useHighlightedCode` with `"ansi"` turns terminal color codes into colors. `size="sm"` makes the text and padding smaller.
+
+<ComponentPreview name="code-block-terminal" />
+
+### Error
+
+`variant="destructive"` is for an error or a stack trace.
+
+<ComponentPreview name="code-block-error" />
+
+### Streaming
+
+`useHighlightedCode` keeps up with code that grows, like a model's answer. Only new lines are colored, so earlier ones don't render again.
+
+<ComponentPreview name="code-block-streaming" />
+
+Long lines scroll sideways. Set `wrap` on `CodeBlockContent` to wrap them instead, and cap its height with a `max-h-*` class to make it scroll.
+
+## Accessibility
+
+- `CodeBlockContent` takes focus, so keyboard users can scroll it.
+- Line numbers are hidden from screen readers and left out of a copied selection.
+- The copy button is named "Copy code". After a copy, it shows a check for two seconds, and a live region says "Copied". Set `aria-label` to name it in another language.
+- Code reads left to right on a right-to-left page too. The header follows the page.
+
+## API reference
+
+### CodeBlock
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "destructive"` | `"default"` | The look. `destructive` is for errors. |
+| `size` | `"md" \| "sm"` | `"md"` | The text size and padding. |
+
+### CodeBlockContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `lineNumbers` | `boolean` | `false` | Numbers the lines. |
+| `startLine` | `number` | `1` | The first line's number. |
+| `wrap` | `boolean` | `false` | Wraps long lines instead of scrolling them sideways. |
+
+### CodeBlockLine
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "added" \| "removed" \| "highlighted"` | `"default"` | Marks the line. |
+
+### CodeBlockCopyButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `value` | `string` | | The text to copy. |
+| `variant` | Button's variants | `"ghost"` | How it looks. |
+| `size` | Button's sizes | `"icon"` | Its size. |
+
+### CodeBlockHeader and CodeBlockFooter
+
+Rows above and below the code. They take a `<div>`'s props.

@@ -1,0 +1,114 @@
+---
+title: Calendar
+description: Months of days on the page, to pick one date, several or a range.
+primitive: calendar
+---
+
+<ComponentPreview name="calendar-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/calendar
+```
+
+## Usage
+
+```tsx
+import { Calendar } from "@/components/ui/calendar";
+
+<Calendar aria-label="Meeting date" />
+```
+
+It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`. The value is an ISO date like `"2026-10-16"`, or `null`. The month shown works the same way, with `defaultMonth`, or `month` and `onMonthChange`.
+
+The calendar draws no box of its own, so it fits in a card or a popover as it is. For a field that opens a calendar, use a [Date Picker](/docs/components/date-picker).
+
+## Composition
+
+On its own, `<Calendar />` renders a header and a grid for each month. Write out the parts to change them:
+
+```text
+Calendar
+├── CalendarHeader              Previous, the heading and Next by default
+│   ├── CalendarPrevious
+│   ├── CalendarHeading
+│   ├── CalendarMonthSelect
+│   ├── CalendarYearSelect
+│   └── CalendarNext
+└── CalendarMonths              a CalendarGrid for each month
+    └── CalendarGrid
+        ├── CalendarWeekdays
+        │   └── CalendarWeekday
+        └── CalendarWeeks
+            └── CalendarDay
+```
+
+## Examples
+
+### Range
+
+With `mode="range"`, the value is a `[start, end]` pair. Press a start, then an end. `months={2}` shows two months side by side, stacked on small screens.
+
+<ComponentPreview name="calendar-range" />
+
+`minDays` and `maxDays` limit a range's length, counting both ends.
+
+### Several dates
+
+With `mode="multiple"`, the value is a sorted list of dates. Pressing a picked date again takes it out.
+
+<ComponentPreview name="calendar-multiple" />
+
+### Limit the dates
+
+`min` and `max` set the range, and `unavailable` rules out dates, ranges or weekdays. Unavailable days are struck through.
+
+<ComponentPreview name="calendar-bounds" />
+
+### Month and year selects
+
+`CalendarMonthSelect` and `CalendarYearSelect` jump to a month or a year. Keep a `CalendarHeading` with `className="sr-only"`, so screen readers still hear the month change.
+
+<ComponentPreview name="calendar-selects" />
+
+Without `min` and `max`, the year select offers 10 years either side of the year shown.
+
+### Your own days
+
+`CalendarWeeks` takes a function of each cell, and `CalendarDay` a function of its state, to add to the number.
+
+<ComponentPreview name="calendar-days" />
+
+## Accessibility
+
+- Name the calendar with an `aria-label`.
+- The days share one tab stop. Unavailable days can still be reached, so screen readers can say they're unavailable.
+- The buttons are named "Previous month" and "Next month", and the selects "Month" and "Year". Set `aria-label` for another language.
+
+| Key | Does |
+| --- | --- |
+| `←` `→` | Moves a day. |
+| `↑` `↓` | Moves a week. |
+| `Home` `End` | Moves to the start or end of the week. |
+| `Page Up` `Page Down` | Moves a month, or a year with `Shift`. |
+| `Enter` `Space` | Picks the date. |
+| `Escape` | Cancels a half-picked range. |
+
+## API reference
+
+### CalendarMonths
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `months` | `number` | The calendar's `months` | How many grids to draw. |
+
+### CalendarPrevious and CalendarNext
+
+Ghost icon buttons that show the month before or after, or the page of months with `pageBy="page"`. They dim at `min` and `max`.
+
+### CalendarMonthSelect and CalendarYearSelect
+
+Native selects. The month select disables months outside `min` and `max`, and the year select lists the years between them.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/calendar#api-reference).

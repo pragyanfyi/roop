@@ -1,0 +1,112 @@
+---
+title: Timeline
+description: Dated events in order, like an activity feed or an order's history.
+primitive: timeline
+---
+
+<ComponentPreview name="timeline-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/timeline
+```
+
+## Usage
+
+```tsx
+import {
+  Timeline,
+  TimelineConnector,
+  TimelineDescription,
+  TimelineItem,
+  TimelineMarker,
+  TimelineTime,
+  TimelineTitle,
+} from "@/components/ui/timeline";
+
+<Timeline aria-label="Activity">
+  <TimelineItem>
+    <TimelineMarker />
+    <TimelineConnector />
+    <TimelineTitle>Deployed to production</TimelineTitle>
+    <TimelineTime dateTime="2026-11-10T14:32">2:32 PM</TimelineTime>
+    <TimelineDescription>Version 2.4.1 is live.</TimelineDescription>
+  </TimelineItem>
+</Timeline>
+```
+
+Put a `TimelineConnector` in every item, after the marker. It hides itself on the last event.
+
+## Composition
+
+```text
+Timeline
+├── TimelineGroup               the events of one day, or any other span
+│   ├── TimelineGroupLabel
+│   └── TimelineItem
+└── TimelineItem                one event
+    ├── TimelineMarker          a dot, an icon or an avatar
+    ├── TimelineConnector       the line to the next event
+    ├── TimelineTitle
+    ├── TimelineTime
+    └── TimelineDescription
+```
+
+Everything inside an item is optional, and it can hold more, like links or a [Collapsible](/docs/components/collapsible).
+
+## Examples
+
+### Markers
+
+An empty `TimelineMarker` is a dot. Put an icon in it for a circle around the icon, or an `Avatar`, which fills it. They share one column, so they mix.
+
+<ComponentPreview name="timeline-markers" />
+
+### Status
+
+For a process, like an order's progress, set `status` on each item to `complete`, `current` or `upcoming`. Complete markers fill with primary, the current one is outlined in primary, and upcoming titles are muted.
+
+<ComponentPreview name="timeline-status" />
+
+The marker is hidden from screen readers, so say what the status means in the event's text too.
+
+### Grouped by date
+
+`TimelineGroup` puts a label over a span of events, and the line stops at its last one. The groups are only for looks: arrow keys cross from one to the next, without reading the label. Say the date in each `TimelineTime` too, visually hidden if need be.
+
+<ComponentPreview name="timeline-groups" />
+
+### Horizontal
+
+With `orientation="horizontal"`, the events share the row equally, with their text under the markers. `loop={false}` stops the keys at either end.
+
+<ComponentPreview name="timeline-horizontal" />
+
+For more events than fit, give each item a `min-w-*` class inside a [Scroll Area](/docs/components/scroll-area).
+
+### Feed
+
+For a long list that grows as people scroll, set `feed`. The events become articles, and `Page Down` and `Page Up` move between them. Load more when the end comes into view, and set `busy` while you do, so screen readers wait.
+
+## Accessibility
+
+- Name the timeline with an `aria-label`. It's a list, or a feed with `feed`.
+- Each event is named by its `TimelineTitle`, and described by its time and description. Render the title as a heading, with `render={<h3 />}`, so people can move between events by heading.
+- The events share one tab stop. The current event takes it first. `Tab` moves on to the controls inside an event.
+
+| Key | Does |
+| --- | --- |
+| `↑` `↓` | Moves to the previous or next event. `←` `→` when horizontal. |
+| `Home` `End` | Moves to the first or last event. |
+| `Page Up` `Page Down` | In a feed, moves to the previous or next article. |
+
+The arrow keys wrap around, unless `loop` is `false`.
+
+## API reference
+
+### TimelineGroup and TimelineGroupLabel
+
+The events of one span in a vertical timeline, and the label over them, like "Today". They take a `<div>`'s props.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/timeline#api-reference).

@@ -1,0 +1,40 @@
+---
+title: Separator
+description: A horizontal or vertical line between groups of content.
+primitive: separator
+---
+
+<ComponentPreview name="separator-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/separator
+```
+
+## Usage
+
+```tsx
+import { Separator } from "@/components/ui/separator";
+
+<Separator />
+```
+
+It's horizontal by default. With `orientation="vertical"` it stretches to the height of the row it's in.
+
+## Examples
+
+### Decorative
+
+When the layout already shows the division, like the line around "or", add `decorative` so screen readers skip it.
+
+<ComponentPreview name="separator-decorative" />
+
+## Accessibility
+
+- A separator is announced as one, with its orientation. A `decorative` one is hidden from screen readers.
+- It never takes focus.
+
+## API reference
+
+See the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/separator#api-reference) for more information.

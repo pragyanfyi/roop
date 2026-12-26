@@ -1,0 +1,99 @@
+---
+title: Accordion
+description: Stacked sections that each open from their heading, one at a time or several.
+primitive: accordion
+---
+
+<ComponentPreview name="accordion-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/accordion
+```
+
+## Usage
+
+```tsx
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+
+<Accordion>
+  <AccordionItem value="returns">
+    <AccordionHeader>
+      <AccordionTrigger>What is your return policy?</AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>Return anything unworn within 30 days.</AccordionPanel>
+  </AccordionItem>
+</Accordion>
+```
+
+Give each item a unique `value`. The accordion's value is always an array of the open items. It's uncontrolled with `defaultValue`, or controlled with `value` and `onValueChange`.
+
+For a single section that shows and hides, use a [Collapsible](/docs/components/collapsible). To show one panel at a time with the headings in a row, use [Tabs](/docs/components/tabs).
+
+## Composition
+
+```text
+Accordion
+└── AccordionItem            one for each section
+    ├── AccordionHeader      an h3 by default
+    │   └── AccordionTrigger
+    └── AccordionPanel
+```
+
+## Examples
+
+### Several open
+
+Opening an item closes the others. With `multiple`, any number can be open.
+
+<ComponentPreview name="accordion-multiple" />
+
+### Always one open
+
+`collapsible={false}` keeps the open item open until you open another.
+
+<ComponentPreview name="accordion-always-open" />
+
+### Disabled
+
+A `disabled` item doesn't open or close. Set `disabled` on the accordion to disable every item.
+
+<ComponentPreview name="accordion-disabled" />
+
+### Expand all
+
+A controller from `createAccordionController()` opens and closes items from anywhere, here with `openAll()` and `closeAll()`.
+
+<ComponentPreview name="accordion-controller" />
+
+### Find in page
+
+A closed panel unmounts. With `hiddenUntilFound`, it stays in the page, hidden, so the browser's Find can reach it and opens it. Search the page for "quinces" while its item is closed. To keep what someone typed in a closed panel, use `keepMounted` instead.
+
+<ComponentPreview name="accordion-find" />
+
+## Accessibility
+
+- Each trigger sits in a heading, so screen readers can move between items by heading. Pick a level that fits the page with `render`, like `<AccordionHeader render={<h4 />}>`.
+- Each panel is a region named by its trigger.
+- A disabled trigger can still be focused, and reports `aria-disabled`. So does the open trigger of a `collapsible={false}` accordion, since pressing it does nothing.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | Opens or closes the focused item. |
+| `Tab` | Moves to the next trigger. Each trigger is its own stop. |
+
+## API reference
+
+### AccordionPanel
+
+Its `className` goes on the inner wrapper that holds the padding, so the panel itself can close to 0.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/accordion#api-reference).

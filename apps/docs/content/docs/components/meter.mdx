@@ -1,0 +1,88 @@
+---
+title: Meter
+description: A reading within a known range, like storage used or a quota.
+primitive: meter
+---
+
+<ComponentPreview name="meter-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/meter
+```
+
+## Usage
+
+```tsx
+import { Meter } from "@/components/ui/meter";
+
+<Meter value={68} aria-label="Storage used" />
+```
+
+Pass the `value` between `min` and `max`, which are 0 and 100 by default. It reads as a percentage unless you change `format`.
+
+For a task that will finish, like an upload, use a [Progress](/docs/components/progress) bar. It looks the same.
+
+## Composition
+
+```text
+Meter
+├── MeterLabel
+├── MeterValue
+└── MeterTrack
+    └── MeterIndicator
+```
+
+Without children, a `Meter` draws the track and indicator. Compose the parts yourself to add a label and value, which sit on one row above the track.
+
+## Examples
+
+### Label and value
+
+`format` takes `Intl.NumberFormat` options or a function. A percent style shows where the value sits between `min` and `max`; any other style shows the value itself.
+
+<ComponentPreview name="meter-label" />
+
+### Sizes
+
+<ComponentPreview name="meter-sizes" />
+
+### Good and bad readings
+
+Set `low`, `high` and `optimum` to say which readings are good, as a native `<meter>` does. The region the optimum is in is the good one. The fill stays primary there, turns a soft destructive one region away, and destructive at the far end. Here lower is better.
+
+<ComponentPreview name="meter-status" />
+
+### Higher is better
+
+With `optimum` above `high`, a high reading is good. Drag the slider to see the meter change.
+
+<ComponentPreview name="meter-battery" />
+
+### Value label
+
+When the formatted value says too little, `getValueLabel` sets what screen readers announce instead.
+
+<ComponentPreview name="meter-value-label" />
+
+## Accessibility
+
+- A meter has `role="meter"`. Name it with a `MeterLabel` or `aria-label`.
+- Screen readers skip `MeterValue`, since the meter already announces its value.
+- The color of the fill isn't announced. If a reading is bad, say so in the label or the value label too.
+
+## API reference
+
+### Meter
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | How thick the track is. |
+| `low` | `number` | `min` | Where the low region ends: a value below it is low. |
+| `high` | `number` | `max` | Where the high region starts: a value above it is high. |
+| `optimum` | `number` | The middle of the range | The best value. The region it's in is the good one. |
+
+The root carries the result as `data-status`: `"optimum"`, `"suboptimum"` or `"critical"`. `getMeterStatus` works it out from the same props.
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/meter#api-reference).

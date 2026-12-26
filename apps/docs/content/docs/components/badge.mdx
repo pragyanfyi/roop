@@ -1,0 +1,71 @@
+---
+title: Badge
+description: A short label for a status, a category or a count.
+---
+
+<ComponentPreview name="badge-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/badge
+```
+
+## Usage
+
+```tsx
+import { Badge } from "@/components/ui/badge";
+
+<Badge>New</Badge>
+```
+
+A badge is a plain `span` that only adds styling. To make it a link or a button, use `render`.
+
+For a button that stays pressed, like a filter, use a [Toggle](/docs/components/toggle).
+
+## Examples
+
+### Variants
+
+<ComponentPreview name="badge-variants" />
+
+### With an icon
+
+Icons are sized to fit. Mark one with `data-icon="inline-start"` or `data-icon="inline-end"` to tighten the padding on its side.
+
+<ComponentPreview name="badge-icon" />
+
+### As a link
+
+`render` puts your own element in place of the span: `render={<a href="/new" />}`. Only a badge that's a link or a button changes on hover.
+
+<ComponentPreview name="badge-link" />
+
+### Counts
+
+A bare number doesn't say what it counts. Add visually hidden text, like "unread", so screen readers hear the whole thing.
+
+<ComponentPreview name="badge-count" />
+
+### Long text
+
+A badge never grows wider than its container, and clips what doesn't fit. To end long text with an ellipsis instead, wrap it in `<span className="truncate">`.
+
+<ComponentPreview name="badge-truncate" />
+
+## Accessibility
+
+- A badge has no role. Screen readers read its text where it sits.
+- Don't rely on its color alone to say what it means. Put the meaning in the text.
+- A badge rendered as a link or a button gets a focus ring.
+
+## API reference
+
+### Badge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "secondary" \| "destructive" \| "outline" \| "ghost" \| "link"` | `"default"` | How it looks. |
+| `render` | `ReactElement \| (props) => ReactElement` | - | Your own element in place of the span, like a link. |
+
+`badgeVariants({ variant })` returns the same classes, to style something else like a badge.

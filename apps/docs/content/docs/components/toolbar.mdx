@@ -1,0 +1,110 @@
+---
+title: Toolbar
+description: A row of buttons, toggles, menus and fields with one tab stop.
+primitive: toolbar
+---
+
+<ComponentPreview name="toolbar-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/toolbar
+```
+
+## Usage
+
+```tsx
+import { BoldIcon } from "lucide-react";
+import { Toggle, ToggleIcon } from "@/components/ui/toggle";
+import { Toolbar, ToolbarButton, ToolbarSeparator } from "@/components/ui/toolbar";
+
+<Toolbar aria-label="Formatting">
+  <Toggle size="sm" aria-label="Bold">
+    <ToggleIcon>
+      <BoldIcon />
+    </ToggleIcon>
+  </Toggle>
+  <ToolbarSeparator />
+  <ToolbarButton size="sm">Comment</ToolbarButton>
+</Toolbar>
+```
+
+A toolbar is one tab stop, and the arrow keys move between its items. roop's [Toggle](/docs/components/toggle), Toggle Group and [Segmented Control](/docs/components/segmented-control) join it on their own.
+
+For a few buttons that each take a tab stop, use a [Button Group](/docs/components/button-group).
+
+## Composition
+
+```text
+Toolbar
+├── ToolbarButton
+├── ToolbarLink
+├── ToolbarInput
+├── ToolbarSeparator
+└── ToolbarGroup         related items, named with aria-label
+    └── ToolbarButton
+```
+
+Any of them is optional, and a toolbar can also hold toggles and toggle groups.
+
+## Examples
+
+### Menus and selects
+
+Render a [Select](/docs/components/select) or menu trigger through a `ToolbarButton`, so it joins the arrow keys and takes the toolbar's look. Set a menu trigger's own `variant` to `"ghost"` to match. While its popup is open, the trigger stays highlighted.
+
+<ComponentPreview name="toolbar-menus" />
+
+### Vertical
+
+`orientation="vertical"` stacks the items, and `↑` and `↓` move between them. Give a toggle group inside it the same `orientation`.
+
+<ComponentPreview name="toolbar-vertical" />
+
+### Disabled items
+
+A disabled item dims but can still be reached with the arrow keys, so a tooltip can say why. `disabled` on a `ToolbarGroup` disables every item in it. `focusableWhenDisabled={false}` skips an item instead, like Resolve here.
+
+<ComponentPreview name="toolbar-disabled" />
+
+### With a field
+
+`ToolbarInput` is roop's [Input](/docs/components/input) at a fixed width. Its arrow keys move the caret, and leave the field only from the end they point at.
+
+<ComponentPreview name="toolbar-input" />
+
+## Accessibility
+
+- Name the toolbar with `aria-label`, and each `ToolbarGroup` and `ToolbarInput` too.
+- Give an icon-only item its own `aria-label`.
+- Arrow keys only move focus. They never press a toggle.
+- Disabled items report `aria-disabled`.
+- To focus the toolbar from a shortcut, like `Alt+F10`, pass a `controller` from `createToolbarController()` and call its `focus()`.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves into the toolbar, on the item focused last, then out of it. |
+| `←`, `→` | Moves to the previous or next item. It wraps around unless `loop={false}`. |
+| `↑`, `↓` | Does the same in a vertical toolbar. |
+| `Home`, `End` | Moves to the first or last item. A field keeps them for its caret. |
+| `Enter`, `Space` | Presses the focused item. |
+
+## API reference
+
+### ToolbarButton and ToolbarLink
+
+They look like an unpressed [Toggle](/docs/components/toggle#api-reference), so buttons, links and toggles in one toolbar match.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `"default" \| "outline"` | `"default"` | The look. |
+| `size` | `"sm" \| "md" \| "lg"` | `"md"` | The height. Icon-only items are square. |
+
+### ToolbarInput
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `render` | `ReactElement` | `<Input />` | The field to draw, like a `NumberInputControl`. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/toolbar#api-reference).

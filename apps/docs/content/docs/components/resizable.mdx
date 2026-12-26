@@ -1,0 +1,95 @@
+---
+title: Resizable
+description: Panels split by lines you drag or move with the arrow keys.
+primitive: resizable
+---
+
+<ComponentPreview name="resizable-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/resizable
+```
+
+## Usage
+
+```tsx
+import { Resizable, ResizableHandle, ResizablePanel } from "@/components/ui/resizable";
+
+<div className="h-48">
+  <Resizable>
+    <ResizablePanel defaultSize={35} minSize={20}>Files</ResizablePanel>
+    <ResizableHandle aria-label="Resize files" />
+    <ResizablePanel>Editor</ResizablePanel>
+  </Resizable>
+</div>
+```
+
+The group fills its parent, so give the parent a size, or the group a height like `h-72`. Sizes are a percentage as a number, or a string like `"240px"` or `"16rem"`. Panels without a `defaultSize` share what's left.
+
+It's uncontrolled, starting from the panels' `defaultSize` or the group's `defaultLayout`, or controlled with `layout` and `onLayoutChange`.
+
+## Composition
+
+```text
+Resizable
+├── ResizablePanel
+├── ResizableHandle      between each two panels
+└── ResizablePanel
+```
+
+A panel clips what doesn't fit. Add `overflow-auto` to scroll it instead.
+
+## Examples
+
+### Vertical
+
+With `orientation="vertical"`, the panels stack. `grip` on a handle shows that it can be dragged.
+
+<ComponentPreview name="resizable-vertical" />
+
+### Nested
+
+A group can go inside another group's panel. A panel at its `minSize` passes the rest of a move on to the next one.
+
+<ComponentPreview name="resizable-nested" />
+
+### Collapsible
+
+A `collapsible` panel closes to its `collapsedSize`, 0 by default, when dragged well past its `minSize`, or with Enter or a double-click on its handle. Here the sidebar collapses to a 48px rail, and its children, as a function, hide the labels.
+
+<ComponentPreview name="resizable-collapsible" />
+
+### Save the layout
+
+With `autoSaveId`, the layout is saved to `localStorage` and restored on the next visit. Give each panel an `id` so it still fits if the panels change. Resize it and reload the page. To save it yourself, use `onLayoutCommit`, which runs once a change is done.
+
+<ComponentPreview name="resizable-saved" />
+
+## Accessibility
+
+- Name each handle with `aria-label`, like "Resize files".
+- The line can be grabbed from 10px around it, or 24px by touch.
+- A double-click on a handle puts it back where it started, or collapses the collapsible panel beside it.
+- `disabled` on a handle fixes it in place. On the group, it fixes every handle and takes them out of the tab order.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Moves to the next handle. Each handle is its own stop. |
+| `←`, `→` | Moves the line by `step`, 1% by default, in a horizontal group. |
+| `↑`, `↓` | Does the same in a vertical group. |
+| `Shift` + an arrow | Moves the line by `largeStep`, 10% by default. |
+| `Home`, `End` | Shrinks or grows the panel before the line as far as it goes. |
+| `Enter` | Collapses or expands the collapsible panel beside the line. |
+| `Escape` | While dragging, puts the line back where the drag started. |
+
+## API reference
+
+### ResizableHandle
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `grip` | `boolean` | `false` | Shows a grip in the middle of the line. Children replace it with your own. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/resizable#api-reference).
