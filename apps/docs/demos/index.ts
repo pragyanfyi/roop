@@ -1,4 +1,8 @@
 import type { ComponentType } from "react";
+import AlertDialogAction from "./alert-dialog-action";
+import AlertDialogConfirm from "./alert-dialog-confirm";
+import AlertDialogDemo from "./alert-dialog-demo";
+import AlertDialogDestructive from "./alert-dialog-destructive";
 import ButtonDemo from "./button-demo";
 import ButtonIcon from "./button-icon";
 import ButtonLink from "./button-link";
@@ -21,6 +25,12 @@ import ComboboxGroups from "./combobox-groups";
 import ComboboxKeywords from "./combobox-keywords";
 import ComboboxMultiple from "./combobox-multiple";
 import ComboboxRequired from "./combobox-required";
+import CommandData from "./command-data";
+import CommandDemo from "./command-demo";
+import CommandDialog from "./command-dialog";
+import CommandLoading from "./command-loading";
+import CommandPages from "./command-pages";
+import CommandShortcuts from "./command-shortcuts";
 import DateInputBounds from "./date-input-bounds";
 import DateInputDemo from "./date-input-demo";
 import DateInputLocale from "./date-input-locale";
@@ -39,6 +49,12 @@ import DialogDemo from "./dialog-demo";
 import DialogScrolling from "./dialog-scrolling";
 import DialogSizes from "./dialog-sizes";
 import DialogUnsaved from "./dialog-unsaved";
+import DrawerActionSheet from "./drawer-action-sheet";
+import DrawerDemo from "./drawer-demo";
+import DrawerNonModal from "./drawer-non-modal";
+import DrawerSides from "./drawer-sides";
+import DrawerSnapPoints from "./drawer-snap-points";
+import DrawerUnsaved from "./drawer-unsaved";
 import FieldCards from "./field-cards";
 import FieldDemo from "./field-demo";
 import FieldHorizontal from "./field-horizontal";
@@ -67,6 +83,12 @@ import PasswordInputDemo from "./password-input-demo";
 import PasswordInputInvalid from "./password-input-invalid";
 import PasswordInputNew from "./password-input-new";
 import PasswordInputVisible from "./password-input-visible";
+import PopoverController from "./popover-controller";
+import PopoverDemo from "./popover-demo";
+import PopoverForm from "./popover-form";
+import PopoverHover from "./popover-hover";
+import PopoverSheet from "./popover-sheet";
+import PopoverSides from "./popover-sides";
 import RadioGroupCards from "./radio-group-cards";
 import RadioGroupDemo from "./radio-group-demo";
 import RadioGroupDescriptions from "./radio-group-descriptions";
@@ -115,9 +137,25 @@ import TimeInputClock from "./time-input-clock";
 import TimeInputDemo from "./time-input-demo";
 import TimeInputRequired from "./time-input-required";
 import TimeInputSeconds from "./time-input-seconds";
+import ToastAction from "./toast-action";
+import ToastCustom from "./toast-custom";
+import ToastDemo from "./toast-demo";
+import ToastPosition from "./toast-position";
+import ToastPromise from "./toast-promise";
+import ToastTypes from "./toast-types";
+import ToastUpdate from "./toast-update";
+import TooltipDemo from "./tooltip-demo";
+import TooltipDisabled from "./tooltip-disabled";
+import TooltipIcons from "./tooltip-icons";
+import TooltipSides from "./tooltip-sides";
+import TooltipToggleable from "./tooltip-toggleable";
 
 // Every demo a `<ComponentPreview name="…" />` can show, keyed by its file name in this folder.
 export const demos: Record<string, ComponentType> = {
+  "alert-dialog-action": AlertDialogAction,
+  "alert-dialog-confirm": AlertDialogConfirm,
+  "alert-dialog-demo": AlertDialogDemo,
+  "alert-dialog-destructive": AlertDialogDestructive,
   "button-demo": ButtonDemo,
   "button-icon": ButtonIcon,
   "button-link": ButtonLink,
@@ -140,6 +178,12 @@ export const demos: Record<string, ComponentType> = {
   "combobox-keywords": ComboboxKeywords,
   "combobox-multiple": ComboboxMultiple,
   "combobox-required": ComboboxRequired,
+  "command-data": CommandData,
+  "command-demo": CommandDemo,
+  "command-dialog": CommandDialog,
+  "command-loading": CommandLoading,
+  "command-pages": CommandPages,
+  "command-shortcuts": CommandShortcuts,
   "date-input-bounds": DateInputBounds,
   "date-input-demo": DateInputDemo,
   "date-input-locale": DateInputLocale,
@@ -158,6 +202,12 @@ export const demos: Record<string, ComponentType> = {
   "dialog-scrolling": DialogScrolling,
   "dialog-sizes": DialogSizes,
   "dialog-unsaved": DialogUnsaved,
+  "drawer-action-sheet": DrawerActionSheet,
+  "drawer-demo": DrawerDemo,
+  "drawer-non-modal": DrawerNonModal,
+  "drawer-sides": DrawerSides,
+  "drawer-snap-points": DrawerSnapPoints,
+  "drawer-unsaved": DrawerUnsaved,
   "field-cards": FieldCards,
   "field-demo": FieldDemo,
   "field-horizontal": FieldHorizontal,
@@ -186,6 +236,12 @@ export const demos: Record<string, ComponentType> = {
   "password-input-invalid": PasswordInputInvalid,
   "password-input-new": PasswordInputNew,
   "password-input-visible": PasswordInputVisible,
+  "popover-controller": PopoverController,
+  "popover-demo": PopoverDemo,
+  "popover-form": PopoverForm,
+  "popover-hover": PopoverHover,
+  "popover-sheet": PopoverSheet,
+  "popover-sides": PopoverSides,
   "radio-group-cards": RadioGroupCards,
   "radio-group-demo": RadioGroupDemo,
   "radio-group-descriptions": RadioGroupDescriptions,
@@ -234,4 +290,16 @@ export const demos: Record<string, ComponentType> = {
   "time-input-demo": TimeInputDemo,
   "time-input-required": TimeInputRequired,
   "time-input-seconds": TimeInputSeconds,
+  "toast-action": ToastAction,
+  "toast-custom": ToastCustom,
+  "toast-demo": ToastDemo,
+  "toast-position": ToastPosition,
+  "toast-promise": ToastPromise,
+  "toast-types": ToastTypes,
+  "toast-update": ToastUpdate,
+  "tooltip-demo": TooltipDemo,
+  "tooltip-disabled": TooltipDisabled,
+  "tooltip-icons": TooltipIcons,
+  "tooltip-sides": TooltipSides,
+  "tooltip-toggleable": TooltipToggleable,
 };

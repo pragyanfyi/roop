@@ -1,0 +1,131 @@
+---
+title: Drawer
+description: A sheet that slides in from an edge of the screen and can be dragged away.
+primitive: drawer
+---
+
+<ComponentPreview name="drawer-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/drawer
+```
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerGrip,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerGrip />
+    <DrawerHeader>
+      <DrawerTitle>Title</DrawerTitle>
+      <DrawerDescription>Description</DrawerDescription>
+    </DrawerHeader>
+    <DrawerBody>Content</DrawerBody>
+    <DrawerFooter>
+      <DrawerClose>Close</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+It's modal by default. Escape, a press on the backdrop, or a drag toward its edge closes it.
+
+## Composition
+
+```text
+Drawer
+├── DrawerTrigger
+│   └── DrawerShortcut
+└── DrawerContent              includes the backdrop
+    ├── DrawerGrip             or DrawerHandle, with snap points
+    ├── DrawerHeader
+    │   ├── DrawerTitle
+    │   └── DrawerDescription
+    ├── DrawerBody             scrolls when the content is long
+    └── DrawerFooter
+        └── DrawerClose        an X button when it has no children
+```
+
+A bottom drawer spans the screen's width. On wide screens, wrap its content in a narrower centered box, as the examples do.
+
+## Examples
+
+### Sides
+
+Set `side` on `Drawer`. `"start"` and `"end"` follow the reading direction; `"left"` and `"right"` don't.
+
+<ComponentPreview name="drawer-sides" />
+
+### Snap points
+
+`snapPoints` lets it rest at more than one height: a fraction of the screen, a length like `"10rem"`, or `"content"` for its full size. Use `DrawerHandle` instead of `DrawerGrip`, so the keyboard can resize it too.
+
+<ComponentPreview name="drawer-snap-points" />
+
+### Keep the page usable
+
+At or below the `modalAbove` snap point, the page behind works as usual. Open the drawer and flip the switch, then drag the drawer up.
+
+<ComponentPreview name="drawer-non-modal" />
+
+### Unsaved changes
+
+With `dismissible={false}`, Escape, outside presses and drags call `onDismissAttempt` instead of closing. Type a note, then press Escape.
+
+<ComponentPreview name="drawer-unsaved" />
+
+### Action sheet
+
+Give each `DrawerClose` a `value`, and `await` the controller's `open()` to get the one that was pressed.
+
+<ComponentPreview name="drawer-action-sheet" />
+
+## Accessibility
+
+- Always include a `DrawerTitle`: it names the drawer. To hide it visually, add `className="sr-only"`.
+- Focus moves into the drawer when it opens and back to the trigger when it closes. Change either with `initialFocus` and `finalFocus`.
+- Dragging is never the only way to close it: include a `DrawerClose`.
+- `DrawerHandle` is named "Resize" and the X button "Close". Set `aria-label` for another language.
+
+| Key | Does |
+| --- | --- |
+| `Enter`, `Space` | On the trigger, opens the drawer. On the handle, moves to the next snap point. |
+| `Arrow keys` | On the handle, moves one snap point larger or smaller. |
+| `Home`, `End` | On the handle, moves to the smallest or largest snap point. |
+| `Tab`, `Shift+Tab` | Moves through the drawer's controls, staying inside while it's modal. |
+| `Escape` | Closes the topmost drawer. |
+
+## API reference
+
+### DrawerContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `backdrop` | `boolean` | `true` when modal | Shows a backdrop. To customize it, turn this off and render `DrawerBackdrop`. |
+
+### DrawerTrigger and DrawerClose
+
+Both look like a [Button](/docs/components/button#api-reference) and take its variants and sizes. Without children, `DrawerClose` is a ghost X button.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | Button's variants | `"outline"` | How it looks. |
+| `size` | Button's sizes | `"md"` | Its height and padding. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/drawer#api-reference).

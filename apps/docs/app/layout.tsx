@@ -1,3 +1,4 @@
+import { ToastRegion } from "@roop/ui";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { SearchProvider } from "@/components/search-provider";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
           <SiteFooter />
         </SearchProvider>
+        <ToastRegion />
       </body>
     </html>
   );

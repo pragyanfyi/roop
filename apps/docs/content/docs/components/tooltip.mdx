@@ -1,0 +1,87 @@
+---
+title: Tooltip
+description: A short label or hint that appears when a control is hovered or focused.
+primitive: tooltip
+---
+
+<ComponentPreview name="tooltip-demo" />
+
+## Installation
+
+```bash
+npx shadcn add @roop/tooltip
+```
+
+## Usage
+
+```tsx
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+
+<Tooltip>
+  <TooltipTrigger render={<Button variant="outline" />}>Share</TooltipTrigger>
+  <TooltipContent>Anyone with the link can view</TooltipContent>
+</Tooltip>
+```
+
+There's no provider to add. `TooltipTrigger` is a plain button, so pass `render` to give it a look.
+
+## Composition
+
+```text
+Tooltip
+├── TooltipTrigger
+└── TooltipContent
+    ├── TooltipArrow
+    └── TooltipShortcut
+```
+
+Keep the content to plain text: nothing inside can be focused. For links or buttons, use [Popover](/docs/components/popover).
+
+## Examples
+
+### Icon buttons
+
+A tooltip names an icon button that has no name of its own. `shortcut` shows the keys as a hint; it doesn't bind them. Once one tooltip is open, its neighbors open without the delay.
+
+<ComponentPreview name="tooltip-icons" />
+
+### Side and arrow
+
+Set `side` on `TooltipContent`. It flips when there isn't room.
+
+<ComponentPreview name="tooltip-sides" />
+
+### Explain a disabled button
+
+Use `aria-disabled` instead of `disabled`, which would stop the button from getting focus. Ignore its presses yourself.
+
+<ComponentPreview name="tooltip-disabled" />
+
+### Touch screens
+
+Touch screens have no hover, so a tooltip never shows there by default. For an info button, add `toggleable`, and a tap or press opens it.
+
+<ComponentPreview name="tooltip-toggleable" />
+
+## Accessibility
+
+- The tooltip names a trigger that has no name, and describes any other. Set `type` to choose.
+- Don't put anything important only in a tooltip, since touch users may never see it.
+- It stays open while the pointer moves onto it.
+
+| Key | Does |
+| --- | --- |
+| `Tab` | Opens the tooltip when focus reaches the trigger, and closes it when focus leaves. |
+| `Escape` | Closes the tooltip and leaves focus on the trigger. |
+| `Enter`, `Space` | Presses the trigger and closes the tooltip. With `toggleable`, opens and closes it. |
+
+## API reference
+
+### TooltipContent
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sideOffset` | `number` | `4` | The gap between it and the trigger, in pixels. |
+
+For the other parts and props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/react/components/tooltip#api-reference).
