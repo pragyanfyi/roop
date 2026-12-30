@@ -6,7 +6,15 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!brand", "!pnpm-lock.yaml", "!**/dist", "!**/.next", "!**/.turbo"]
+    "includes": [
+      "**",
+      "!brand",
+      "!skills",
+      "!pnpm-lock.yaml",
+      "!**/dist",
+      "!**/.next",
+      "!**/.turbo"
+    ]
   },
   "formatter": {
     "enabled": true,
