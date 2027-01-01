@@ -16,10 +16,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { GitHubLink } from "@/components/github-link";
+import { ThemeTrigger } from "@/components/theme-picker";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { isCurrentSection, mainNav } from "@/lib/nav";
 
-// Below lg the header's links, theme toggle and GitHub link move into a drawer from the end edge.
+// Below lg the header's links, theme button, color scheme and GitHub link move into a drawer from the end edge.
 export function MobileNav({ className }: { className?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -51,6 +52,7 @@ export function MobileNav({ className }: { className?: string }) {
               ))}
             </ul>
           </nav>
+          <ThemeTrigger className="mt-4 w-full" onClick={() => setOpen(false)} />
         </DrawerBody>
         <DrawerFooter className="flex-row items-center justify-between">
           <ThemeToggle />

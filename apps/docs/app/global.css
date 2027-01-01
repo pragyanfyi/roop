@@ -7,8 +7,42 @@ html {
 }
 
 :root {
-  /* The window below the site header, which is 4rem tall from lg. */
-  --below-header: calc(100dvh - 4rem);
+  /* The window below the site header, which is `h-16` from lg. */
+  --below-header: calc(100dvh - var(--spacing) * 16);
   /* The sidebar also stops at the end of a short page instead of covering the footer. */
   --sidebar-height: min(100%, var(--below-header));
+}
+
+/* ------------------------------------------------------------------ */
+/* Themes                                                              */
+/* ------------------------------------------------------------------ */
+
+/* A theme's font, for <html> and for each card. `font-sans` has Geist built in, so it can't follow
+   a theme by itself. */
+[data-theme],
+[data-theme] body {
+  font-family: var(--theme-font);
+  letter-spacing: var(--tracking-normal);
+}
+
+[data-theme] :is(h1, h2, h3, h4) {
+  font-family: var(--theme-heading);
+}
+
+@utility theme-heading {
+  font-family: var(--theme-heading, inherit);
+}
+
+/* /themes keeps its own spacing, so the card you click stays where it is when the theme changes.
+   Each card still uses its theme's. */
+@utility theme-gallery {
+  --spacing: 0.25rem;
+}
+
+/* A card shows its theme's page color, the one that covers most of a screen. */
+@utility theme-card {
+  & > [data-slot="card"] {
+    --card: var(--background);
+    --card-foreground: var(--foreground);
+  }
 }

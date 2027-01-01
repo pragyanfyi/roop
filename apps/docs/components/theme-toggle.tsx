@@ -15,7 +15,7 @@ export function ThemeToggle({ className }: { className?: string }) {
   const scheme = useColorScheme();
   return (
     <SegmentedControl<ColorScheme>
-      aria-label="Theme"
+      aria-label="Color scheme"
       size="sm"
       value={scheme}
       onValueChange={(value) => {
