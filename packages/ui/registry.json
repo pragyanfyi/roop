@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Theme",
-      "description": "roop's default look, shadcn preset b1a0R3VlC (zinc, blue charts, Geist, 0.625rem radius), plus the font, shadow, letter-spacing, spacing and motion tokens themes set, using shadcn's token names.",
+      "description": "roop's default look, shadcn preset b1Z6B4ZQQ (zinc, blue charts, Geist, 0.625rem radius), plus the font, shadow, letter-spacing, spacing and motion tokens themes set, using shadcn's token names.",
       "dependencies": ["@fontsource-variable/geist", "@ui-sdk/core@0.1.0-beta.26"],
       "cssVars": {
         "theme": {

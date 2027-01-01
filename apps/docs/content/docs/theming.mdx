@@ -1,12 +1,19 @@
 ---
 title: Theming
-description: Use roop's look, or any shadcn preset or tweakcn theme.
+description: Use roop's look, or the colors and fonts of a shadcn preset or tweakcn theme.
 ---
 
-roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweakcn.com) theme styles roop components too, including colors, radius, fonts, shadows, letter-spacing and spacing.
+roop uses shadcn's theme tokens, so shadcn presets and [tweakcn](https://tweakcn.com) themes work with roop components:
+
+- **A shadcn preset** brings its colors, fonts and radius. Its style (Vega, Nova, Lyra and so on) and icons don't carry over, because those are part of shadcn's own component files. Components keep roop's shape.
+- **A tweakcn theme** brings its colors, fonts and radius, and its shadows, letter-spacing and spacing.
+
+Try them on the [themes page](/themes): pick a theme, or paste a tweakcn link or a preset, and this whole site changes to it. For a preset, the site also imitates its style's corners, spacing and shadow, so your app will look a little different.
+
+To use one in your app:
 
 ```bash
-# roop's default: shadcn preset b1a0R3VlC (zinc, blue charts, Geist, 0.625rem radius)
+# roop's default: shadcn preset b1Z6B4ZQQ (zinc, blue charts, Geist, 0.625rem radius)
 npx shadcn add @roop/theme
 
 # any shadcn preset, from ui.shadcn.com/create
