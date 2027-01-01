@@ -148,7 +148,7 @@ A form's submit button is different: see [forms.md](forms.md).
 <p className="text-muted-foreground">3 projects</p>
 ```
 
-When they want a new look everywhere, change it once at its source: the theme's variables for color, radius or type, or the component's own file for its shape. For a shadcn preset, run `npx shadcn apply --preset <code> --only theme,font`; without `--only` it replaces roop's components with shadcn's.
+When they want a new look everywhere, change it once at its source: the theme's variables for color, radius or type, or the component's own file for its shape. For a shadcn preset, run `npx shadcn apply --preset <code> --only theme,font`. It brings the preset's colors, fonts and radius, not its style or icons. Without `--only` it replaces roop's components with shadcn's.
 
 ## Change what was asked
 

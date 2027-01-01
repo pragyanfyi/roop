@@ -31,10 +31,15 @@ npx shadcn add @roop/button
 
 ### Themes
 
-roop uses shadcn's theme tokens, so any shadcn preset or [tweakcn](https://tweakcn.com) theme styles roop components too, including colors, radius, fonts, shadows, letter-spacing and spacing. Use whichever one you like:
+roop uses shadcn's theme tokens, so shadcn presets and [tweakcn](https://tweakcn.com) themes work with roop components:
+
+- **A shadcn preset** brings its colors, fonts and radius. Its style (Vega, Nova, Lyra and so on) and icons don't carry over, because those are part of shadcn's own component files. Components keep roop's shape.
+- **A tweakcn theme** brings its colors, fonts and radius, and its shadows, letter-spacing and spacing.
+
+Use whichever one you like:
 
 ```bash
-# roop's default: shadcn preset b1a0R3VlC (zinc, blue charts, Geist, 0.625rem radius)
+# roop's default: shadcn preset b1Z6B4ZQQ (zinc, blue charts, Geist, 0.625rem radius)
 npx shadcn add @roop/theme
 
 # any shadcn preset, from ui.shadcn.com/create
