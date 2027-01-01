@@ -9,15 +9,20 @@ import {
   CommandGroup,
   CommandInput,
   CommandItem,
+  CommandItemIcon,
   CommandItemText,
   CommandList,
   Kbd,
 } from "@roop/ui";
 import { useDocsSearch } from "fumadocs-core/search/client";
+import { PaletteIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { useSearch } from "@/components/search-provider";
 import { groupResults, plainText } from "@/lib/search";
+
+const CHANGE_THEME = "change-theme";
+const changeThemeSearches = ["change theme", "switch theme", "themes", "appearance"];
 
 type SearchDialogProps = {
   open: boolean;
@@ -26,8 +31,10 @@ type SearchDialogProps = {
 
 // The docs search palette: results come from /api/search, grouped under the page they're on,
 // with the page's matching headings and text below it. Enter or a click goes to the result.
+// Searching for "theme" also offers to change it.
 function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
   const router = useRouter();
+  const { openThemes } = useSearch();
   const { search, setSearch, query } = useDocsSearch({ type: "fetch", api: "/api/search" });
 
   // Start each visit with an empty field.
@@ -42,6 +49,9 @@ function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
       new Map(groups.flatMap((group) => [group.page, ...group.entries]).map((r) => [r.id, r.url])),
     [groups],
   );
+  const typed = search.trim().toLowerCase();
+  const offersThemes =
+    typed.length > 2 && changeThemeSearches.some((words) => words.startsWith(typed));
   const loading = search !== "" && (query.isLoading || results === undefined);
 
   return (
@@ -53,6 +63,7 @@ function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           onQueryChange={setSearch}
           status={query.error ? "error" : loading ? "loading" : "idle"}
           onAction={(id) => {
+            if (id === CHANGE_THEME) openThemes();
             const url = urls.get(id);
             if (url) router.push(url);
           }}
@@ -83,6 +94,14 @@ function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                 ))}
               </CommandGroup>
             ))}
+            {offersThemes ? (
+              <CommandItem value={CHANGE_THEME}>
+                <CommandItemIcon>
+                  <PaletteIcon />
+                </CommandItemIcon>
+                <CommandItemText>Change theme</CommandItemText>
+              </CommandItem>
+            ) : null}
           </CommandList>
         </Command>
       </CommandDialogContent>

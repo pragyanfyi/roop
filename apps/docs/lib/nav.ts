@@ -3,6 +3,7 @@ export const mainNav = [
   { title: "Components", href: "/docs/components" },
   { title: "Hooks", href: "/docs/hooks" },
   { title: "Blocks", href: "/docs/blocks" },
+  { title: "Themes", href: "/themes" },
 ] as const;
 
 // Whether `pathname` is inside the section at `href`.

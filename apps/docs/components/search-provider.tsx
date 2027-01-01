@@ -2,8 +2,9 @@
 
 import * as React from "react";
 import { SearchDialog } from "@/components/search";
+import { ThemePicker } from "@/components/theme-picker";
 
-type SearchContextValue = { open: () => void };
+type SearchContextValue = { open: () => void; openThemes: () => void };
 
 const SearchContext = React.createContext<SearchContextValue | null>(null);
 
@@ -21,10 +22,15 @@ function isTyping(target: EventTarget | null) {
   );
 }
 
-// Mounts the search dialog once, opens it on ⌘K / Ctrl+K or "/", and shares `open()`.
+// Mounts the search dialog and the theme picker once, and shares what opens them. ⌘K / Ctrl+K or
+// "/" opens the search.
 function SearchProvider({ children }: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = React.useState(false);
-  const value = React.useMemo(() => ({ open: () => setIsOpen(true) }), []);
+  const [themesOpen, setThemesOpen] = React.useState(false);
+  const value = React.useMemo(
+    () => ({ open: () => setIsOpen(true), openThemes: () => setThemesOpen(true) }),
+    [],
+  );
 
   React.useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -49,6 +55,7 @@ function SearchProvider({ children }: { children: React.ReactNode }) {
     <SearchContext.Provider value={value}>
       {children}
       <SearchDialog open={isOpen} onOpenChange={setIsOpen} />
+      <ThemePicker open={themesOpen} onOpenChange={setThemesOpen} />
     </SearchContext.Provider>
   );
 }

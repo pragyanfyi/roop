@@ -9,6 +9,7 @@ import { Logo } from "@/components/logo";
 import { MobileNav } from "@/components/mobile-nav";
 import { SearchTrigger } from "@/components/search";
 import { useSearch } from "@/components/search-provider";
+import { ThemeTrigger } from "@/components/theme-picker";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { siteWidth } from "@/lib/layout";
 import { isCurrentSection, mainNav } from "@/lib/nav";
@@ -25,7 +26,13 @@ function MobileSearchButton() {
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-40 border-border bg-background max-lg:border-b">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-border bg-background max-lg:border-b",
+        // On /themes the header keeps its height too, or the cards below would move with it.
+        pathname === "/themes" && "theme-gallery",
+      )}
+    >
       <div className={cn(siteWidth, "flex h-14 items-center gap-10 lg:h-16")}>
         <Link
           href="/"
@@ -51,6 +58,7 @@ export function SiteHeader() {
         </nav>
         <div className="ms-auto hidden items-center gap-2 lg:flex">
           <SearchTrigger />
+          <ThemeTrigger />
           <ThemeToggle />
           <GitHubLink />
         </div>
